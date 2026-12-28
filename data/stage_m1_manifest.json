@@ -1,0 +1,122 @@
+[
+  {
+    "question_id": "007-1",
+    "videoID": "0ay2Qy3wBe8",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "007-2",
+    "videoID": "0ay2Qy3wBe8",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "007-3",
+    "videoID": "0ay2Qy3wBe8",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "050-1",
+    "videoID": "08km9Yqbt-A",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "050-2",
+    "videoID": "08km9Yqbt-A",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "050-3",
+    "videoID": "08km9Yqbt-A",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "102-1",
+    "videoID": "0IdYJGBmguM",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "102-2",
+    "videoID": "0IdYJGBmguM",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "102-3",
+    "videoID": "0IdYJGBmguM",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "154-1",
+    "videoID": "1tidNDIpKSY",
+    "slice": "clean",
+    "num_segments": 8
+  },
+  {
+    "question_id": "154-2",
+    "videoID": "1tidNDIpKSY",
+    "slice": "echo",
+    "num_segments": 12
+  },
+  {
+    "question_id": "154-3",
+    "videoID": "1tidNDIpKSY",
+    "slice": "echo",
+    "num_segments": 12
+  },
+  {
+    "question_id": "197-1",
+    "videoID": "1q-5IIyZL20",
+    "slice": "echo",
+    "num_segments": 12
+  },
+  {
+    "question_id": "197-2",
+    "videoID": "1q-5IIyZL20",
+    "slice": "echo",
+    "num_segments": 12
+  },
+  {
+    "question_id": "197-3",
+    "videoID": "1q-5IIyZL20",
+    "slice": "echo",
+    "num_segments": 12
+  },
+  {
+    "question_id": "251-1",
+    "videoID": "1sTQOxXFO44",
+    "slice": "edited",
+    "num_segments": 9
+  },
+  {
+    "question_id": "251-2",
+    "videoID": "1sTQOxXFO44",
+    "slice": "edited",
+    "num_segments": 9
+  },
+  {
+    "question_id": "251-3",
+    "videoID": "1sTQOxXFO44",
+    "slice": "edited",
+    "num_segments": 9
+  },
+  {
+    "question_id": "212-1",
+    "videoID": "026dzf-vc5g",
+    "slice": "edited",
+    "num_segments": 6
+  },
+  {
+    "question_id": "212-2",
+    "videoID": "026dzf-vc5g",
+    "slice": "edited",
+    "num_segments": 6
+  }
+]
