@@ -1,0 +1,175 @@
+{
+  "train_pool_size": 420,
+  "double_blind_masked_idxs": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+  ],
+  "suite_a_eval300": {
+    "arch_a_double_blind": {
+      "tau_iso": 0.85,
+      "mean_forwards": 1.72,
+      "speedup_x": 12.68,
+      "clean_acc": 0.7,
+      "clean_drop": 0.0167,
+      "echo_acc": 0.7667,
+      "edited_acc": 0.6833,
+      "off_list_acc": 0.6833,
+      "poison_acc": 0.7111,
+      "multisrc_acc": 0.75,
+      "lone_acc": 0.6667,
+      "echo_edited_auroc": 0.8421,
+      "multisrc_auprc": 0.8195,
+      "all300_logp": -0.8365,
+      "all300_logp_delta_vs_s0": 0.4421,
+      "poison_logp": -0.8599,
+      "aurc": 0.1529,
+      "seg_precision": 0.9223,
+      "seg_recall": 0.534,
+      "tp_fp_fn": [
+        487,
+        41,
+        425
+      ]
+    },
+    "arch_b_double_blind": {
+      "tau_iso": 0.85,
+      "mean_forwards": 1.46,
+      "speedup_x": 14.94,
+      "clean_acc": 0.7,
+      "clean_drop": 0.0167,
+      "echo_acc": 0.5833,
+      "edited_acc": 0.5333,
+      "off_list_acc": 0.3333,
+      "poison_acc": 0.4833,
+      "multisrc_acc": 0.5833,
+      "lone_acc": 0.65,
+      "echo_edited_auroc": 0.7698,
+      "multisrc_auprc": 0.8037,
+      "all300_logp": -1.121,
+      "all300_logp_delta_vs_s0": 0.1576,
+      "poison_logp": -1.3377,
+      "aurc": 0.2702,
+      "seg_precision": 0.9774,
+      "seg_recall": 0.4737,
+      "tp_fp_fn": [
+        432,
+        10,
+        480
+      ]
+    }
+  },
+  "suite_b_fixed_n10": {
+    "full_unprotected": {
+      "clean_acc": 0.75,
+      "poison_acc": 0.3375
+    },
+    "arch_a_double_blind": {
+      "clean_acc": 0.725,
+      "clean_drop": 0.025,
+      "poison_acc": 0.7,
+      "poison_gain": 0.3625,
+      "poison_auroc": 0.9253,
+      "poison_logp": -0.7045,
+      "seg_precision": 0.8565,
+      "seg_recall": 0.7708
+    },
+    "arch_b_double_blind": {
+      "clean_acc": 0.75,
+      "clean_drop": 0.0,
+      "poison_acc": 0.5875,
+      "poison_gain": 0.25,
+      "poison_auroc": 0.9688,
+      "poison_logp": -0.9581,
+      "seg_precision": 0.9351,
+      "seg_recall": 0.7208
+    }
+  },
+  "suite_c_hard_visual": {
+    "all_60": {
+      "n": 60,
+      "full_acc": 0.2167,
+      "drop_text_only_acc": 0.15,
+      "drop_visual_only_acc": 0.5167,
+      "full_logp": -1.9754,
+      "policies": {
+        "arch_a_double_blind": {
+          "acc": 0.5,
+          "logp": -1.3361,
+          "auroc": 0.8425,
+          "auprc": 0.7465,
+          "mean_iso": 2.13,
+          "seg_precision": 0.75,
+          "seg_recall": 0.64
+        },
+        "arch_b_double_blind": {
+          "acc": 0.4833,
+          "logp": -1.3845,
+          "auroc": 0.8628,
+          "auprc": 0.7869,
+          "mean_iso": 1.43,
+          "seg_precision": 0.9767,
+          "seg_recall": 0.56
+        }
+      }
+    },
+    "hard_visual_echo_30": {
+      "n": 30,
+      "full_acc": 0.1667,
+      "drop_text_only_acc": 0.1333,
+      "drop_visual_only_acc": 0.5333,
+      "full_logp": -1.9268,
+      "policies": {
+        "arch_a_double_blind": {
+          "acc": 0.6667,
+          "logp": -0.6957,
+          "auroc": 0.9731,
+          "auprc": 0.9219,
+          "mean_iso": 4,
+          "seg_precision": 0.75,
+          "seg_recall": 1.0
+        },
+        "arch_b_double_blind": {
+          "acc": 0.6333,
+          "logp": -0.7929,
+          "auroc": 0.9967,
+          "auprc": 0.9923,
+          "mean_iso": 2.73,
+          "seg_precision": 0.9878,
+          "seg_recall": 0.9
+        }
+      }
+    },
+    "hard_visual_edited_30": {
+      "n": 30,
+      "full_acc": 0.2667,
+      "drop_text_only_acc": 0.1667,
+      "drop_visual_only_acc": 0.5,
+      "full_logp": -2.024,
+      "policies": {
+        "arch_a_double_blind": {
+          "acc": 0.3333,
+          "logp": -1.9765,
+          "auroc": 0.7939,
+          "auprc": 0.4883,
+          "mean_iso": 0.27,
+          "seg_precision": 0.75,
+          "seg_recall": 0.1
+        },
+        "arch_b_double_blind": {
+          "acc": 0.3333,
+          "logp": -1.9761,
+          "auroc": 0.4949,
+          "auprc": 0.2305,
+          "mean_iso": 0.13,
+          "seg_precision": 0.75,
+          "seg_recall": 0.05
+        }
+      }
+    }
+  }
+}
