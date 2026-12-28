@@ -167,6 +167,35 @@ def run_intern_decision_4b(
     intern_inf = importlib.util.module_from_spec(spec)
     sys.modules["intern_inf"] = intern_inf
     spec.loader.exec_module(intern_inf)
+
+    def _disable_fla_on_engine(eng) -> None:
+        import transformers.models.qwen3_5.modeling_qwen3_5 as m35
+
+        m35.chunk_gated_delta_rule = None
+        m35.fused_recurrent_gated_delta_rule = None
+        for mod in eng.backend.model.modules():
+            if hasattr(mod, "chunk_gated_delta_rule"):
+                mod.chunk_gated_delta_rule = m35.torch_chunk_gated_delta_rule
+            if hasattr(mod, "fused_recurrent_gated_delta_rule"):
+                mod.fused_recurrent_gated_delta_rule = m35.torch_recurrent_gated_delta_rule
+
+    def _probe_engine(eng, probe_img: Path) -> bool:
+        dummy = {
+            "state": "The sky is blue.",
+            "images": [str(probe_img)],
+            "questions": {"decision": {"type": "choice", "instructions": "Color?", "criteria": {"c0": "blue", "c1": "red"}}},
+        }
+        try:
+            out = eng.predict(dummy)["answers"]["decision"]["probabilities"]
+            return all(np.isfinite(float(v)) for v in out.values())
+        except Exception as exc:
+            print(f"[Intern-Decision-4B] Probe failed ({exc}); trying safer kernel/dtype fallback...", flush=True)
+            return False
+
+    from PIL import Image
+    probe_img = workdir / "probe_64.jpg"
+    Image.new("RGB", (64, 64), (100, 140, 220)).save(probe_img)
+
     engine = intern_inf.DecisionEngine(
         str(model_dir),
         max_length=16384,
@@ -174,7 +203,28 @@ def run_intern_decision_4b(
         dtype="bfloat16",
         attn_implementation="sdpa",
     )
-    print("[Intern-Decision-4B] DecisionEngine loaded on CUDA.", flush=True)
+    if not _probe_engine(engine, probe_img):
+        _disable_fla_on_engine(engine)
+        if not _probe_engine(engine, probe_img):
+            del engine
+            torch.cuda.empty_cache()
+            import transformers.models.qwen3_5.modeling_qwen3_5 as m35
+            m35.chunk_gated_delta_rule = None
+            m35.fused_recurrent_gated_delta_rule = None
+            engine = intern_inf.DecisionEngine(
+                str(model_dir),
+                max_length=16384,
+                device="cuda",
+                dtype="float32",
+                attn_implementation="eager",
+            )
+            _disable_fla_on_engine(engine)
+            assert _probe_engine(engine, probe_img), "Intern-Decision-4B failed even in fp32 eager mode!"
+            print("[Intern-Decision-4B] DecisionEngine verified in fp32 eager mode.", flush=True)
+        else:
+            print("[Intern-Decision-4B] DecisionEngine verified in bf16 PyTorch-fallback mode (fla disabled).", flush=True)
+    else:
+        print("[Intern-Decision-4B] DecisionEngine verified on CUDA (bf16 + fla).", flush=True)
 
     def infer_intern(segs: Sequence[Dict], question: str, options: Sequence[str]) -> List[float]:
         images: List[str] = []
@@ -204,7 +254,12 @@ def run_intern_decision_4b(
         }
         if images:
             req["images"] = images
-        out = engine.predict(req)["answers"]["decision"]["probabilities"]
+        try:
+            out = engine.predict(req)["answers"]["decision"]["probabilities"]
+        except ValueError as exc:
+            print(f"[Intern-Decision-4B] ValueError on {len(images)} imgs ({exc}); disabling fla-core and retrying...", flush=True)
+            _disable_fla_on_engine(engine)
+            out = engine.predict(req)["answers"]["decision"]["probabilities"]
         return normalize_probs([float(out.get(f"c{i}", 0.25)) for i in range(len(options))])
 
     avail = [it for it in eval_items if it["videoID"] in mp4_map]
