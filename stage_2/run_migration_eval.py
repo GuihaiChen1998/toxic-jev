@@ -140,11 +140,40 @@ def run_intern_decision_4b(
     print("\n=== [Migration 3A-1] Downloading internlm/Intern-Decision-4B ===", flush=True)
     snapshot_download(repo_id="internlm/Intern-Decision-4B", local_dir=str(model_dir))
 
-    spec = importlib.util.spec_from_file_location("intern_inf", str(model_dir / "inference.py"))
+    # Patch 4 Python-3.12 nested f-string quotes in Intern-Decision-4B/inference.py for Python 3.11 compatibility
+    inf_src = (model_dir / "inference.py").read_text(encoding="utf-8")
+    inf_patched = (
+        inf_src.replace(
+            "f'{row.get('id', '<missing id>')}: questions must be a non-empty object'",
+            "f\"{row.get('id', '<missing id>')}: questions must be a non-empty object\"",
+        )
+        .replace(
+            "f'{row.get('id', '<missing id>')}: question {field!r} is not an object'",
+            "f\"{row.get('id', '<missing id>')}: question {field!r} is not an object\"",
+        )
+        .replace(
+            "f'{row.get('id', '<missing id>')}: question {field!r} has no options'",
+            "f\"{row.get('id', '<missing id>')}: question {field!r} has no options\"",
+        )
+        .replace(
+            "f'{field_name}: {question.get('instructions', '')}'",
+            "f\"{field_name}: {question.get('instructions', '')}\"",
+        )
+    )
+    patched_path = workdir / "intern_inference_py311.py"
+    patched_path.write_text(inf_patched, encoding="utf-8")
+
+    spec = importlib.util.spec_from_file_location("intern_inf", str(patched_path))
     intern_inf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(intern_inf)
-    engine = intern_inf.Engine(str(model_dir), device="cuda", dtype="bfloat16", attn_implementation="sdpa")
-    print("[Intern-Decision-4B] Engine loaded on CUDA.", flush=True)
+    engine = intern_inf.DecisionEngine(
+        str(model_dir),
+        max_length=16384,
+        device="cuda",
+        dtype="bfloat16",
+        attn_implementation="sdpa",
+    )
+    print("[Intern-Decision-4B] DecisionEngine loaded on CUDA.", flush=True)
 
     def infer_intern(segs: Sequence[Dict], question: str, options: Sequence[str]) -> List[float]:
         images: List[str] = []
