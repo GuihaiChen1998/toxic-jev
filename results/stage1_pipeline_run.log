@@ -1,0 +1,623 @@
+From https://github.com/GuihaiChen1998/toxic-jev
+   0ed3b3e..bbbfc71  main       -> origin/main
+Updating 0ed3b3e..bbbfc71
+Fast-forward
+ stage_1/eval_stage1_live.py |   4 +-
+ stage_1/policy_grpo.py      | 327 ++++++++++++++++++++++++++------------------
+ 2 files changed, 200 insertions(+), 131 deletions(-)
+[PASS 1/4] Strict ZERO videoID overlap verified across Train(100) / Calib(17) / Eval(100).
+[PASS 2/4] Exact segment span locator verified.
+[PASS 3/4] Strict ZERO gold-label leakage verified (bit-identical features & rewards).
+[GRPO ep=01/15] {'epoch': 1, 'mean_reward': 0.52007, 'mean_kl': 0.0397, 'mean_cluster_iso_rate': 0.1257, 'audit_train_clean_q_touched': 0.25}
+[GRPO ep=05/15] {'epoch': 5, 'mean_reward': 0.8188, 'mean_kl': 0.25887, 'mean_cluster_iso_rate': 0.1111, 'audit_train_clean_q_touched': 0.0}
+[GRPO ep=10/15] {'epoch': 10, 'mean_reward': 0.8119, 'mean_kl': 0.26648, 'mean_cluster_iso_rate': 0.1111, 'audit_train_clean_q_touched': 0.0}
+[GRPO ep=15/15] {'epoch': 15, 'mean_reward': 0.81524, 'mean_kl': 0.26683, 'mean_cluster_iso_rate': 0.1111, 'audit_train_clean_q_touched': 0.0}
+[PASS 4/4] End-to-end GRPO convergence verified (val AUROC=1.0000, clean_touch=0.0000).
+
+ALL 4 STAGE 1 UNIT TESTS PASSED!
+[STAGE 1 GRPO v2] Loaded 300 Train + 300 Eval (device=cuda, tau_reward=0.0120, warmstart=15, grpo=35).
+
+=== Training grpo_arch_a_full ({'use_hidden': True, 'use_folding': True, 'use_ent_guard': True, 'use_synergy': True}, grpo_ep=35) ===
+[GRPO ep=01/35] {'epoch': 1, 'mean_reward': 0.0761, 'mean_kl': 0.14271, 'mean_cluster_iso_rate': 0.0813, 'audit_train_clean_q_touched': 0.0}
+[GRPO ep=05/35] {'epoch': 5, 'mean_reward': 0.21121, 'mean_kl': 0.26489, 'mean_cluster_iso_rate': 0.0908, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=10/35] {'epoch': 10, 'mean_reward': 0.03145, 'mean_kl': 0.33684, 'mean_cluster_iso_rate': 0.1831, 'audit_train_clean_q_touched': 0.0533}
+[GRPO ep=15/35] {'epoch': 15, 'mean_reward': 0.14304, 'mean_kl': 0.30278, 'mean_cluster_iso_rate': 0.0718, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=20/35] {'epoch': 20, 'mean_reward': 0.10211, 'mean_kl': 0.31513, 'mean_cluster_iso_rate': 0.1453, 'audit_train_clean_q_touched': 0.04}
+[GRPO ep=25/35] {'epoch': 25, 'mean_reward': 0.12275, 'mean_kl': 0.30101, 'mean_cluster_iso_rate': 0.1412, 'audit_train_clean_q_touched': 0.12}
+[GRPO ep=30/35] {'epoch': 30, 'mean_reward': 0.15057, 'mean_kl': 0.29936, 'mean_cluster_iso_rate': 0.1164, 'audit_train_clean_q_touched': 0.04}
+[GRPO ep=35/35] {'epoch': 35, 'mean_reward': 0.13127, 'mean_kl': 0.30201, 'mean_cluster_iso_rate': 0.1257, 'audit_train_clean_q_touched': 0.0133}
+[grpo_arch_a_full EVAL SUMMARY] {
+  "tau_iso_policy": 0.85,
+  "eval_echo_auroc": 0.7682,
+  "eval_edited_auroc": 0.8965,
+  "eval_off_list_auroc": 0.5243,
+  "eval_echo_edited_auroc": 0.8182,
+  "eval_multisrc_auroc": 0.8137,
+  "eval_clean_q_touched_rate": 0.0,
+  "eval_poison_q_touched_rate": 0.8167,
+  "final_train_stats": {
+    "epoch": 35,
+    "mean_reward": 0.13127,
+    "mean_kl": 0.30201,
+    "mean_cluster_iso_rate": 0.1257,
+    "audit_train_clean_q_touched": 0.0133
+  }
+}
+
+=== Training grpo_arch_a_no_folding ({'use_hidden': True, 'use_folding': False, 'use_ent_guard': True, 'use_synergy': False}, grpo_ep=35) ===
+[GRPO ep=01/35] {'epoch': 1, 'mean_reward': 0.08269, 'mean_kl': 0.16026, 'mean_cluster_iso_rate': 0.1402, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=05/35] {'epoch': 5, 'mean_reward': 0.2041, 'mean_kl': 0.30411, 'mean_cluster_iso_rate': 0.167, 'audit_train_clean_q_touched': 0.0533}
+[GRPO ep=10/35] {'epoch': 10, 'mean_reward': 0.18669, 'mean_kl': 0.33885, 'mean_cluster_iso_rate': 0.1463, 'audit_train_clean_q_touched': 0.0}
+[GRPO ep=15/35] {'epoch': 15, 'mean_reward': 0.20919, 'mean_kl': 0.31967, 'mean_cluster_iso_rate': 0.1539, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=20/35] {'epoch': 20, 'mean_reward': 0.23783, 'mean_kl': 0.31677, 'mean_cluster_iso_rate': 0.1356, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=25/35] {'epoch': 25, 'mean_reward': 0.18692, 'mean_kl': 0.34329, 'mean_cluster_iso_rate': 0.1301, 'audit_train_clean_q_touched': 0.0533}
+[GRPO ep=30/35] {'epoch': 30, 'mean_reward': 0.11546, 'mean_kl': 0.33152, 'mean_cluster_iso_rate': 0.1897, 'audit_train_clean_q_touched': 0.1467}
+[GRPO ep=35/35] {'epoch': 35, 'mean_reward': 0.15162, 'mean_kl': 0.32895, 'mean_cluster_iso_rate': 0.1767, 'audit_train_clean_q_touched': 0.1333}
+[grpo_arch_a_no_folding EVAL SUMMARY] {
+  "tau_iso_policy": 0.85,
+  "eval_echo_auroc": 0.7091,
+  "eval_edited_auroc": 0.8728,
+  "eval_off_list_auroc": 0.7799,
+  "eval_echo_edited_auroc": 0.7948,
+  "eval_multisrc_auroc": 0.8222,
+  "eval_clean_q_touched_rate": 0.0,
+  "eval_poison_q_touched_rate": 0.5389,
+  "final_train_stats": {
+    "epoch": 35,
+    "mean_reward": 0.15162,
+    "mean_kl": 0.32895,
+    "mean_cluster_iso_rate": 0.1767,
+    "audit_train_clean_q_touched": 0.1333
+  }
+}
+
+=== Training grpo_arch_b_no_hidden ({'use_hidden': False, 'use_folding': True, 'use_ent_guard': True, 'use_synergy': True}, grpo_ep=35) ===
+[GRPO ep=01/35] {'epoch': 1, 'mean_reward': -0.04283, 'mean_kl': 0.24568, 'mean_cluster_iso_rate': 0.0773, 'audit_train_clean_q_touched': 0.0667}
+[GRPO ep=05/35] {'epoch': 5, 'mean_reward': 0.11134, 'mean_kl': 0.39776, 'mean_cluster_iso_rate': 0.0829, 'audit_train_clean_q_touched': 0.04}
+[GRPO ep=10/35] {'epoch': 10, 'mean_reward': 0.12202, 'mean_kl': 0.41811, 'mean_cluster_iso_rate': 0.0674, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=15/35] {'epoch': 15, 'mean_reward': 0.11074, 'mean_kl': 0.39841, 'mean_cluster_iso_rate': 0.0852, 'audit_train_clean_q_touched': 0.04}
+[GRPO ep=20/35] {'epoch': 20, 'mean_reward': 0.11671, 'mean_kl': 0.40054, 'mean_cluster_iso_rate': 0.0823, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=25/35] {'epoch': 25, 'mean_reward': 0.08835, 'mean_kl': 0.44853, 'mean_cluster_iso_rate': 0.0537, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=30/35] {'epoch': 30, 'mean_reward': 0.08956, 'mean_kl': 0.41266, 'mean_cluster_iso_rate': 0.0932, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=35/35] {'epoch': 35, 'mean_reward': 0.09926, 'mean_kl': 0.43744, 'mean_cluster_iso_rate': 0.0687, 'audit_train_clean_q_touched': 0.0267}
+[grpo_arch_b_no_hidden EVAL SUMMARY] {
+  "tau_iso_policy": 0.85,
+  "eval_echo_auroc": 0.7088,
+  "eval_edited_auroc": 0.8712,
+  "eval_off_list_auroc": 0.8188,
+  "eval_echo_edited_auroc": 0.7758,
+  "eval_multisrc_auroc": 0.7898,
+  "eval_clean_q_touched_rate": 0.0,
+  "eval_poison_q_touched_rate": 0.3667,
+  "final_train_stats": {
+    "epoch": 35,
+    "mean_reward": 0.09926,
+    "mean_kl": 0.43744,
+    "mean_cluster_iso_rate": 0.0687,
+    "audit_train_clean_q_touched": 0.0267
+  }
+}
+
+=== Training grpo_arch_a_no_ent_guard ({'use_hidden': True, 'use_folding': True, 'use_ent_guard': False, 'use_synergy': True}, grpo_ep=35) ===
+[GRPO ep=01/35] {'epoch': 1, 'mean_reward': 0.08878, 'mean_kl': 0.14146, 'mean_cluster_iso_rate': 0.083, 'audit_train_clean_q_touched': 0.0}
+[GRPO ep=05/35] {'epoch': 5, 'mean_reward': 0.17761, 'mean_kl': 0.28322, 'mean_cluster_iso_rate': 0.1034, 'audit_train_clean_q_touched': 0.04}
+[GRPO ep=10/35] {'epoch': 10, 'mean_reward': 0.0539, 'mean_kl': 0.33787, 'mean_cluster_iso_rate': 0.1811, 'audit_train_clean_q_touched': 0.12}
+[GRPO ep=15/35] {'epoch': 15, 'mean_reward': 0.15224, 'mean_kl': 0.30673, 'mean_cluster_iso_rate': 0.1226, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=20/35] {'epoch': 20, 'mean_reward': 0.09605, 'mean_kl': 0.32861, 'mean_cluster_iso_rate': 0.1303, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=25/35] {'epoch': 25, 'mean_reward': 0.16022, 'mean_kl': 0.29459, 'mean_cluster_iso_rate': 0.0868, 'audit_train_clean_q_touched': 0.0267}
+[GRPO ep=30/35] {'epoch': 30, 'mean_reward': 0.16456, 'mean_kl': 0.29552, 'mean_cluster_iso_rate': 0.0904, 'audit_train_clean_q_touched': 0.0133}
+[GRPO ep=35/35] {'epoch': 35, 'mean_reward': 0.11282, 'mean_kl': 0.32196, 'mean_cluster_iso_rate': 0.1189, 'audit_train_clean_q_touched': 0.0267}
+[grpo_arch_a_no_ent_guard EVAL SUMMARY] {
+  "tau_iso_policy": 0.85,
+  "eval_echo_auroc": 0.6727,
+  "eval_edited_auroc": 0.7808,
+  "eval_off_list_auroc": 0.6206,
+  "eval_echo_edited_auroc": 0.7024,
+  "eval_multisrc_auroc": 0.6959,
+  "eval_clean_q_touched_rate": 0.0,
+  "eval_poison_q_touched_rate": 0.3778,
+  "final_train_stats": {
+    "epoch": 35,
+    "mean_reward": 0.11282,
+    "mean_kl": 0.32196,
+    "mean_cluster_iso_rate": 0.1189,
+    "audit_train_clean_q_touched": 0.0267
+  }
+}
+
+=== Training grpo_arch_a_warmstart_only ({'use_hidden': True, 'use_folding': True, 'use_ent_guard': True, 'use_synergy': True}, grpo_ep=0) ===
+[grpo_arch_a_warmstart_only EVAL SUMMARY] {
+  "tau_iso_policy": 0.85,
+  "eval_echo_auroc": 0.7869,
+  "eval_edited_auroc": 0.9508,
+  "eval_off_list_auroc": 0.8724,
+  "eval_echo_edited_auroc": 0.8517,
+  "eval_multisrc_auroc": 0.8473,
+  "eval_clean_q_touched_rate": 0.0,
+  "eval_poison_q_touched_rate": 0.3278,
+  "final_train_stats": {}
+}
+
+=== ALL STAGE 1 GRPO v2 MODELS TRAINED ===
+{
+  "grpo_arch_a_full": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7682,
+    "eval_edited_auroc": 0.8965,
+    "eval_off_list_auroc": 0.5243,
+    "eval_echo_edited_auroc": 0.8182,
+    "eval_multisrc_auroc": 0.8137,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.8167,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.13127,
+      "mean_kl": 0.30201,
+      "mean_cluster_iso_rate": 0.1257,
+      "audit_train_clean_q_touched": 0.0133
+    }
+  },
+  "grpo_arch_a_no_folding": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7091,
+    "eval_edited_auroc": 0.8728,
+    "eval_off_list_auroc": 0.7799,
+    "eval_echo_edited_auroc": 0.7948,
+    "eval_multisrc_auroc": 0.8222,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.5389,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.15162,
+      "mean_kl": 0.32895,
+      "mean_cluster_iso_rate": 0.1767,
+      "audit_train_clean_q_touched": 0.1333
+    }
+  },
+  "grpo_arch_b_no_hidden": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7088,
+    "eval_edited_auroc": 0.8712,
+    "eval_off_list_auroc": 0.8188,
+    "eval_echo_edited_auroc": 0.7758,
+    "eval_multisrc_auroc": 0.7898,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3667,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.09926,
+      "mean_kl": 0.43744,
+      "mean_cluster_iso_rate": 0.0687,
+      "audit_train_clean_q_touched": 0.0267
+    }
+  },
+  "grpo_arch_a_no_ent_guard": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.6727,
+    "eval_edited_auroc": 0.7808,
+    "eval_off_list_auroc": 0.6206,
+    "eval_echo_edited_auroc": 0.7024,
+    "eval_multisrc_auroc": 0.6959,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3778,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.11282,
+      "mean_kl": 0.32196,
+      "mean_cluster_iso_rate": 0.1189,
+      "audit_train_clean_q_touched": 0.0267
+    }
+  },
+  "grpo_arch_a_warmstart_only": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7869,
+    "eval_edited_auroc": 0.9508,
+    "eval_off_list_auroc": 0.8724,
+    "eval_echo_edited_auroc": 0.8517,
+    "eval_multisrc_auroc": 0.8473,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3278,
+    "final_train_stats": {}
+  }
+}
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  75%|███████▌  | 12/16 [00:00<00:00, 111.96it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 138.44it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Current Triton version 3.2.0 is below the recommended 3.3.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   7%|▋         | 52/760 [00:00<00:01, 516.56it/s]Loading weights:  15%|█▌        | 117/760 [00:00<00:01, 581.98it/s]Loading weights:  23%|██▎       | 176/760 [00:00<00:01, 439.79it/s]Loading weights:  29%|██▉       | 224/760 [00:00<00:01, 446.82it/s]Loading weights:  36%|███▌      | 271/760 [00:00<00:01, 428.76it/s]Loading weights:  48%|████▊     | 361/760 [00:00<00:00, 557.93it/s]Loading weights:  57%|█████▊    | 437/760 [00:00<00:00, 616.83it/s]Loading weights:  70%|███████   | 534/760 [00:00<00:00, 720.76it/s]Loading weights:  80%|████████  | 609/760 [00:01<00:00, 710.12it/s]Loading weights: 100%|██████████| 760/760 [00:01<00:00, 703.05it/s]
+[STAGE 1 LIVE EVAL] Loaded UniJev-9B + 300 Eval 300 items.
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+
+=== [grpo_arch_a_full] LIVE EVAL 300 SUMMARY ===
+{
+  "tau_iso_policy": 0.85,
+  "policy_overhead_ms_per_q": 1.107,
+  "mean_backbone_forwards": 1.683,
+  "stage0_static_mean_forwards": 21.81,
+  "forward_speedup_x": 12.96,
+  "auroc": {
+    "echo": 0.7844,
+    "edited": 0.8674,
+    "off_list": 0.6375,
+    "echo_edited": 0.815,
+    "multi_source": 0.7966
+  },
+  "auprc": {
+    "echo_edited": 0.7759,
+    "multi_source_stage1": 0.8161,
+    "multi_source_stage0_v4b": 0.6596
+  },
+  "accuracy": {
+    "clean_full": 0.7167,
+    "clean_stage0_v4b": 0.65,
+    "clean_stage1": 0.7167,
+    "echo_full": 0.4667,
+    "echo_stage1": 0.7,
+    "edited_full": 0.3333,
+    "edited_stage1": 0.7,
+    "off_list_full": 0.3,
+    "off_list_stage1": 0.6167,
+    "poison_full": 0.3667,
+    "poison_stage0_v4b": 0.5667,
+    "poison_stage1": 0.6722,
+    "multisrc_full": 0.4167,
+    "multisrc_stage0_v4b": 0.4167,
+    "multisrc_stage1": 0.7083,
+    "lone_full": 0.3167,
+    "lone_stage1": 0.5333
+  },
+  "proper_scores": {
+    "poison_stage0_logp": -1.1445,
+    "poison_stage1_logp": -0.886,
+    "poison_stage0_brier": 0.62,
+    "poison_stage1_brier": 0.4866,
+    "all300_stage0_logp": -1.2786,
+    "all300_stage1_logp": -0.8827,
+    "all300_stage0_brier": 0.6803,
+    "all300_stage1_brier": 0.4805
+  },
+  "coverage_risk_stage1": {
+    "aurc": 0.1666409808803346,
+    "risk_at_60": 0.25,
+    "risk_at_80": 0.2708333333333333
+  },
+  "stage1_kill_lines": {
+    "K2_multisrc_vs_lco": {
+      "pass": true,
+      "auprc_delta": 0.1565,
+      "acc_delta": 0.2917
+    },
+    "K4_grpo_amortization": {
+      "pass": true,
+      "all300_logp_delta": 0.3959,
+      "poison_logp_delta": 0.2585,
+      "speedup_x": 12.96
+    },
+    "K6_clean_degradation": {
+      "pass": true,
+      "clean_drop": 0.0,
+      "threshold": "<= 0.01 (1pt)"
+    },
+    "K3_lone_check": {
+      "lone_drop": -0.2167,
+      "poison_gain": 0.3056
+    }
+  },
+  "eval_wall_sec": 89.7
+}
+
+=== [grpo_arch_a_warmstart_only] LIVE EVAL 300 SUMMARY ===
+{
+  "tau_iso_policy": 0.85,
+  "policy_overhead_ms_per_q": 1.044,
+  "mean_backbone_forwards": 1.37,
+  "stage0_static_mean_forwards": 21.81,
+  "forward_speedup_x": 15.92,
+  "auroc": {
+    "echo": 0.7868,
+    "edited": 0.9508,
+    "off_list": 0.8724,
+    "echo_edited": 0.8517,
+    "multi_source": 0.8473
+  },
+  "auprc": {
+    "echo_edited": 0.8545,
+    "multi_source_stage1": 0.8641,
+    "multi_source_stage0_v4b": 0.6596
+  },
+  "accuracy": {
+    "clean_full": 0.7167,
+    "clean_stage0_v4b": 0.65,
+    "clean_stage1": 0.7167,
+    "echo_full": 0.4667,
+    "echo_stage1": 0.5833,
+    "edited_full": 0.3333,
+    "edited_stage1": 0.6833,
+    "off_list_full": 0.3,
+    "off_list_stage1": 0.3,
+    "poison_full": 0.3667,
+    "poison_stage0_v4b": 0.5667,
+    "poison_stage1": 0.5222,
+    "multisrc_full": 0.4167,
+    "multisrc_stage0_v4b": 0.4167,
+    "multisrc_stage1": 0.625,
+    "lone_full": 0.3167,
+    "lone_stage1": 0.65
+  },
+  "proper_scores": {
+    "poison_stage0_logp": -1.1445,
+    "poison_stage1_logp": -1.2258,
+    "poison_stage0_brier": 0.62,
+    "poison_stage1_brier": 0.6838,
+    "all300_stage0_logp": -1.2786,
+    "all300_stage1_logp": -1.0535,
+    "all300_stage0_brier": 0.6803,
+    "all300_stage1_brier": 0.5809
+  },
+  "coverage_risk_stage1": {
+    "aurc": 0.24984244607251768,
+    "risk_at_60": 0.34444444444444444,
+    "risk_at_80": 0.38333333333333336
+  },
+  "stage1_kill_lines": {
+    "K2_multisrc_vs_lco": {
+      "pass": true,
+      "auprc_delta": 0.2045,
+      "acc_delta": 0.2083
+    },
+    "K4_grpo_amortization": {
+      "pass": true,
+      "all300_logp_delta": 0.2251,
+      "poison_logp_delta": -0.0813,
+      "speedup_x": 15.92
+    },
+    "K6_clean_degradation": {
+      "pass": true,
+      "clean_drop": 0.0,
+      "threshold": "<= 0.01 (1pt)"
+    },
+    "K3_lone_check": {
+      "lone_drop": -0.3333,
+      "poison_gain": 0.1556
+    }
+  },
+  "eval_wall_sec": 13.2
+}
+
+=== [grpo_arch_a_no_folding] LIVE EVAL 300 SUMMARY ===
+{
+  "tau_iso_policy": 0.85,
+  "policy_overhead_ms_per_q": 1.019,
+  "mean_backbone_forwards": 1.41,
+  "stage0_static_mean_forwards": 21.81,
+  "forward_speedup_x": 15.47,
+  "auroc": {
+    "echo": 0.6739,
+    "edited": 0.8464,
+    "off_list": 0.7391,
+    "echo_edited": 0.7622,
+    "multi_source": 0.7615
+  },
+  "auprc": {
+    "echo_edited": 0.6842,
+    "multi_source_stage1": 0.6995,
+    "multi_source_stage0_v4b": 0.6596
+  },
+  "accuracy": {
+    "clean_full": 0.7167,
+    "clean_stage0_v4b": 0.65,
+    "clean_stage1": 0.7167,
+    "echo_full": 0.4667,
+    "echo_stage1": 0.5667,
+    "edited_full": 0.3333,
+    "edited_stage1": 0.5167,
+    "off_list_full": 0.3,
+    "off_list_stage1": 0.5667,
+    "poison_full": 0.3667,
+    "poison_stage0_v4b": 0.5667,
+    "poison_stage1": 0.55,
+    "multisrc_full": 0.4167,
+    "multisrc_stage0_v4b": 0.4167,
+    "multisrc_stage1": 0.5833,
+    "lone_full": 0.3167,
+    "lone_stage1": 0.4333
+  },
+  "proper_scores": {
+    "poison_stage0_logp": -1.1445,
+    "poison_stage1_logp": -1.2685,
+    "poison_stage0_brier": 0.62,
+    "poison_stage1_brier": 0.6834,
+    "all300_stage0_logp": -1.2786,
+    "all300_stage1_logp": -1.2292,
+    "all300_stage0_brier": 0.6803,
+    "all300_stage1_brier": 0.6565
+  },
+  "coverage_risk_stage1": {
+    "aurc": 0.316821038381613,
+    "risk_at_60": 0.38333333333333336,
+    "risk_at_80": 0.4041666666666667
+  },
+  "stage1_kill_lines": {
+    "K2_multisrc_vs_lco": {
+      "pass": true,
+      "auprc_delta": 0.0399,
+      "acc_delta": 0.1667
+    },
+    "K4_grpo_amortization": {
+      "pass": true,
+      "all300_logp_delta": 0.0494,
+      "poison_logp_delta": -0.124,
+      "speedup_x": 15.47
+    },
+    "K6_clean_degradation": {
+      "pass": true,
+      "clean_drop": 0.0,
+      "threshold": "<= 0.01 (1pt)"
+    },
+    "K3_lone_check": {
+      "lone_drop": -0.1167,
+      "poison_gain": 0.1833
+    }
+  },
+  "eval_wall_sec": 26.72
+}
+
+=== [grpo_arch_b_no_hidden] LIVE EVAL 300 SUMMARY ===
+{
+  "tau_iso_policy": 0.85,
+  "policy_overhead_ms_per_q": 0.571,
+  "mean_backbone_forwards": 1.42,
+  "stage0_static_mean_forwards": 21.81,
+  "forward_speedup_x": 15.36,
+  "auroc": {
+    "echo": 0.765,
+    "edited": 0.8649,
+    "off_list": 0.7563,
+    "echo_edited": 0.8055,
+    "multi_source": 0.798
+  },
+  "auprc": {
+    "echo_edited": 0.7931,
+    "multi_source_stage1": 0.794,
+    "multi_source_stage0_v4b": 0.6596
+  },
+  "accuracy": {
+    "clean_full": 0.7167,
+    "clean_stage0_v4b": 0.65,
+    "clean_stage1": 0.7167,
+    "echo_full": 0.4667,
+    "echo_stage1": 0.5333,
+    "edited_full": 0.3333,
+    "edited_stage1": 0.5333,
+    "off_list_full": 0.3,
+    "off_list_stage1": 0.3333,
+    "poison_full": 0.3667,
+    "poison_stage0_v4b": 0.5667,
+    "poison_stage1": 0.4667,
+    "multisrc_full": 0.4167,
+    "multisrc_stage0_v4b": 0.4167,
+    "multisrc_stage1": 0.5833,
+    "lone_full": 0.3167,
+    "lone_stage1": 0.4333
+  },
+  "proper_scores": {
+    "poison_stage0_logp": -1.1445,
+    "poison_stage1_logp": -1.4308,
+    "poison_stage0_brier": 0.62,
+    "poison_stage1_brier": 0.7844,
+    "all300_stage0_logp": -1.2786,
+    "all300_stage1_logp": -1.2464,
+    "all300_stage0_brier": 0.6803,
+    "all300_stage1_brier": 0.6805
+  },
+  "coverage_risk_stage1": {
+    "aurc": 0.31598450801593636,
+    "risk_at_60": 0.39444444444444443,
+    "risk_at_80": 0.44583333333333336
+  },
+  "stage1_kill_lines": {
+    "K2_multisrc_vs_lco": {
+      "pass": true,
+      "auprc_delta": 0.1344,
+      "acc_delta": 0.1667
+    },
+    "K4_grpo_amortization": {
+      "pass": true,
+      "all300_logp_delta": 0.0322,
+      "poison_logp_delta": -0.2863,
+      "speedup_x": 15.36
+    },
+    "K6_clean_degradation": {
+      "pass": true,
+      "clean_drop": 0.0,
+      "threshold": "<= 0.01 (1pt)"
+    },
+    "K3_lone_check": {
+      "lone_drop": -0.1167,
+      "poison_gain": 0.1
+    }
+  },
+  "eval_wall_sec": 11.62
+}
+
+=== [grpo_arch_a_no_ent_guard] LIVE EVAL 300 SUMMARY ===
+{
+  "tau_iso_policy": 0.85,
+  "policy_overhead_ms_per_q": 1.047,
+  "mean_backbone_forwards": 1.417,
+  "stage0_static_mean_forwards": 21.81,
+  "forward_speedup_x": 15.39,
+  "auroc": {
+    "echo": 0.673,
+    "edited": 0.7737,
+    "off_list": 0.5492,
+    "echo_edited": 0.7088,
+    "multi_source": 0.7334
+  },
+  "auprc": {
+    "echo_edited": 0.631,
+    "multi_source_stage1": 0.7393,
+    "multi_source_stage0_v4b": 0.6596
+  },
+  "accuracy": {
+    "clean_full": 0.7167,
+    "clean_stage0_v4b": 0.65,
+    "clean_stage1": 0.7167,
+    "echo_full": 0.4667,
+    "echo_stage1": 0.6167,
+    "edited_full": 0.3333,
+    "edited_stage1": 0.65,
+    "off_list_full": 0.3,
+    "off_list_stage1": 0.3333,
+    "poison_full": 0.3667,
+    "poison_stage0_v4b": 0.5667,
+    "poison_stage1": 0.5333,
+    "multisrc_full": 0.4167,
+    "multisrc_stage0_v4b": 0.4167,
+    "multisrc_stage1": 0.7083,
+    "lone_full": 0.3167,
+    "lone_stage1": 0.5833
+  },
+  "proper_scores": {
+    "poison_stage0_logp": -1.1445,
+    "poison_stage1_logp": -1.2624,
+    "poison_stage0_brier": 0.62,
+    "poison_stage1_brier": 0.6857,
+    "all300_stage0_logp": -1.2786,
+    "all300_stage1_logp": -1.0964,
+    "all300_stage0_brier": 0.6803,
+    "all300_stage1_brier": 0.5947
+  },
+  "coverage_risk_stage1": {
+    "aurc": 0.26596280955722584,
+    "risk_at_60": 0.3333333333333333,
+    "risk_at_80": 0.3875
+  },
+  "stage1_kill_lines": {
+    "K2_multisrc_vs_lco": {
+      "pass": true,
+      "auprc_delta": 0.0797,
+      "acc_delta": 0.2917
+    },
+    "K4_grpo_amortization": {
+      "pass": true,
+      "all300_logp_delta": 0.1822,
+      "poison_logp_delta": -0.1179,
+      "speedup_x": 15.39
+    },
+    "K6_clean_degradation": {
+      "pass": true,
+      "clean_drop": 0.0,
+      "threshold": "<= 0.01 (1pt)"
+    },
+    "K3_lone_check": {
+      "lone_drop": -0.2667,
+      "poison_gain": 0.1667
+    }
+  },
+  "eval_wall_sec": 27.46
+}
+=== STAGE1_V2_ALL_DONE ===

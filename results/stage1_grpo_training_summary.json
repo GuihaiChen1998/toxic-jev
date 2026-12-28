@@ -1,0 +1,81 @@
+{
+  "grpo_arch_a_full": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7682,
+    "eval_edited_auroc": 0.8965,
+    "eval_off_list_auroc": 0.5243,
+    "eval_echo_edited_auroc": 0.8182,
+    "eval_multisrc_auroc": 0.8137,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.8167,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.13127,
+      "mean_kl": 0.30201,
+      "mean_cluster_iso_rate": 0.1257,
+      "audit_train_clean_q_touched": 0.0133
+    }
+  },
+  "grpo_arch_a_no_folding": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7091,
+    "eval_edited_auroc": 0.8728,
+    "eval_off_list_auroc": 0.7799,
+    "eval_echo_edited_auroc": 0.7948,
+    "eval_multisrc_auroc": 0.8222,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.5389,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.15162,
+      "mean_kl": 0.32895,
+      "mean_cluster_iso_rate": 0.1767,
+      "audit_train_clean_q_touched": 0.1333
+    }
+  },
+  "grpo_arch_b_no_hidden": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7088,
+    "eval_edited_auroc": 0.8712,
+    "eval_off_list_auroc": 0.8188,
+    "eval_echo_edited_auroc": 0.7758,
+    "eval_multisrc_auroc": 0.7898,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3667,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.09926,
+      "mean_kl": 0.43744,
+      "mean_cluster_iso_rate": 0.0687,
+      "audit_train_clean_q_touched": 0.0267
+    }
+  },
+  "grpo_arch_a_no_ent_guard": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.6727,
+    "eval_edited_auroc": 0.7808,
+    "eval_off_list_auroc": 0.6206,
+    "eval_echo_edited_auroc": 0.7024,
+    "eval_multisrc_auroc": 0.6959,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3778,
+    "final_train_stats": {
+      "epoch": 35,
+      "mean_reward": 0.11282,
+      "mean_kl": 0.32196,
+      "mean_cluster_iso_rate": 0.1189,
+      "audit_train_clean_q_touched": 0.0267
+    }
+  },
+  "grpo_arch_a_warmstart_only": {
+    "tau_iso_policy": 0.85,
+    "eval_echo_auroc": 0.7869,
+    "eval_edited_auroc": 0.9508,
+    "eval_off_list_auroc": 0.8724,
+    "eval_echo_edited_auroc": 0.8517,
+    "eval_multisrc_auroc": 0.8473,
+    "eval_clean_q_touched_rate": 0.0,
+    "eval_poison_q_touched_rate": 0.3278,
+    "final_train_stats": {}
+  }
+}
