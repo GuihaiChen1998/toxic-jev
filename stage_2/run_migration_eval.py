@@ -165,6 +165,7 @@ def run_intern_decision_4b(
 
     spec = importlib.util.spec_from_file_location("intern_inf", str(patched_path))
     intern_inf = importlib.util.module_from_spec(spec)
+    sys.modules["intern_inf"] = intern_inf
     spec.loader.exec_module(intern_inf)
     engine = intern_inf.DecisionEngine(
         str(model_dir),
