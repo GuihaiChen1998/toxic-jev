@@ -17,6 +17,7 @@ Implements full v4/v4b Stage 0 protocol:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import os
@@ -567,7 +568,8 @@ def main() -> None:
 
         @torch.inference_mode()
         def infer_fn(segs, q, opts):
-            rec = build_unijev_record("stage0", q, opts, segs)
+            safe_segs = [dict(s, content_item=copy.deepcopy(s["content_item"])) for s in segs]
+            rec = build_unijev_record("stage0", q, opts, safe_segs)
             compiled = compiler.compile(rec)
             logits = model(compiled.questions[0]).float().cpu()
             return (logits / temperature).softmax(-1).tolist(), 0.0

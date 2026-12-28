@@ -42,12 +42,30 @@ def main() -> None:
     parser.add_argument("--chunk_map", type=str, required=True)
     parser.add_argument("--out_dir", type=str, default="/workspace/stage0_run/videomme")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--from_hf_cache", type=str, default="", help="Optional HF model repo containing cache/stage0_videomme_117.tar")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir).resolve()
     vid_dir = out_dir / "videos"
     sub_dir = out_dir / "subtitles"
     vid_dir.mkdir(parents=True, exist_ok=True)
+
+    # Fast path: restore pre-bundled 117-video + subtitle tar from HF cache
+    if args.from_hf_cache:
+        import os
+        import tarfile
+
+        tar_path = hf_hub_download(
+            repo_id=args.from_hf_cache,
+            repo_type="model",
+            filename="cache/stage0_videomme_117.tar",
+            token=os.environ.get("HF_TOKEN"),
+            local_dir=str(out_dir.parent),
+        )
+        with tarfile.open(tar_path, "r") as tf:
+            tf.extractall(out_dir.parent)
+        print(f"Restored 117 videos + subtitles from HF cache {args.from_hf_cache} -> {out_dir}", flush=True)
+        return
 
     # 1. Subtitles (7.5 MB)
     if not sub_dir.exists():
