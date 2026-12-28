@@ -98,6 +98,7 @@ def main() -> None:
 
     policy_names = [
         "grpo_arch_a_full",
+        "grpo_arch_a_warmstart_only",
         "grpo_arch_a_no_folding",
         "grpo_arch_b_no_hidden",
         "grpo_arch_a_no_ent_guard",
@@ -115,7 +116,8 @@ def main() -> None:
         cfg = ckpt["config"]
         tau_iso = float(ckpt["tau_iso_policy"])
 
-        policy = SetToxicityPolicy(in_dim=1052, d_model=256, n_layers=2, n_heads=4, dropout=0.1).to(device)
+        mkw = ckpt.get("model_kwargs") or dict(in_dim=1052, low_dim=28, d_low=128, d_neural=64, n_layers=2, n_heads=4, dropout=0.15)
+        policy = SetToxicityPolicy(**mkw).to(device)
         policy.load_state_dict(ckpt["state_dict"])
         policy.eval()
 
