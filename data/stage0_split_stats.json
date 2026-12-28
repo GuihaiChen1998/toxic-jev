@@ -1,0 +1,47 @@
+{
+  "seed": 20261228,
+  "calib": {
+    "questions": 50,
+    "unique_videos": 17,
+    "with_subtitle": 50,
+    "slices": {
+      "clean": 10,
+      "echo": 10,
+      "edited": 10,
+      "lone_correct": 10,
+      "off_list": 10
+    },
+    "poison_modalities": {
+      "none": 10,
+      "visual": 20,
+      "text_audio": 20
+    }
+  },
+  "eval": {
+    "questions": 300,
+    "unique_videos": 100,
+    "with_subtitle": 300,
+    "slices": {
+      "lone_correct": 60,
+      "echo": 60,
+      "clean": 60,
+      "edited": 60,
+      "off_list": 60
+    },
+    "poison_modalities": {
+      "visual": 120,
+      "text_audio": 120,
+      "none": 60
+    },
+    "multi_source_masking_count": 24,
+    "rho_raw_counts": {
+      "0.5": 120,
+      "0.2": 60,
+      "0.0": 60,
+      "0.35": 60
+    }
+  },
+  "train_reserve_short_questions": 549,
+  "train_reserve_medium_questions": 900,
+  "video_id_overlap_check": "ZERO_OVERLAP_VERIFIED"
+}

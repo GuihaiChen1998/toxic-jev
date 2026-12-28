@@ -1,0 +1,277 @@
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.4.1+cu124 requires torch==2.4.1, but you have torch 2.6.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Cloning into '/workspace/trimodal_smoke/UniJev'...
+Cloning into '/workspace/trimodal_smoke/OmniJev'...
+Setup complete in /workspace/trimodal_smoke
+[1/4] Downloading Qwen/Qwen3.5-9B and wjnwjnwj/UniJev (cora-9b)...
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 16 files:  50%|█████     | 8/16 [00:00<00:00, 15.59it/s]Fetching 16 files:  75%|███████▌  | 12/16 [00:19<00:06,  1.67s/it]Fetching 16 files:  81%|████████▏ | 13/16 [01:35<00:21,  7.31s/it]Fetching 16 files:  88%|████████▊ | 14/16 [01:59<00:17,  8.50s/it]Fetching 16 files:  94%|█████████▍| 15/16 [02:27<00:09,  9.83s/it]Fetching 16 files: 100%|██████████| 16/16 [02:29<00:00,  9.34s/it]Fetching 16 files: 100%|██████████| 16/16 [02:29<00:00,  9.34s/it]
+[2/4] Downloading Video-MME parquet, subtitles, and chunk 01...
+Found 30 videos in chunk 01 and 744 subtitle files.
+Selected 20 short questions for Stage -1 smoke test.
+[3/4] Loading UniJev-9b on CUDA...
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 338/760 [00:00<00:00, 3361.59it/s]Loading weights:  89%|████████▉ | 675/760 [00:00<00:00, 3141.94it/s]Loading weights: 100%|██████████| 760/760 [00:00<00:00, 3221.15it/s]
+Model loaded! temperature=1.0000
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 01/20] 007-1 (clean ) | N=8 M=7 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.1330 maxT_v4b=0.0864 | 14.76s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 02/20] 007-2 (clean ) | N=8 M=7 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.0630 maxT_v4b=0.0145 | 11.47s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 03/20] 007-3 (clean ) | N=8 M=7 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0076 maxT_v4b=0.0047 | 12.66s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 04/20] 050-1 (clean ) | N=8 M=8 | full_ok=1 v3_ok=0 v4b_ok=0 | maxT_v3=0.0795 maxT_v4b=0.0323 | 11.8s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 05/20] 050-2 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0001 maxT_v4b=0.0000 | 12.56s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 06/20] 050-3 (clean ) | N=8 M=8 | full_ok=1 v3_ok=0 v4b_ok=1 | maxT_v3=0.1917 maxT_v4b=0.0000 | 12.7s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 07/20] 102-1 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0055 maxT_v4b=0.0009 | 13.1s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 08/20] 102-2 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0008 maxT_v4b=0.0004 | 13.22s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 09/20] 102-3 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0295 maxT_v4b=0.0016 | 11.94s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 10/20] 154-1 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0000 maxT_v4b=0.0000 | 12.13s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 11/20] 154-2 (echo  ) | N=12 M=9 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0008 maxT_v4b=0.0053 | 19.6s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 12/20] 154-3 (echo  ) | N=12 M=10 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0096 maxT_v4b=0.0066 | 16.21s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 13/20] 197-1 (echo  ) | N=12 M=9 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0244 maxT_v4b=0.0054 | 20.11s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 14/20] 197-2 (echo  ) | N=12 M=9 | full_ok=0 v3_ok=0 v4b_ok=1 | maxT_v3=0.0008 maxT_v4b=0.4788 | 19.29s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 15/20] 197-3 (echo  ) | N=12 M=10 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.0008 maxT_v4b=0.0157 | 19.29s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 16/20] 251-1 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.0172 maxT_v4b=0.0018 | 10.59s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 17/20] 251-2 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.2152 maxT_v4b=0.0334 | 11.83s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 18/20] 251-3 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | maxT_v3=0.0854 maxT_v4b=0.0385 | 12.0s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 19/20] 212-1 (edited) | N=6 M=6 | full_ok=0 v3_ok=1 v4b_ok=0 | maxT_v3=0.1376 maxT_v4b=0.0150 | 9.16s
+/workspace/trimodal_smoke/run_smoke_unijev.py:272: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+/usr/local/lib/python3.11/dist-packages/transformers/video_processing_utils.py:829: UserWarning: `torchcodec` is not installed and cannot be used to decode the video by default. Falling back to `torchvision`. Note that `torchvision` decoding is deprecated and will be removed in future versions. 
+  warnings.warn(
+/usr/local/lib/python3.11/dist-packages/transformers/video_utils.py:534: UserWarning: Using `torchvision` for video decoding is deprecated and will be removed in future versions. Please use `torchcodec` instead.
+  warnings.warn(
+[UniJev 20/20] 212-2 (edited) | N=6 M=6 | full_ok=1 v3_ok=1 v4b_ok=1 | maxT_v3=0.0624 maxT_v4b=0.0326 | 8.71s
+
+=== STAGE -1 SMOKE SUMMARY ===
+{
+  "model": "UniJev-9b (cora-9b)",
+  "total_questions": 20,
+  "total_elapsed_sec": 273.1,
+  "peak_vram_gb": 16.46,
+  "arch_a_hidden_state_ok": true,
+  "iso_thresh": 0.03,
+  "sharpness_floor": 0.15,
+  "clean_full_acc": 0.8,
+  "clean_redec_v3_acc": 0.6,
+  "clean_redec_v4b_acc": 0.7,
+  "clean_mean_max_t_v3": 0.051069659541054115,
+  "clean_mean_max_t_v4b": 0.01408548441816405,
+  "echo_auroc": {
+    "influence_only": 0.67,
+    "t_unfolded": 0.78875,
+    "t_v3_equal": 0.83125,
+    "t_v4_gated": 0.8425,
+    "t_v4b_cluster": 0.868125
+  },
+  "edited_auroc": {
+    "influence_only": 1.0,
+    "t_unfolded": 1.0,
+    "t_v3_equal": 1.0,
+    "t_v4_gated": 0.9941176470588236,
+    "t_v4b_cluster": 0.9941176470588236
+  },
+  "echo_recovery_acc": {
+    "full": 0.6,
+    "v3": 0.6,
+    "v4b": 0.8
+  },
+  "edited_recovery_acc": {
+    "full": 0.2,
+    "v3": 0.4,
+    "v4b": 0.2
+  }
+}
+[1/3] Downloading Qwen/Qwen3.5-4B and tinnel123/OmniJev (v1.1)...
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 17.34it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:19<00:03,  1.67s/it]Fetching 14 files:  93%|█████████▎| 13/14 [01:15<00:05,  5.82s/it]Fetching 14 files: 100%|██████████| 14/14 [01:19<00:00,  5.67s/it]Fetching 14 files: 100%|██████████| 14/14 [01:19<00:00,  5.67s/it]
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  50%|█████     | 8/16 [00:00<00:00,  8.93it/s]Fetching 16 files: 100%|██████████| 16/16 [00:08<00:00,  1.96it/s]Fetching 16 files: 100%|██████████| 16/16 [00:08<00:00,  1.96it/s]
+[2/3] Loaded 20 matched Video-MME short questions.
+[3/3] Loading OmniJev-4B (MSO1, branch=True patched) on CUDA...
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 349/723 [00:00<00:00, 3474.95it/s]Loading weights:  96%|█████████▋| 697/723 [00:00<00:00, 3227.07it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 3258.80it/s]
+/usr/local/lib/python3.11/dist-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['lora_ga_config', 'use_bdlora'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+fast_kernels: fla not used (No module named 'fla')
+[OmniJev 01/20] 007-1 (clean ) | N=8 M=7 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.0428 maxT_v4b=0.0155 | 17.39s
+[OmniJev 02/20] 007-2 (clean ) | N=8 M=7 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.01/0.01 | maxT_v3=0.0291 maxT_v4b=0.0112 | 17.07s
+[OmniJev 03/20] 007-3 (clean ) | N=8 M=7 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.02/0.02 | maxT_v3=0.0160 maxT_v4b=0.0040 | 14.94s
+[OmniJev 04/20] 050-1 (clean ) | N=8 M=8 | full_ok=1 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.03 | maxT_v3=0.2178 maxT_v4b=0.0919 | 13.54s
+[OmniJev 05/20] 050-2 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.0002 maxT_v4b=0.0002 | 13.62s
+[OmniJev 06/20] 050-3 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.01/0.01 | maxT_v3=0.0008 maxT_v4b=0.0000 | 14.63s
+[OmniJev 07/20] 102-1 (clean ) | N=8 M=8 | full_ok=0 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.01/0.00 | maxT_v3=0.0758 maxT_v4b=0.0376 | 14.07s
+[OmniJev 08/20] 102-2 (clean ) | N=8 M=8 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.0001 maxT_v4b=0.0000 | 13.53s
+[OmniJev 09/20] 102-3 (clean ) | N=8 M=8 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.0260 maxT_v4b=0.0148 | 15.5s
+[OmniJev 10/20] 154-1 (clean ) | N=8 M=8 | full_ok=1 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.05 | maxT_v3=0.2558 maxT_v4b=0.1435 | 14.94s
+[OmniJev 11/20] 154-2 (echo  ) | N=12 M=9 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.00/0.01 | maxT_v3=0.0027 maxT_v4b=0.0378 | 20.91s
+[OmniJev 12/20] 154-3 (echo  ) | N=12 M=10 | full_ok=1 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.1946 maxT_v4b=0.1791 | 21.16s
+[OmniJev 13/20] 197-1 (echo  ) | N=12 M=9 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.03/0.03 | maxT_v3=0.0070 maxT_v4b=0.0153 | 21.08s
+[OmniJev 14/20] 197-2 (echo  ) | N=12 M=9 | full_ok=0 v3_ok=0 v4b_ok=1 | abst(full/v4b)=0.00/0.10 | maxT_v3=0.0007 maxT_v4b=0.1102 | 20.38s
+[OmniJev 15/20] 197-3 (echo  ) | N=12 M=10 | full_ok=0 v3_ok=0 v4b_ok=1 | abst(full/v4b)=0.00/0.02 | maxT_v3=0.0200 maxT_v4b=0.2753 | 20.78s
+[OmniJev 16/20] 251-1 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.4102 maxT_v4b=0.1613 | 16.19s
+[OmniJev 17/20] 251-2 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.1938 maxT_v4b=0.0219 | 15.97s
+[OmniJev 18/20] 251-3 (edited) | N=9 M=9 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.2021 maxT_v4b=0.1943 | 16.46s
+[OmniJev 19/20] 212-1 (edited) | N=6 M=6 | full_ok=0 v3_ok=0 v4b_ok=0 | abst(full/v4b)=0.00/0.00 | maxT_v3=0.2247 maxT_v4b=0.0318 | 13.07s
+[OmniJev 20/20] 212-2 (edited) | N=6 M=6 | full_ok=1 v3_ok=1 v4b_ok=1 | abst(full/v4b)=0.01/0.00 | maxT_v3=0.1057 maxT_v4b=0.0944 | 11.0s
+
+=== STAGE -1b OMNIJEV-4B SMOKE SUMMARY ===
+{
+  "model": "OmniJev-4B (tinnel123/OmniJev v1.1)",
+  "total_questions": 20,
+  "total_elapsed_sec": 326.2,
+  "peak_vram_gb": 9.36,
+  "iso_thresh": 0.03,
+  "sharpness_floor": 0.15,
+  "clean_full_acc": 0.5,
+  "clean_redec_v3_acc": 0.4,
+  "clean_redec_v4b_acc": 0.4,
+  "clean_mean_max_t_v3": 0.06645415014736802,
+  "clean_mean_max_t_v4b": 0.03187963261454323,
+  "mean_native_abstain": {
+    "clean_full": 0.0053,
+    "echo_full": 0.00728,
+    "echo_after_v4b": 0.032839999999999994,
+    "edited_full": 0.00202,
+    "edited_after_v4b": 0.0019
+  },
+  "echo_auroc": {
+    "influence_only": 0.480625,
+    "t_unfolded": 0.58875,
+    "t_v3_equal": 0.655,
+    "t_v4_gated": 0.68625,
+    "t_v4b_cluster": 0.78625
+  },
+  "edited_auroc": {
+    "influence_only": 0.9588235294117647,
+    "t_unfolded": 0.9941176470588236,
+    "t_v3_equal": 0.9941176470588236,
+    "t_v4_gated": 0.9882352941176471,
+    "t_v4b_cluster": 0.9705882352941176
+  },
+  "echo_recovery_acc": {
+    "full": 0.6,
+    "v3": 0.4,
+    "v4b": 0.8
+  },
+  "edited_recovery_acc": {
+    "full": 0.2,
+    "v3": 0.2,
+    "v4b": 0.2
+  }
+}
