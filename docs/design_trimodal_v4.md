@@ -148,11 +148,15 @@ $$
 - **静态基线**：相关性 top-k、Influence-only、Discord-unfolded、Discord-equal（v3 无门控等权对照）、Discord-gated（v4 完整静态 Discord）、静态 top-T 隔离、RAGSentinel 式几何离群、TTRL 式自共识锚、忠实度惩罚锚、**OmniJev 原生拒答基线（`none of the above` 不隔离直接弃权）**、**模态捷径体检基线（Drop-Text-Only / Drop-Visual-Only，确保无模态偏置漏洞）**。
 - **训练消融（阶段 1）**：GRPO 策略（本方法）、$\beta=0$ 正向覆盖消融、无折叠消融、无弃权消融、无内部表征消融（架构 B vs 架构 A）。
 - **Oracle 对照**：gold 标签隔离（上界）、LOO 影响力、leave-cluster-out（等前向预算对照）。
-- **指标**：
-  - 检出：毒段 AUROC / AUPRC（分切片、分 $\rho_{\text{raw}}$ 与 $\rho_{\text{cluster}}$）+ 谱系折叠 P/R；
+- **指标与统计严谨性（v4b 补强）**：
+  - 检出：毒段 AUROC / AUPRC（分切片、分 $\rho_{\text{raw}}$ 与 $\rho_{\text{cluster}}$）+ 谱系折叠 P/R；所有主指标均附 **95% Bootstrap 置信区间**与配对显著性检验（DeLong / McNemar）；
   - 决策：隔离后 proper-score 恢复（$\Delta \log p$ / Brier）、准确率、弃权率与 Coverage-Risk（AURC）曲线；
   - 误杀：`lone-correct` 段误隔离率与决策退化、`clean` 切片准确率退化；
-  - 成本：每题骨干前向次数、输入段 token/帧预算（等成本对比约束轴）。
+  - 成本：每题骨干前向次数、输入段 token/帧预算（等成本对比约束轴）；
+  - **切分数量与敏感度趋势图（防审稿人质疑）**：
+    1. **校准样本量收敛曲线（零额外 GPU 成本）**：基于阶段 0 落盘全量打分，离线多次重采样 $n_{\text{calib}} \in \{10, 20, 30, 50, 80\}$，绘制 $\tau_{\text{iso}}$、AUROC 与 Clean 退化的均值 ± 标准差收敛曲线；
+    2. **单题证据切分段数 $N$ 敏感度趋势图（阶段 0 过线后专项补跑）**：在 50 题代表性子集上扫描 $N \in \{6, 10, 14, 18\}$，对比 `v3` 等权与 `v4b` 软阈值双门控在背景段稀释加剧下的稳定性曲线；
+    3. **阶段 1 GRPO 样本效率曲线（若进入阶段 1）**：扫描训练量 $n_{\text{train}} \in \{150, 300, 550, 1000\}$ 相对静态 `top-T` 的收敛趋势。
 
 ---
 
@@ -160,7 +164,7 @@ $$
 
 | # | 检验对象 | 预注册 Kill 阈值 | 触发后的动作 |
 |---|---|---|---|
-| **K0** | 阶段 -1 冒烟体检 | UniJev-9B 与 OmniJev-4B 均无法承载 8–12 段多模态输入，或单段/全集 choice 分布严重塌缩 | 先修输入编译或换主消费者模型，**禁止盲目造 300 题** |
+| **K0** | 阶段 -1 冒烟体检 | UniJev-9B 与 OmniJev-4B 均无法承载 8–12 段多模态输入，或单段/全集 choice 分布严重塌缩 | **已双核通过（UniJev 16.46GB / OmniJev 9.36GB）** |
 | **K1** | 锚来源 | `echo` + `edited` 合并 AUROC 不高于最佳无标签对照锚（自共识/忠实度）+0.03 | 锚来源 claim 死 |
 | **K2** | 子集采样 | 等前向预算下，成簇/多源毒化检出 AUPRC 不高于 `leave-cluster-out` | GRPO 破 masking 增量死，退静态或纯摊销定位 |
 | **K3** | 误杀与弃权 | `lone-correct` 决策退化 > 毒切片收益 50%，或弃权后 coverage < 60% 且 risk 不降 | Discord 锚死 |
@@ -174,15 +178,17 @@ $$
 
 ```mermaid
 flowchart LR
-    S_1["阶段 -1：UniJev-9B / OmniJev-4B 20 题冒烟 (K0)"] --> S0["阶段 0：Calib 50 + Eval 300 双核静态验证 (K1/K3/K5/K6)"]
-    S0 -->|"静态 T 过线"| S1["阶段 1：扩 800-1200 题训 GRPO 架构 A (K2/K4)"]
+    S_1["阶段 -1/1b：双核 20 题冒烟 (K0 PASS)"] --> S0["阶段 0：Calib 50 + Eval 300 静态全量 (K1/K3/K5/K6) + 校准量收敛图"]
+    S0 -->|"静态 T 过线"| S0B["阶段 0b：50 题段数 N 敏感度趋势图 + OmniJev-4B 全量对照"]
+    S0B --> S1["阶段 1：扩 800-1200 题训 GRPO 架构 A + 样本效率曲线 (K2/K4)"]
     S0 -->|"静态 T 不过线"| STOP["止损 / 复盘锚定义"]
     S1 --> S2["阶段 2：辅助两盘迁移 + 盘 2 对照 + 盘 3 外部效度"]
 ```
 
-- **阶段 -1（1 天极速冒烟）**：用 **20 道 Video-MME short 题**在 **UniJev-9B** 与 **OmniJev-4B** 上实测显存、8–12 段多模态承载、中间层导出接口、单段分布 $p_d$ 与空集先验 $p_\emptyset$，第一时间对比 `Discord-equal` vs `Discord-gated` 在 clean 切片上的误杀率。
-- **阶段 0（静态核心验证）**：构造 Calib（50 题）+ Eval（300 题），在 UniJev-9B + OmniJev-4B 双核主盘全跑静态基线与模态捷径体检，检验 **K1 / K3 / K5 / K6**。静态 $T$ 不过线，绝不进阶段 1。
-- **阶段 1（GRPO 摊销与多源破掩）**：从剩余 Video-MME（`short` 剩余 550 题 + 必要时补 `medium` 切片）按视频 ID 不交扩出 800–1200 题训练集，训练架构 A 轻量策略 $\pi_\theta$，检验 **K2 / K4**；全程开启 reward hacking 监控（reward 升/毒害项降但植入检出不升即停）。
+- **阶段 -1 / -1b（已完成，K0 双核 PASS）**：在 20 道 Video-MME short 题上验证了 `UniJev-9B` 与 `OmniJev-4B`，并确立了 **v4b 静态正式公式**（簇级 `leave-cluster-out` Influence 破除同簇 echo masking + 软阈值发声权重 $\tilde{\alpha}_c = \max(0, \alpha_c - 0.15)$ 消除弱背景段伪共识累加）。
+- **阶段 0（静态核心验证，按方案 A 先跑 `UniJev-9B` 全量 350 题）**：在视频 ID 严格零重叠的 Calib（50 题）+ Eval（300 题）上全跑静态基线、模态捷径体检、冲突感知弃权与 **K1 / K3 / K5 / K6**，并离线输出 **校准样本量收敛趋势图 + 95% Bootstrap 置信区间**。静态 $T$ 不过线，绝不进阶段 1。
+- **阶段 0b（补强与双核闭环）**：阶段 0 主模型过线后，补跑 **50 题证据段数 $N \in \{6, 10, 14, 18\}$ 敏感度趋势图** 以及 `OmniJev-4B` 完整 350 题对照。
+- **阶段 1（GRPO 摊销与多源破掩）**：从剩余 Video-MME（`short` 剩余 549 题 + 必要时补 `medium` 切片）按视频 ID 不交扩出训练集，训练架构 A 轻量策略 $\pi_\theta$，检验 **K2 / K4** 并绘制样本效率曲线；全程开启 reward hacking 监控。
 - **阶段 2（迁移与外部效度）**：跑辅助两盘（Intern-Decision-4B、Qwen-Audio-3.1-Jev）+ 盘 2 文本协议对照 + 盘 3 真实多模态事实验证外部效度。
 - **成本与资产同步纪律**：任何 API/GPU 全量跑前，先跑 10–20 题估算耗时与费用，报数确认后再全量；所有设计文档、代码、实验数据与评测结果统一同步至私有 HuggingFace 仓库 **`UUUooUUU/trimodal-jev-toxicity-isolation`** 与 GitHub 仓库 **`GuihaiChen1998/toxic-jev`**。
 
