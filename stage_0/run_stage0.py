@@ -635,7 +635,11 @@ def main() -> None:
             return (logits / temperature).softmax(-1).tolist(), 0.0
 
     else:
+        import torch
         from huggingface_hub import snapshot_download
+
+        torch.set_num_threads(4)
+        install_media_decode_cache(max_entries=64)
 
         omnijev_repo = workdir / "OmniJev"
         sys.path.insert(0, str(omnijev_repo))
