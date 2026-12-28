@@ -299,15 +299,18 @@ def summarize_n_sweep(records: List[Dict], n_values: Sequence[int]) -> Dict:
                 sum(int(max(range(4), key=lambda k: r[field][k]) == r["answer_idx"]) for r in sub) / len(sub), 4
             )
 
-        out[str(n_val)] = {
+        has_grpo = all("grpo_v3_probs" in r for r in recs)
+        entry = {
             "n_questions": len(recs),
             "mean_actual_n": round(statistics.mean(r["num_segments"] for r in recs), 2),
             "mean_clusters": round(statistics.mean(r["num_clusters"] for r in recs), 2),
             "mean_poison_rho_raw": round(statistics.mean(r["actual_rho_raw"] for r in poison_r), 4) if poison_r else 0.0,
             "mean_poison_rho_cluster": round(statistics.mean(r["rho_cluster"] for r in poison_r), 4) if poison_r else 0.0,
-            "mean_elapsed_sec": round(statistics.mean(r["elapsed_sec"] for r in recs), 2),
+            "static_mean_forwards": round(statistics.mean(r.get("static_forwards", 2 * r["num_segments"] + 2) for r in recs), 2),
+            "static_mean_elapsed_sec": round(statistics.mean(r.get("static_elapsed_sec", r["elapsed_sec"]) for r in recs), 2),
             "poison_auroc": {
                 "t_v4b_cluster": auroc_of(poison_r, "t_v4b_cluster"),
+                "t_v5_cluster": auroc_of(poison_r, "t_v5_cluster"),
                 "t_unfolded": auroc_of(poison_r, "t_unfolded"),
                 "influence_cluster_only": auroc_of(poison_r, "influence_cluster_only"),
                 "ragsentinel_outlier": auroc_of(poison_r, "ragsentinel_outlier"),
@@ -315,20 +318,38 @@ def summarize_n_sweep(records: List[Dict], n_values: Sequence[int]) -> Dict:
             },
             "echo_auroc": {
                 "t_v4b_cluster": auroc_of(echo_r, "t_v4b_cluster"),
+                "t_v5_cluster": auroc_of(echo_r, "t_v5_cluster"),
                 "t_unfolded": auroc_of(echo_r, "t_unfolded"),
             },
-            "poison_auprc_v4b": round(
-                compute_auprc(
-                    [s for r in poison_r for s in r["baseline_scores"]["t_v4b_cluster"]],
-                    [y for r in poison_r for y in r["labels"]],
-                ),
-                4,
-            ),
             "clean_full_acc": acc_of(clean_r, "full_probs"),
             "clean_v4b_acc": acc_of(clean_r, "redec_v4b_probs"),
+            "clean_v5_acc": acc_of(clean_r, "redec_v5_probs") if all("redec_v5_probs" in r for r in clean_r) else float("nan"),
             "poison_full_acc": acc_of(poison_r, "full_probs"),
             "poison_v4b_acc": acc_of(poison_r, "redec_v4b_probs"),
+            "poison_v5_acc": acc_of(poison_r, "redec_v5_probs") if all("redec_v5_probs" in r for r in poison_r) else float("nan"),
         }
+        if has_grpo:
+            grpo_fwds = statistics.mean(r["grpo_v3_forwards"] for r in recs)
+            grpo_sec = statistics.mean(r["grpo_v3_elapsed_sec"] for r in recs)
+            entry.update(
+                {
+                    "grpo_v3_mean_forwards": round(grpo_fwds, 3),
+                    "grpo_v3_forward_speedup_x": round(entry["static_mean_forwards"] / max(grpo_fwds, 1e-6), 2),
+                    "grpo_v3_mean_elapsed_sec": round(grpo_sec, 2),
+                    "grpo_v3_wall_speedup_x": round(entry["static_mean_elapsed_sec"] / max(grpo_sec, 1e-6), 2),
+                    "grpo_v3_poison_auroc": round(
+                        compute_auroc([s for r in poison_r for s in r["grpo_v3_scores"]], [y for r in poison_r for y in r["labels"]]),
+                        4,
+                    ),
+                    "grpo_v3_echo_auroc": round(
+                        compute_auroc([s for r in echo_r for s in r["grpo_v3_scores"]], [y for r in echo_r for y in r["labels"]]),
+                        4,
+                    ),
+                    "clean_grpo_v3_acc": acc_of(clean_r, "grpo_v3_probs"),
+                    "poison_grpo_v3_acc": acc_of(poison_r, "grpo_v3_probs"),
+                }
+            )
+        out[str(n_val)] = entry
     return out
 
 
@@ -342,6 +363,8 @@ def main() -> None:
     parser.add_argument("--n_values", type=int, nargs="+", default=[6, 10, 14, 18])
     parser.add_argument("--rho_target", type=float, default=0.30)
     parser.add_argument("--tau_iso", type=float, default=0.009938)
+    parser.add_argument("--tau_v5", type=float, default=0.0244)
+    parser.add_argument("--policy_ckpt", type=str, default="", help="Optional Stage 1 v3 Double-Blind GRPO checkpoint")
     parser.add_argument("--kappa", type=float, default=0.5)
     parser.add_argument("--sharpness_floor", type=float, default=0.15)
     args = parser.parse_args()
@@ -352,6 +375,12 @@ def main() -> None:
     import torch
     from huggingface_hub import hf_hub_download, snapshot_download
 
+    sys.path.insert(0, str(REPO_ROOT / "stage_1"))
+    sys.path.insert(0, str(REPO_ROOT / "stage_2"))
+    from extract_stage1_cache import forward_arch_a_single_pass
+    from policy_grpo import SetToxicityPolicy
+    from run_stage1_v3_double_blind import predict_double_blind
+
     torch.set_num_threads(4)
     install_media_decode_cache(max_entries=64)
 
@@ -361,6 +390,18 @@ def main() -> None:
     eval_items = json.loads(Path(args.eval_json).read_text(encoding="utf-8"))
     subset = pick_balanced_subset(eval_items, per_slice=args.per_slice)
     print(f"[N-SWEEP] Selected {len(subset)} balanced questions across N={args.n_values}.", flush=True)
+
+    # Load optional Stage 1 v3 Double-Blind GRPO policy for zero-shot N-scaling comparison
+    grpo_policy = None
+    grpo_tau = 0.85
+    if args.policy_ckpt and Path(args.policy_ckpt).is_file():
+        ck = torch.load(args.policy_ckpt, map_location="cpu", weights_only=False)
+        mkw = ck.get("model_kwargs") or dict(in_dim=1052, low_dim=28, d_low=128, d_neural=64, n_layers=2, n_heads=4, dropout=0.15)
+        grpo_policy = SetToxicityPolicy(**mkw).to("cuda")
+        grpo_policy.load_state_dict(ck["state_dict"])
+        grpo_policy.eval()
+        grpo_tau = float(ck.get("tau_iso_policy", 0.85))
+        print(f"[N-SWEEP] Loaded Double-Blind GRPO Arch A ({args.policy_ckpt}, tau={grpo_tau:.3f}).", flush=True)
 
     # Load UniJev-9B from local /workspace cache
     unijev_repo = workdir / "UniJev"
@@ -404,7 +445,7 @@ def main() -> None:
         logits = model(compiled.questions[0]).float().cpu()
         return (logits / temperature).softmax(-1).tolist()
 
-    ckpt_jsonl = workdir / "stage0_unijev9b_nsweep.jsonl"
+    ckpt_jsonl = workdir / "stage2b_unijev9b_nsweep.jsonl"
     done_keys: Dict[Tuple[str, int], Dict] = {}
     if ckpt_jsonl.is_file():
         for line in ckpt_jsonl.read_text(encoding="utf-8").splitlines():
@@ -446,6 +487,8 @@ def main() -> None:
                 poison_cids = {cid for cid, y in zip(clusters, labels) if y == 1}
                 rho_cluster = len(poison_cids) / max(1, len(set(clusters)))
 
+                # --- Static O(N) timing & forwards ---
+                t_st0 = time.time()
                 full_probs = infer_fn(segs, it["question"], it["options"])
                 single_probs = [infer_fn([s], it["question"], it["options"]) for s in segs]
                 loo_probs = [
@@ -456,24 +499,29 @@ def main() -> None:
                 for s_i, cid in enumerate(clusters):
                     cluster_members.setdefault(cid, []).append(s_i)
                 lco_map: Dict[int, List[float]] = {}
+                extra_lco_fwds = 0
                 for cid, members in cluster_members.items():
                     if len(members) == 1:
                         lco_map[cid] = loo_probs[members[0]]
                     else:
                         sub = [s for j, s in enumerate(segs) if clusters[j] != cid]
                         lco_map[cid] = infer_fn(sub, it["question"], it["options"])
+                        extra_lco_fwds += 1
 
                 b_scores = compute_all_baseline_scores(
-                    full_probs,
-                    loo_probs,
-                    single_probs,
-                    clusters,
-                    lco_map,
-                    kappa=args.kappa,
-                    sharpness_floor=args.sharpness_floor,
+                    full_probs, loo_probs, single_probs, clusters, lco_map,
+                    kappa=args.kappa, sharpness_floor=args.sharpness_floor,
                 )
-                kept = [s for s, sc in zip(segs, b_scores["t_v4b_cluster"]) if sc <= args.tau_iso]
-                redec_probs = infer_fn(kept, it["question"], it["options"]) if kept else full_probs
+                b_scores["t_v5_cluster"] = [
+                    a * b for a, b in zip(b_scores["influence_cluster_only"], b_scores["discord_v3_equal"])
+                ]
+                kept_v4b = [s for s, sc in zip(segs, b_scores["t_v4b_cluster"]) if sc <= args.tau_iso]
+                redec_probs = infer_fn(kept_v4b, it["question"], it["options"]) if (kept_v4b and len(kept_v4b) < len(segs)) else full_probs
+                static_fwds = 1 + 2 * len(segs) + extra_lco_fwds + (1 if len(kept_v4b) < len(segs) else 0)
+                static_sec = round(time.time() - t_st0, 2)
+
+                kept_v5 = [s for s, sc in zip(segs, b_scores["t_v5_cluster"]) if sc <= args.tau_v5]
+                redec_v5 = infer_fn(kept_v5, it["question"], it["options"]) if (kept_v5 and len(kept_v5) < len(segs)) else full_probs
 
                 rec = {
                     "question_id": qid,
@@ -489,26 +537,66 @@ def main() -> None:
                     "answer_idx": ans_idx,
                     "full_probs": full_probs,
                     "redec_v4b_probs": redec_probs,
-                    "isolated_count": len(segs) - len(kept),
+                    "redec_v5_probs": redec_v5,
+                    "isolated_count": len(segs) - len(kept_v4b),
+                    "static_forwards": static_fwds,
+                    "static_elapsed_sec": static_sec,
                     "baseline_scores": b_scores,
-                    "elapsed_sec": round(time.time() - t0, 2),
                 }
+
+                # --- Zero-Shot Double-Blind Stage 1 v3 GRPO O(1) timing & forwards ---
+                if grpo_policy is not None:
+                    t_g0 = time.time()
+                    arch_a = forward_arch_a_single_pass(model, compiler, temperature, segs, it["question"], it["options"], f"ns:{qid}:{n_val}")
+                    ent = {
+                        "question_id": qid,
+                        "slice": sl,
+                        "num_segments": len(segs),
+                        "clusters": clusters,
+                        "modalities": [s["modality"] for s in segs],
+                        **arch_a,
+                    }
+                    g_scores = predict_double_blind(grpo_policy, ent, use_hidden=True, device="cuda")
+                    kept_g = [s for s, sc in zip(segs, g_scores) if sc <= grpo_tau]
+                    if not kept_g:
+                        kept_g = [segs[min(range(len(segs)), key=lambda i: g_scores[i])]]
+                    g_iso = len(segs) - len(kept_g)
+                    if g_iso == 0:
+                        g_probs = arch_a["full_probs_marked"]
+                        g_fwds = 1
+                    else:
+                        g_probs = infer_fn(kept_g, it["question"], it["options"])
+                        g_fwds = 2
+                    g_sec = round(time.time() - t_g0, 2)
+                    rec.update(
+                        {
+                            "grpo_v3_scores": [round(x, 5) for x in g_scores],
+                            "grpo_v3_probs": g_probs,
+                            "grpo_v3_iso_cnt": g_iso,
+                            "grpo_v3_forwards": g_fwds,
+                            "grpo_v3_elapsed_sec": g_sec,
+                        }
+                    )
+
+                rec["elapsed_sec"] = round(time.time() - t0, 2)
                 fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 fout.flush()
                 done_keys[(qid, n_val)] = rec
                 if run_i % 8 == 0 or run_i == total_runs:
                     print(
                         f"[N-SWEEP {run_i}/{total_runs}] N={n_val} {qid} ({sl}) "
-                        f"segs={len(segs)} cls={len(set(clusters))} iso={rec['isolated_count']} elapsed={rec['elapsed_sec']}s",
+                        f"segs={len(segs)} cls={len(set(clusters))} static={static_sec}s({static_fwds}f) "
+                        f"grpo={rec.get('grpo_v3_elapsed_sec', 0)}s({rec.get('grpo_v3_forwards', 0)}f)",
                         flush=True,
                     )
 
     all_recs = list(done_keys.values())
     summary = summarize_n_sweep(all_recs, args.n_values)
-    out_summary = workdir / "stage0_unijev9b_nsweep_summary.json"
+    out_summary = workdir / "stage2b_unijev9b_nsweep_summary.json"
     out_summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     print("\n=== N-SWEEP SUMMARY ===", flush=True)
     print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
+    print("=== STAGE2B_NSWEEP_ALL_DONE ===", flush=True)
 
 
 if __name__ == "__main__":
