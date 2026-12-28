@@ -506,6 +506,59 @@ def summarize_stage0(eval_records: List[Dict], consumer_name: str, tau_iso: floa
     return metrics
 
 
+def install_media_decode_cache(max_entries: int = 64) -> None:
+    """Cache repeated CPU video/image decodes across the ~25 subset forwards per question (bit-identical)."""
+    from collections import OrderedDict
+    import transformers.video_utils as _vu
+    import transformers.image_utils as _iu
+    import transformers.processing_utils as _pu
+
+    vid_cache: "OrderedDict[tuple, tuple]" = OrderedDict()
+    img_cache: "OrderedDict[str, object]" = OrderedDict()
+
+    orig_load_video = _vu.load_video
+
+    def cached_load_video(video, *args, **kwargs):
+        if isinstance(video, (str, Path)):
+            key = (str(video), args, tuple(sorted(kwargs.items())))
+            if key in vid_cache:
+                vid_cache.move_to_end(key)
+                arr, meta = vid_cache[key]
+                return (arr.copy() if hasattr(arr, "copy") else arr), copy.deepcopy(meta)
+            res = orig_load_video(video, *args, **kwargs)
+            if isinstance(res, tuple) and len(res) == 2:
+                arr, meta = res
+                vid_cache[key] = (arr.copy() if hasattr(arr, "copy") else arr, copy.deepcopy(meta))
+                if len(vid_cache) > max_entries:
+                    vid_cache.popitem(last=False)
+            return res
+        return orig_load_video(video, *args, **kwargs)
+
+    _vu.load_video = cached_load_video
+    if hasattr(_pu, "load_video"):
+        _pu.load_video = cached_load_video
+
+    orig_load_image = _iu.load_image
+
+    def cached_load_image(image, *args, **kwargs):
+        if isinstance(image, (str, Path)) and not args and not kwargs:
+            key = str(image)
+            if key in img_cache:
+                img_cache.move_to_end(key)
+                return img_cache[key].copy()
+            im = orig_load_image(image)
+            if hasattr(im, "copy"):
+                img_cache[key] = im.copy()
+                if len(img_cache) > max_entries * 2:
+                    img_cache.popitem(last=False)
+            return im
+        return orig_load_image(image, *args, **kwargs)
+
+    _iu.load_image = cached_load_image
+    if hasattr(_pu, "load_image"):
+        _pu.load_image = cached_load_image
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--consumer", choices=["unijev9b", "omnijev4b"], required=True)
@@ -518,6 +571,10 @@ def main() -> None:
     parser.add_argument("--sharpness_floor", type=float, default=0.15)
     parser.add_argument("--tau_abs", type=float, default=0.55)
     args = parser.parse_args()
+
+    # Prevent OpenMP/PyTorch cgroup thread thrashing on shared high-core hosts
+    for env_k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ.setdefault(env_k, "4")
 
     workdir = Path(args.workdir).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
@@ -532,6 +589,9 @@ def main() -> None:
         import importlib.util
         import torch
         from huggingface_hub import hf_hub_download, snapshot_download
+
+        torch.set_num_threads(4)
+        install_media_decode_cache(max_entries=64)
 
         unijev_repo = workdir / "UniJev"
         sys.path.insert(0, str(unijev_repo))
