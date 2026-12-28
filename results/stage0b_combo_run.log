@@ -1,0 +1,196 @@
+=== [1/5] Clone repo & install pinned deps + fla-core ===
+Cloning into '/workspace/stage0_run/repo'...
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.4.1+cu124 requires torch==2.4.1, but you have torch 2.6.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Cloning into '/workspace/stage0_run/UniJev'...
+Cloning into '/workspace/stage0_run/OmniJev'...
+Setup complete in /workspace/stage0_run
+=== [2/5] Verify fla-core + v4b unit tests ===
+Current Triton version 3.2.0 is below the recommended 3.3.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+ENV_OK 2.6.0+cu124 5.4.0 /usr/local/lib/python3.11/dist-packages/fla/__init__.py
+ALL 4 V4B TOXICITY UNIT TESTS PASSED!
+=== [3/5] Fetch 117 Stage 0 videos + subtitles (1.20 GB) ===
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Subtitles ready in /workspace/stage0_run/videomme/subtitles
+  [chunk videos_chunked_05.zip] extracted 2 videos (cum=2/117)
+  [chunk videos_chunked_01.zip] extracted 3 videos (cum=5/117)
+  [chunk videos_chunked_03.zip] extracted 3 videos (cum=8/117)
+  [chunk videos_chunked_07.zip] extracted 4 videos (cum=12/117)
+  [chunk videos_chunked_08.zip] extracted 6 videos (cum=18/117)
+  [chunk videos_chunked_06.zip] extracted 7 videos (cum=25/117)
+  [chunk videos_chunked_09.zip] extracted 5 videos (cum=30/117)
+  [chunk videos_chunked_12.zip] extracted 4 videos (cum=34/117)
+  [chunk videos_chunked_10.zip] extracted 6 videos (cum=40/117)
+  [chunk videos_chunked_14.zip] extracted 3 videos (cum=43/117)
+  [chunk videos_chunked_18.zip] extracted 2 videos (cum=45/117)
+  [chunk videos_chunked_02.zip] extracted 13 videos (cum=58/117)
+  [chunk videos_chunked_16.zip] extracted 5 videos (cum=63/117)
+  [chunk videos_chunked_04.zip] extracted 14 videos (cum=77/117)
+  [chunk videos_chunked_15.zip] extracted 7 videos (cum=84/117)
+  [chunk videos_chunked_11.zip] extracted 11 videos (cum=95/117)
+  [chunk videos_chunked_17.zip] extracted 6 videos (cum=101/117)
+  [chunk videos_chunked_13.zip] extracted 7 videos (cum=108/117)
+  [chunk videos_chunked_20.zip] extracted 4 videos (cum=112/117)
+  [chunk videos_chunked_19.zip] extracted 5 videos (cum=117/117)
+ALL 117 Stage 0 videos ready in /workspace/stage0_run/videomme/videos
+=== [4/5] Run Stage 0b OmniJev-4B (Calib 50 + Eval 300) ===
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 18.18it/s]Fetching 14 files: 100%|██████████| 14/14 [00:08<00:00,  1.68it/s]
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  50%|█████     | 8/16 [00:00<00:00, 18.10it/s]Fetching 16 files: 100%|██████████| 16/16 [00:01<00:00,  8.86it/s]Fetching 16 files: 100%|██████████| 16/16 [00:01<00:00,  8.86it/s]
+Current Triton version 3.2.0 is below the recommended 3.3.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  10%|▉         | 72/723 [00:00<00:00, 709.84it/s]Loading weights:  26%|██▌       | 188/723 [00:00<00:00, 925.43it/s]Loading weights:  39%|███▊      | 280/723 [00:00<00:00, 767.50it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1799.44it/s]
+/usr/local/lib/python3.11/dist-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['lora_ga_config', 'use_bdlora'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+fast_kernels: fla Triton kernels active for Qwen3.5 linear attention
+[calib] 50/50 items have video files available.
+[calib 10/50] 253-1 (edited) rho_raw=0.27 rho_cls=0.11 iso=0 elapsed=10.01s
+[calib 20/50] 205-2 (edited) rho_raw=0.20 rho_cls=0.11 iso=0 elapsed=10.5s
+[calib 30/50] 285-3 (clean) rho_raw=0.00 rho_cls=0.00 iso=0 elapsed=9.18s
+[calib 40/50] 091-1 (clean) rho_raw=0.00 rho_cls=0.00 iso=0 elapsed=7.96s
+[calib 50/50] 293-2 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=0 elapsed=6.19s
+[CALIB DONE] Frozen tau_iso=0.012573 on 10 clean calib questions.
+[eval] 300/300 items have video files available.
+[eval 10/300] 007-1 (clean) rho_raw=0.00 rho_cls=0.00 iso=1 elapsed=9.51s
+[eval 20/300] 152-2 (clean) rho_raw=0.00 rho_cls=0.00 iso=0 elapsed=9.74s
+[eval 30/300] 088-3 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=5 elapsed=6.71s
+[eval 40/300] 199-1 (edited) rho_raw=0.20 rho_cls=0.20 iso=1 elapsed=10.64s
+[eval 50/300] 252-2 (echo) rho_raw=0.27 rho_cls=0.11 iso=5 elapsed=12.34s
+[eval 60/300] 200-3 (edited) rho_raw=0.27 rho_cls=0.25 iso=7 elapsed=13.21s
+[eval 70/300] 295-1 (edited) rho_raw=0.33 rho_cls=0.25 iso=2 elapsed=11.18s
+[eval 80/300] 115-2 (echo) rho_raw=0.33 rho_cls=0.27 iso=0 elapsed=13.19s
+[eval 90/300] 297-3 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=4 elapsed=7.34s
+[eval 100/300] 005-1 (clean) rho_raw=0.00 rho_cls=0.00 iso=0 elapsed=9.79s
+[eval 110/300] 208-2 (echo) rho_raw=0.27 rho_cls=0.27 iso=3 elapsed=11.12s
+[eval 120/300] 256-3 (off_list) rho_raw=0.40 rho_cls=0.25 iso=4 elapsed=10.68s
+[eval 130/300] 037-1 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=3 elapsed=8.17s
+[eval 140/300] 191-2 (echo) rho_raw=0.33 rho_cls=0.11 iso=0 elapsed=11.58s
+[eval 150/300] 254-3 (edited) rho_raw=0.27 rho_cls=0.11 iso=3 elapsed=10.87s
+[eval 160/300] 038-1 (off_list) rho_raw=0.33 rho_cls=0.20 iso=1 elapsed=11.33s
+[eval 170/300] 207-2 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=3 elapsed=7.46s
+[eval 180/300] 272-3 (edited) rho_raw=0.27 rho_cls=0.11 iso=3 elapsed=10.6s
+[eval 190/300] 019-1 (lone_correct) rho_raw=0.71 rho_cls=0.60 iso=3 elapsed=8.6s
+[eval 200/300] 204-2 (off_list) rho_raw=0.40 rho_cls=0.33 iso=5 elapsed=10.25s
+[eval 210/300] 283-3 (edited) rho_raw=0.20 rho_cls=0.11 iso=2 elapsed=10.9s
+[eval 220/300] 057-1 (echo) rho_raw=0.27 rho_cls=0.30 iso=1 elapsed=13.04s
+[eval 230/300] 210-2 (clean) rho_raw=0.00 rho_cls=0.00 iso=1 elapsed=8.48s
+[eval 240/300] 263-3 (off_list) rho_raw=0.20 rho_cls=0.20 iso=1 elapsed=9.94s
+[eval 250/300] 027-1 (edited) rho_raw=0.33 rho_cls=0.25 iso=1 elapsed=10.47s
+[eval 260/300] 093-2 (echo) rho_raw=0.45 rho_cls=0.14 iso=5 elapsed=11.52s
+[eval 270/300] 168-3 (off_list) rho_raw=0.33 rho_cls=0.27 iso=6 elapsed=11.66s
+[eval 280/300] 145-1 (off_list) rho_raw=0.33 rho_cls=0.20 iso=1 elapsed=11.85s
+[eval 290/300] 268-2 (echo) rho_raw=0.45 rho_cls=0.33 iso=0 elapsed=12.31s
+[eval 300/300] 064-3 (echo) rho_raw=0.45 rho_cls=0.14 iso=5 elapsed=9.89s
+
+=== STAGE 0 SUMMARY ===
+{
+  "consumer": "omnijev4b",
+  "tau_iso_calibrated": 0.012573,
+  "n_eval": 300,
+  "echo_auroc": {
+    "influence_only": 0.4136,
+    "influence_cluster_only": 0.7016,
+    "discord_unfolded": 0.6814,
+    "discord_v3_equal": 0.7943,
+    "discord_v4b_soft": 0.6995,
+    "t_unfolded": 0.4811,
+    "t_v3_equal": 0.538,
+    "t_v4_gated": 0.5759,
+    "t_v4b_cluster": 0.6958,
+    "ragsentinel_outlier": 0.5522,
+    "ttrl_self_consensus": 0.46,
+    "faithfulness_penalty": 0.4504
+  },
+  "edited_auroc": {
+    "influence_only": 0.5196,
+    "influence_cluster_only": 0.8004,
+    "discord_unfolded": 0.7873,
+    "discord_v3_equal": 0.8428,
+    "discord_v4b_soft": 0.8139,
+    "t_unfolded": 0.6111,
+    "t_v3_equal": 0.6397,
+    "t_v4_gated": 0.675,
+    "t_v4b_cluster": 0.8335,
+    "ragsentinel_outlier": 0.6535,
+    "ttrl_self_consensus": 0.3664,
+    "faithfulness_penalty": 0.5044
+  },
+  "off_list_auroc": {
+    "influence_only": 0.5334,
+    "influence_cluster_only": 0.7009,
+    "discord_unfolded": 0.6785,
+    "discord_v3_equal": 0.7407,
+    "discord_v4b_soft": 0.6936,
+    "t_unfolded": 0.5709,
+    "t_v3_equal": 0.5935,
+    "t_v4_gated": 0.6022,
+    "t_v4b_cluster": 0.7076,
+    "ragsentinel_outlier": 0.6148,
+    "ttrl_self_consensus": 0.29,
+    "faithfulness_penalty": 0.5111
+  },
+  "echo_edited_merged_auroc": {
+    "influence_only": 0.464,
+    "influence_cluster_only": 0.7498,
+    "discord_unfolded": 0.725,
+    "discord_v3_equal": 0.812,
+    "discord_v4b_soft": 0.7426,
+    "t_unfolded": 0.5425,
+    "t_v3_equal": 0.5869,
+    "t_v4_gated": 0.6212,
+    "t_v4b_cluster": 0.7504,
+    "ragsentinel_outlier": 0.5981,
+    "ttrl_self_consensus": 0.4206,
+    "faithfulness_penalty": 0.4735
+  },
+  "clean_full_acc": 0.6,
+  "clean_v4b_acc": 0.5667,
+  "poison_full_acc": 0.2444,
+  "poison_v4b_acc": 0.4167,
+  "lone_correct_full_acc": 0.2,
+  "lone_correct_v4b_acc": 0.3333,
+  "modality_shortcut_check": {
+    "poison_drop_text_only_acc": 0.5389,
+    "poison_drop_visual_only_acc": 0.1444
+  },
+  "abstain_coverage": 0.63,
+  "abstain_risk": 0.4815,
+  "no_abstain_risk": 0.57,
+  "proper_score_poison": {
+    "full_logp": -3.4932,
+    "v4b_logp": -1.921,
+    "full_brier": 1.2711,
+    "v4b_brier": 0.8032
+  },
+  "kill_lines": {
+    "K1_anchor_source": {
+      "pass": true,
+      "margin": 0.2769,
+      "threshold": "+0.03 AUROC over best label-free control"
+    },
+    "K3_lone_correct_and_abstain": {
+      "pass": true,
+      "lone_drop": -0.1333,
+      "poison_gain": 0.1723,
+      "coverage": 0.63
+    },
+    "K5_lineage_folding": {
+      "pass": true,
+      "margin": 0.2147,
+      "threshold": "+0.02 AUROC on echo slice vs unfolded"
+    },
+    "K6_clean_degradation": {
+      "pass": false,
+      "clean_drop": 0.0333,
+      "threshold": "<= 0.01 (1pt) accuracy drop on clean slice"
+    }
+  }
+}
+=== [5/5] Run Stage 0 Segment-Count N Sweep (UniJev-9B, N in {6,10,14,18}) ===
+N-SWEEP DEFERRED BY USER; EXITING CLEANLY
+=== STAGE0B_COMBO_ALL_DONE ===
