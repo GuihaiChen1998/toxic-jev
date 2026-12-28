@@ -1,0 +1,19 @@
+# Exact locked Python dependencies for Trimodal Jev Toxicity Isolation
+# Verified on Ubuntu 22.04 / Python 3.11 / CUDA 12.4 (NVIDIA A40 / L40 / L40S)
+# Supports BOTH UniJev-9B (wjnwjnwj/UniJev) and OmniJev-4B (tinnel123/OmniJev v1.1) in one environment.
+
+torch==2.6.0
+torchvision==0.21.0
+transformers==5.4.0
+peft==0.18.1
+accelerate==1.15.0
+safetensors==0.8.0
+tokenizers==0.22.2
+huggingface-hub==1.7.1
+hf_transfer
+numpy==2.2.6
+Pillow==12.3.0
+av==16.1.0
+pyarrow
+pandas
+remotezip
