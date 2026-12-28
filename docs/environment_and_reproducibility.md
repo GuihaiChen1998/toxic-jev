@@ -12,8 +12,8 @@
 
 | 消费者模型 | 精度 | 输入形态 | 实测峰值显存 | 单题均耗时（~25 次前向） | 最低 GPU 要求 |
 |---|---|---|---:|---:|---|
-| **UniJev-9B**（`cora-9b`） | `bf16` | 8–12 段混合文+图+视频 | **16.46 GB** | ~14s（L40）/ ~18s（A40 优化后） | ≥24 GB（RTX 4090 / A40 / L40 / L40S） |
-| **OmniJev-4B**（`v1.1`） | `bf16` | 8–12 段文+多图/视频拼接面板 | **9.36 GB** | ~16s（L40） | ≥16 GB（RTX 4090 / A40 / L40） |
+| **UniJev-9B**（`cora-9b`） | `bf16` | 8–12 段混合文+图+视频 | **16.46 GB** | ~14s（L40）/ ~11–12.5s（A40 + LRU + `fla-core`） | ≥24 GB（RTX 4090 / A40 / L40 / L40S） |
+| **OmniJev-4B**（`v1.1`） | `bf16` | 8–12 段文+多图/视频拼接面板 | **9.36 GB** | ~16s（L40，未启 `fla-core`） | ≥16 GB（RTX 4090 / A40 / L40） |
 
 ### 1.2 推荐容器与磁盘规格（RunPod）
 - **基础镜像**：`runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04`（Python 3.11，CUDA 12.4）。
@@ -24,6 +24,12 @@
     ```bash
     python3 -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0), torch.randn(4,4,device="cuda").mean().item())'
     ```
+
+### 1.3 实例暂停/复用规范（Pause / Resume）
+- **优先暂停而非销毁**：阶段性实验跑完后使用 RunPod `podStop` 暂停实例（GPU 费用降为 `$0/hr`，仅收 `/workspace` 80 GB 卷存储费约 `$0.011/hr` ≈ `$0.26/天`），后续可直接 `podResume` 复用同一实例（如当前阶段 0 主实例 `hjy8jagrux5o3n`，Secure Cloud 1× NVIDIA A40）。
+- **持久化目录 vs 容器临时层**：
+  - **持久保留（`/workspace`）**：仓库代码（`/workspace/stage0_run/repo`）、`UniJev`/`OmniJev` 源码、117 个阶段 0 视频与字幕（`/workspace/stage0_run/videomme`）、HF 权重缓存（`/workspace/hf_cache`，恢复后设置 `export HF_HOME=/workspace/hf_cache` 即可免重复下载 20+ GB 模型）、以及全部 `.jsonl` 断点与结果。
+  - **重启重置（容器层 `/usr`）**：`podResume` 后容器层 Python 包与 `ffmpeg` 会重置为镜像初始态，只需重跑一次 `WORKDIR=/workspace/stage0_run bash /workspace/stage0_run/repo/stage_m1/setup_runpod.sh`（约 1 分钟）即可恢复完整运行环境；若原宿主机 GPU 暂满，可通过 HF 私有仓 `cache/stage0_videomme_117.tar` + `checkpoints/` 在任意新 pod 上 3 分钟内无损接续。
 
 ---
 
@@ -46,8 +52,11 @@ apt-get update -qq && apt-get install -y -qq ffmpeg git unzip
 | `huggingface-hub` / `hf_transfer` | `1.7.1` / latest | 高速拉取模型与同步私有 HF 仓库（配合 `HF_HUB_ENABLE_HF_TRANSFER=1`） |
 | `av` / `Pillow` / `numpy` | `16.1.0` / `12.3.0` / `2.2.6` | 视频/图像解码与数值计算 |
 | `pyarrow` / `pandas` / `remotezip` | latest | 读取 Video-MME parquet 与按需 ZIP64 HTTP Range 精准提取视频 |
+| `fla-core` / `flash-linear-attention` / `einops` | `--no-deps` | 激活 `Qwen3.5` 的 Triton `chunk_gated_delta_rule` 与 `FusedRMSNormGated` 线性注意力快速核（需加 `--no-deps` 防改写 `torch`/`transformers`） |
 
-> 注：基础镜像自带的 `torchaudio 2.4.1` 会在升级 `torch==2.6.0` 时报一次 pip 依赖提示，本阶段（Trimodal）不使用 `torchaudio`，可安全忽略；进入阶段 2 音频盘（`Qwen-Audio-3.1-Jev`）时再同步升级 `torchaudio==2.6.0`。
+> 注：
+> 1. 基础镜像自带的 `torchaudio 2.4.1` 会在升级 `torch==2.6.0` 时报一次 pip 依赖提示，本阶段（Trimodal）不使用 `torchaudio`，可安全忽略；进入阶段 2 音频盘（`Qwen-Audio-3.1-Jev`）时再同步升级 `torchaudio==2.6.0`。
+> 2. **不要安装 `causal-conv1d` 预编译 wheel**：实测 `v1.5.2 / v1.6.0 / v1.7.0` 预编译包均与 `torch==2.6.0+cu124` 存在 C++11 ABI 冲突（`undefined symbol ... basic_string`）。在 `transformers==5.4.0`（`modeling_qwen3_5.py`）中，`chunk_gated_delta_rule`（由 `fla-core` 提供）与 `causal_conv1d_fn` 是**独立分支调度**的，因此只装 `fla-core` 即可无冲突激活线性注意力 Triton 加速，而短因果卷积安全回退至 PyTorch 实现。
 
 ---
 
@@ -83,14 +92,13 @@ apt-get update -qq && apt-get install -y -qq ffmpeg git unzip
 1. **`OmniJev-4B` 在 `transformers==5.4.0` 下的缓存兼容补丁**（见 `stage_m1/run_smoke_omnijev.py` 中的 `patch_omnijev_expand_cache()`）：
    - 原版 `OmniJev/mso/branch.py:58` 遍历 `cache.layers`，但在 `transformers==5.4.0` 中 `Qwen3_5DynamicCache` 直接在 `cache` 属性上存列表张量。
    - 补丁自动检测 `hasattr(cache, "layers")`，否则沿 batch 维（`dim >= 2` 且 `shape[0] == 1`）递归复制缓存属性，**完整保留 `OmniJev` 的精确序无关 `ask_branch` 推理路径**。
-2. **内存媒体解码 LRU 缓存（实测提速 2.5×）**（见 `stage_0/run_stage0.py` 中的 `install_media_decode_cache()`）：
-   - 单题需执行约 25 次子集前向，原逻辑每次都在 CPU 上用 `torchvision` 重复解码同一 `.mp4`。
-   - 对 `transformers.video_utils.load_video` 与 `image_utils.load_image` 挂载 64-entry LRU 内存缓存（返回副本防污染），数值 **100% 比特一致**，实测 A40 GPU 利用率从 15%–28% 提升至 **64%–90%**，单题耗时从 ~45s 压降至 **~18s**。
-3. **OpenMP / PyTorch CPU 线程上限**：
-   - 必须设置 `OMP_NUM_THREADS=4`、`MKL_NUM_THREADS=4`、`OPENBLAS_NUM_THREADS=4`、`torch.set_num_threads(4)`，避免高核共享宿主机上 cgroup 线程争抢（load average > 47）。
-4. **`UniJev` 编译器重复引用防篡改**：
+2. **内存媒体解码 LRU 缓存 + OpenMP 线程限制 + `fla-core` 三级优化实测（A40 48GB，300 题 Eval 全量统计）**：
+   - **原始基线**（无缓存、无 `fla-core`）：均值 **`47.45s/题`**（中位 `47.86s`），GPU 利用率 15%–28%，宿主机 load average > 47。
+   - **一级优化（+64-entry LRU 媒体解码缓存 + `OMP_NUM_THREADS=4`）**（见 `stage_0/run_stage0.py` 中的 `install_media_decode_cache()`）：数值 100% 比特一致，均值降至 **`24.79s/题`**（中位 `19.33s`，提速 **2.5×**），GPU 利用率升至 64%–90%。
+   - **二级优化（+`fla-core` Triton 线性注意力核）**：安装 `pip install --no-deps fla-core flash-linear-attention` + `einops`，启用 `chunk_gated_delta_rule` 与 `FusedRMSNormGated`，均值再腰斩至 **`12.20s/题`**（中位 `12.24s`，累计提速 **3.9×**）；按此速率在 A40 上跑完整 350 题阶段 0 仅需 **~71 分钟（约 `$0.70`）**。
+3. **`UniJev` 编译器重复引用防篡改**：
    - `UniJev` 编译器会就地将 `image_url` 改为 `image`；构造多副本视觉 echo 时，必须在传入前对每个 `content_item` 做 `copy.deepcopy`。
-5. **标准库 `test` 模块冲突规避**：
+4. **标准库 `test` 模块冲突规避**：
    - 加载 `UniJev/test/eval.py` 必须使用 `importlib.util.spec_from_file_location`，禁止 `from test.eval import ...`。
 
 ---
@@ -101,6 +109,7 @@ apt-get update -qq && apt-get install -y -qq ffmpeg git unzip
 # 1. 拉取项目并安装锁定依赖
 git clone https://github.com/GuihaiChen1998/toxic-jev.git /workspace/stage0_run/repo
 WORKDIR=/workspace/stage0_run bash /workspace/stage0_run/repo/stage_m1/setup_runpod.sh
+export HF_HOME=/workspace/hf_cache
 export HF_HUB_ENABLE_HF_TRANSFER=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 

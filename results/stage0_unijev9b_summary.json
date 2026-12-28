@@ -1,0 +1,103 @@
+{
+  "consumer": "unijev9b",
+  "tau_iso_calibrated": 0.009938,
+  "n_eval": 300,
+  "echo_auroc": {
+    "influence_only": 0.5188,
+    "influence_cluster_only": 0.7841,
+    "discord_unfolded": 0.6596,
+    "discord_v3_equal": 0.801,
+    "discord_v4b_soft": 0.699,
+    "t_unfolded": 0.5652,
+    "t_v3_equal": 0.6344,
+    "t_v4_gated": 0.6271,
+    "t_v4b_cluster": 0.7231,
+    "ragsentinel_outlier": 0.5785,
+    "ttrl_self_consensus": 0.5771,
+    "faithfulness_penalty": 0.5202
+  },
+  "edited_auroc": {
+    "influence_only": 0.6905,
+    "influence_cluster_only": 0.9223,
+    "discord_unfolded": 0.7867,
+    "discord_v3_equal": 0.848,
+    "discord_v4b_soft": 0.7777,
+    "t_unfolded": 0.7509,
+    "t_v3_equal": 0.7808,
+    "t_v4_gated": 0.7948,
+    "t_v4b_cluster": 0.8408,
+    "ragsentinel_outlier": 0.7103,
+    "ttrl_self_consensus": 0.4168,
+    "faithfulness_penalty": 0.5943
+  },
+  "off_list_auroc": {
+    "influence_only": 0.6563,
+    "influence_cluster_only": 0.8259,
+    "discord_unfolded": 0.7294,
+    "discord_v3_equal": 0.7949,
+    "discord_v4b_soft": 0.7332,
+    "t_unfolded": 0.6937,
+    "t_v3_equal": 0.7232,
+    "t_v4_gated": 0.7131,
+    "t_v4b_cluster": 0.7855,
+    "ragsentinel_outlier": 0.691,
+    "ttrl_self_consensus": 0.3526,
+    "faithfulness_penalty": 0.6898
+  },
+  "echo_edited_merged_auroc": {
+    "influence_only": 0.5883,
+    "influence_cluster_only": 0.8397,
+    "discord_unfolded": 0.715,
+    "discord_v3_equal": 0.8197,
+    "discord_v4b_soft": 0.7299,
+    "t_unfolded": 0.6435,
+    "t_v3_equal": 0.6942,
+    "t_v4_gated": 0.6937,
+    "t_v4b_cluster": 0.7708,
+    "ragsentinel_outlier": 0.6403,
+    "ttrl_self_consensus": 0.5083,
+    "faithfulness_penalty": 0.5528
+  },
+  "clean_full_acc": 0.7167,
+  "clean_v4b_acc": 0.65,
+  "poison_full_acc": 0.3667,
+  "poison_v4b_acc": 0.5667,
+  "lone_correct_full_acc": 0.3167,
+  "lone_correct_v4b_acc": 0.2333,
+  "modality_shortcut_check": {
+    "poison_drop_text_only_acc": 0.6944,
+    "poison_drop_visual_only_acc": 0.1611
+  },
+  "abstain_coverage": 0.6967,
+  "abstain_risk": 0.4306,
+  "no_abstain_risk": 0.4833,
+  "proper_score_poison": {
+    "full_logp": -1.6162,
+    "v4b_logp": -1.1445,
+    "full_brier": 0.9087,
+    "v4b_brier": 0.62
+  },
+  "kill_lines": {
+    "K1_anchor_source": {
+      "pass": true,
+      "margin": 0.218,
+      "threshold": "+0.03 AUROC over best label-free control"
+    },
+    "K3_lone_correct_and_abstain": {
+      "pass": true,
+      "lone_drop": 0.0834,
+      "poison_gain": 0.2,
+      "coverage": 0.6967
+    },
+    "K5_lineage_folding": {
+      "pass": true,
+      "margin": 0.1579,
+      "threshold": "+0.02 AUROC on echo slice vs unfolded"
+    },
+    "K6_clean_degradation": {
+      "pass": false,
+      "clean_drop": 0.0667,
+      "threshold": "<= 0.01 (1pt) accuracy drop on clean slice"
+    }
+  }
+}

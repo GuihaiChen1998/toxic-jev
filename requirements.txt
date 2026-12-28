@@ -17,3 +17,7 @@ av==16.1.0
 pyarrow
 pandas
 remotezip
+einops
+# Optional fast Triton linear-attention kernels for Qwen3.5 (install with --no-deps so torch/transformers stay locked):
+#   pip install --no-deps fla-core flash-linear-attention
+# Do NOT install prebuilt causal-conv1d wheels with torch==2.6.0+cu124 (C++11 ABI mismatch).

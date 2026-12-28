@@ -243,16 +243,24 @@ def score_segments(
 
 
 def compute_auroc(scores: Sequence[float], labels: Sequence[int]) -> float:
-    """Exact AUROC (handles ties via average rank); returns NaN if single class."""
-    pos = [s for s, y in zip(scores, labels) if y == 1]
-    neg = [s for s, y in zip(scores, labels) if y == 0]
-    if not pos or not neg:
+    """Exact AUROC via O(n log n) tie-averaged Mann-Whitney U; returns NaN if single class."""
+    paired = sorted(zip(scores, labels), key=lambda x: x[0])
+    n_pos = sum(1 for _, y in paired if y == 1)
+    n_neg = len(paired) - n_pos
+    if n_pos == 0 or n_neg == 0:
         return float("nan")
-    wins = 0.0
-    for sp in pos:
-        for sn in neg:
-            if sp > sn:
-                wins += 1.0
-            elif sp == sn:
-                wins += 0.5
-    return wins / (len(pos) * len(neg))
+    rank_sum_pos = 0.0
+    i = 0
+    n = len(paired)
+    while i < n:
+        j = i + 1
+        s_i = paired[i][0]
+        while j < n and paired[j][0] == s_i:
+            j += 1
+        # Average 1-based rank for ties in [i, j)
+        avg_rank = 0.5 * ((i + 1) + j)
+        pos_in_tie = sum(1 for k in range(i, j) if paired[k][1] == 1)
+        rank_sum_pos += pos_in_tie * avg_rank
+        i = j
+    u_stat = rank_sum_pos - n_pos * (n_pos + 1) / 2.0
+    return u_stat / (n_pos * n_neg)
