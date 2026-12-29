@@ -93,6 +93,8 @@ def infer_visible_clusters(
         img_p = None
         if ci.get("type") == "image":
             img_p = ci.get("image") or s.get("img_path")
+        elif ci.get("type") == "image_url":
+            img_p = (ci.get("image_url") or {}).get("url") or s.get("img_path")
         img_hashes.append(_ahash_64(img_p) if img_p and Path(str(img_p)).is_file() else None)
 
     edges: List[Tuple[int, int]] = []
