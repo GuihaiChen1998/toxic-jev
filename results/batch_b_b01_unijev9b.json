@@ -1,0 +1,36 @@
+{
+  "consumer": "unijev9b",
+  "n_probe_questions": 16,
+  "n_runs": 32,
+  "n_segments_total": 322,
+  "marked_vs_unmarked_pred_agreement": 1.0,
+  "marked_vs_unmarked_mean_max_prob_diff": 0.05452,
+  "text_span_found": 144,
+  "text_span_missing_fallback": 0,
+  "empty_span_count": 0,
+  "visual_2d_fallback_count": 0,
+  "mean_tile_effective_pixels": null,
+  "mean_tile_merged_tokens": 262.6,
+  "panel_swap_check": [
+    {
+      "qid": "394-2",
+      "same_content_after_swap_cos": 1.0,
+      "same_slot_after_swap_cos": 0.9994
+    },
+    {
+      "qid": "371-3",
+      "same_content_after_swap_cos": 1.0,
+      "same_slot_after_swap_cos": 0.9995
+    },
+    {
+      "qid": "430-3",
+      "same_content_after_swap_cos": 0.9999,
+      "same_slot_after_swap_cos": 0.9997
+    },
+    {
+      "qid": "496-3",
+      "same_content_after_swap_cos": 1.0,
+      "same_slot_after_swap_cos": 0.9995
+    }
+  ]
+}
