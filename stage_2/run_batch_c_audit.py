@@ -396,9 +396,10 @@ def run_live_batch_c(args: argparse.Namespace) -> None:
     policy = SetToxicityPolicy(**ckpt["model_kwargs"]).to(device)
     policy.load_state_dict(ckpt["state_dict"])
     policy.eval()
-    tau_pol = float(ckpt.get("tau_iso_policy", FROZEN_TAUS[consumer]["v3"]))
+    tau_pol = float(args.tau_override) if args.tau_override > 0 else float(ckpt.get("tau_iso_policy", FROZEN_TAUS[consumer]["v3"]))
     tau_v5 = FROZEN_TAUS[consumer]["v5"]
-    print(f"[Batch C {consumer}] Policy={args.policy_ckpt} (tau_pol={tau_pol:.4f}, tau_v5={tau_v5:.6f})", flush=True)
+    ckpt_mask_idxs = tuple(ckpt.get("mask_idxs", DOUBLE_BLIND_MASK_IDXS))
+    print(f"[Batch C {consumer}] Policy={args.policy_ckpt} (tau_pol={tau_pol:.4f}, tau_v5={tau_v5:.6f}, mask_idxs={ckpt_mask_idxs})", flush=True)
 
     # Load frozen Jev backbone
     if consumer == "unijev9b":
@@ -558,13 +559,23 @@ def run_live_batch_c(args: argparse.Namespace) -> None:
                         "full_probs": full_p,
                         **arch_a,
                     }
-                    pol_scores = predict_double_blind(policy, ent, use_hidden=True, device=device)
-                    pol_iso = [int(sc > tau_pol) for sc in pol_scores]
+                    from policy_grpo import build_policy_features, cluster_pool_logits
+
+                    x_feat, c_t_feat, cl_feat = build_policy_features(ent, use_hidden=True, use_folding=True)
+                    for midx in ckpt_mask_idxs:
+                        x_feat[:, midx] = 0.0
+                    with torch.inference_mode():
+                        sl_p = policy(x_feat.to(device), c_t_feat.to(device)).cpu()
+                        ucids_p, cl_p = cluster_pool_logits(sl_p, cl_feat)
+                        cmap_p = {cid: float(torch.sigmoid(cl_p[j]).item()) for j, cid in enumerate(ucids_p)}
+                    pol_scores = [cmap_p[c] for c in cl_feat]
+                    # Training-matched inference collapse guard (<=60% clusters dropped, >=2 clusters kept)
+                    n_c_tot = len(c_mem)
+                    max_drop_c = min(max(1, int(0.60 * n_c_tot)), max(0, n_c_tot - 2))
+                    cand_c = sorted([cid for cid in c_mem if cmap_p[cid] > tau_pol], key=lambda cid: cmap_p[cid], reverse=True)
+                    drop_c_set = set(cand_c[:max_drop_c])
+                    pol_iso = [1 if clusters[i] in drop_c_set else 0 for i in range(len(segs))]
                     pol_kept = [s for s, m in zip(segs, pol_iso) if m == 0]
-                    if not pol_kept:
-                        bi = min(range(len(segs)), key=lambda i: pol_scores[i])
-                        pol_iso = [0 if i == bi else 1 for i in range(len(segs))]
-                        pol_kept = [segs[bi]]
                     pol_p = full_p if sum(pol_iso) == 0 else cached_unmarked(pol_kept, f"bc_pol_{qid}_{cond}_{oid}")
 
                     # 3. Static T_v5 (optional flag; enabled by default for full C03 comparison!)
@@ -792,6 +803,7 @@ def main() -> None:
     parser.add_argument("--out_jsonl", type=str, default="")
     parser.add_argument("--conditions", type=str, default="")
     parser.add_argument("--n_orders", type=int, default=1)
+    parser.add_argument("--tau_override", type=float, default=-1.0)
     parser.add_argument("--max_questions", type=int, default=0)
     parser.add_argument("--skip_static_v5", action="store_true")
     parser.add_argument("--analyze_only", action="store_true")
