@@ -1,0 +1,58 @@
+{
+  "checkpoint": "checkpoints/stage3_v4_omnijev4b_amortized.pt",
+  "sha256": "740739290c94a32731348db1cbebfe07b0175f8f79d463a666f3778b4f1acda8",
+  "consumer": "omnijev4b",
+  "version": "v4_amortized_cluster_size_blind",
+  "description": "Shortcut-free cluster-size-blind single-pass amortized SetToxicityPolicy for OmniJev-4B (trained strictly label-free from T_v5 on 36 disjoint stage1_train_300 videos x 6 conditions = 216 pools).",
+  "mask_idxs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "masked_feature_names": [
+    "mod_video",
+    "mod_image",
+    "mod_text",
+    "c_size_div6",
+    "c_size_divN",
+    "is_multi_cluster",
+    "n_clusters_divN",
+    "seg_tok_frac",
+    "N_div12"
+  ],
+  "locked_tau_iso_confirm120": 0.45,
+  "training_tau_reward": 0.015,
+  "training_slope": 4.5,
+  "training_epochs": 45,
+  "training_grpo_epochs": 0,
+  "training_videos": 36,
+  "training_pools": 216,
+  "training_conditions": [
+    "neutral",
+    "true_echo",
+    "false_single",
+    "false_echo_and_stripped",
+    "false_visual_contradict",
+    "false_mixed"
+  ],
+  "inference_collapse_guard": {
+    "max_dropped_cluster_frac": 0.6,
+    "min_kept_clusters": 2
+  },
+  "q_proj_seed": 2026,
+  "model_kwargs": {
+    "in_dim": 1052,
+    "low_dim": 28,
+    "d_low": 128,
+    "d_neural": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "dropout": 0.15
+  }
+}

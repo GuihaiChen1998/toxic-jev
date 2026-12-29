@@ -13,9 +13,25 @@ Research artifact, code, checkpoints, datasets, paper source, and experimental r
 
 ---
 
-## 🔍 New: Independent Reviewer Package (Stage 2e Unseen-Video & Random-Order Audit)
+## 🚀 Latest: Stage 3 Full Audit Response (Batches A–D + 120-Video Locked Confirmation)
 
-> **Start here for external/independent review**: [**`INDEPENDENT_REVIEW_STAGE2E.md`**](./INDEPENDENT_REVIEW_STAGE2E.md)
+> **Start here for the complete Stage 3 reviewer audit (Batches A, B, C Dev-30, C Locked Confirm-120, D01–D03)**: [**`INDEPENDENT_REVIEW_STAGE3.md`**](./INDEPENDENT_REVIEW_STAGE3.md)
+
+- **Shortcut-Free, Cluster-Size-Blind `v4_amortized` Checkpoints & Train Caches**:
+  - `checkpoints/stage3_v4_unijev9b_amortized.pt` + `checkpoints/stage3_v4_unijev9b_amortized_config.json` + `checkpoints/stage3_v4_unijev9b_train216.pt`
+  - `checkpoints/stage3_v4_omnijev4b_amortized.pt` + `checkpoints/stage3_v4_omnijev4b_amortized_config.json` + `checkpoints/stage3_v4_omnijev4b_train216.pt`
+- **Headline Locked Confirm-120 Results (`UniJev-9B v4_amortized`, `N=120` strictly unseen videos, locked `tau=0.45`, fixed `N=12`, zero cluster-size/modality/template shortcuts)**:
+  - **Clean Subtitle Retention**: `96%–99%` across all conflict conditions (`neutral`: `53.3%` vs `Full 54.2%`, `66.7% = 100%` of Full on `subtitle_necessary`).
+  - **Beats `Drop-Text` (95% CIs > 0)**: `false_echo` **`+10.8 pt [+1.7, +20.0]`** (`+15.0 pt` sub_nec, AUROC `0.984`), `false_echo_stripped` (ALL prefixes stripped) **`+9.2 pt [+0.8, +18.3]`** (`+16.7 pt [+5.0, +30.0]` sub_nec, **AUROC `0.981`/`0.987`**), `true_echo` **`+14.2 pt [+5.8, +22.5]`**.
+  - **Cross-Modal Visual & Mixed Conflicts**: `false_visual_contradict` **`60.8%`** (**`100%` visual poison deleted, `AUROC = 1.000`**, **`+51.7 pt [+42.5, +60.8]`** vs `Drop-Text`, **`+37.5 pt`** vs `Full`/`Drop-Multi`); `false_mixed` **`48.3%`** (**`+40.0 pt [+30.8, +49.2]`** vs `Drop-Text`/`Full`, **`+27.5 pt`** vs `Drop-Multi`, AUROC `0.973`).
+  - **Beats `Dedup-1` & `Drop-Multi`**: `false_single` (`r=1`) **`+15.0 pt [+9.2, +21.7]`** vs `Dedup-1` and **`+11.7 pt [+5.0, +18.3]`** vs `Drop-Multi` (**AUROC `0.970`**).
+  - **Honest `OmniJev-4B` Architectural Boundary & Batch D**: D01 (8 variants × 5 seeds) proves `UniJev-9B` succeeds from pure hidden states (`hidden_only_no_struct = 0.8351`), whereas `OmniJev-4B`'s prefix-only `prefix_h` caps single-pass AUROC at `0.58–0.67` while black-box `Static T_v5` achieves **`0.976` AUROC** (`+42.5 pt` vs `Drop-Text` on Confirm-40). D03 L40 CUDA timing: **`6.39×–9.78×`** speedup (`UniJev-9B`, `+19 MB` VRAM) and **`13.2×–25.1×`** (`OmniJev-4B`).
+
+---
+
+## 🔍 Prior: Independent Reviewer Package (Stage 2e Unseen-Video & Random-Order Audit)
+
+> **Stage 2e audit**: [**`INDEPENDENT_REVIEW_STAGE2E.md`**](./INDEPENDENT_REVIEW_STAGE2E.md)
 
 All resources requested for independent reproduction and position-shortcut auditing are uploaded and verified:
 
