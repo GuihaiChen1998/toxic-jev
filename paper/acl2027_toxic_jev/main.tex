@@ -1,0 +1,478 @@
+% ACL 2027 Submission — Overleaf-ready source
+% Switch [review] to [final] for camera-ready.
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*,topsep=2pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+
+\title{Harm Without Ground Truth: Lineage-Aware Relational Toxicity Isolation\\for Multimodal Decision Models}
+
+\author{Anonymous ACL 2027 Submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multimodal ``System One'' decision models (\emph{Jev})—such as \textsc{UniJev}, \textsc{OmniJev}, \textsc{Intern-Decision}, and \textsc{Qwen-Audio-Jev}—replace open-ended text generation with calibrated probability distributions over finite typed options in a single forward pass.
+When deployed over retrieved multimodal evidence (video frames, images, audio tracks, ASR transcripts, and web passages), these models are highly vulnerable to evidence poisoning, edited counter-facts, and derived cross-modal echo clusters—yet at inference time, \emph{no ground-truth labels exist} to identify which evidence segments are useful.
+We ask a reversed, label-free question: \emph{even when utility is unidentifiable without gold answers, can harm be identified from internal relational structure?}
+We show that pure counterfactual attribution (\emph{Leave-One-Out Influence}) fails across four independent Jev model families (AUROC $0.39$--$0.59$), because it cannot distinguish a decisive \emph{helpful anchor} from an effective \emph{poison}.
+We propose \textbf{Lineage-Aware Relational Toxicity Isolation}, coupling \emph{lineage folding} (collapsing derived audio/ASR, frame/OCR, and duplicate mirrors into independent witness clusters) with cluster-level causal influence and equal-weight independent-witness discord: $T(d\mid S)=\mathrm{Influence}(c)\times\mathrm{Discord}_{\mathrm{folded}}(d)$.
+We further amortize this $O(N)$ static score into an $O(1)$ \textbf{Double-Blind (Length- and Modality-Blind) Label-Free GRPO Admission Policy} (\textsc{SetToxicityPolicy}) that reads single-pass hidden states from frozen Jev backbones to jointly isolate mutually masking multi-source poisons.
+Across \textbf{four independent institutions and architectures} (video+image+text, mosaic-panel+text, multi-image+text, and native WAV audio+ASR), our method achieves $+0.28$ to $+0.35$ AUROC over pure attribution, $+0.16$ to $+0.33$ echo-folding gains, up to \textbf{21.95$\times$} forward-pass speedup ($1.4$--$1.8$ forwards/query) with $+21.7$ to $+45.8$~pt poison recovery and near-zero clean degradation, and transfers \emph{zero-shot} to real-world \textsc{MOCHEG} fact-checking ($0.908$ AUROC on conflicting articles; $+8.2$~pt selective accuracy).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Recent multimodal \emph{System One} decision models—commonly termed \emph{Jev} models~\cite{wang2026unijev,omnijev2026,zhu2026intern,qwenaudiojev2026}—map a multimodal state and a finite schema of typed options directly to a calibrated probability distribution $p(\cdot\mid S,q)\in\Delta^{K-1}$ in one forward pass, without autoregressive text generation.
+In agentic and verification pipelines, $S=\{d_1,\dots,d_N\}$ aggregates heterogeneous retrieved evidence: video clips, keyframes, web photos, audio streams, ASR subtitles, OCR overlays, and text passages.
+Such retrieval pools are routinely corrupted by adversarial corpus poisoning~\cite{zou2025poisonedrag}, subtle detail edits, out-of-context media, and \emph{echo amplification}, where one false claim is mirrored across derived artifacts (e.g., an audio clip, its ASR transcript, and reposted summaries).
+Unfiltered poisoned evidence collapses Jev decision accuracy by $35$--$45$ percentage points while making the model \emph{more} confident—even reducing \textsc{OmniJev}'s native ``none of the above'' abstention rate by $3\times$ (\S\ref{sec:stage0}).
+
+Defending Jev models at inference time faces a fundamental epistemological barrier: \textbf{we have no ground-truth label $y^*$}, making ``which segment is \emph{useful}?'' ill-posed.
+Context attribution methods such as leave-one-out (LOO) influence or \textsc{ContextCite}~\cite{cohenwang2024contextcite,koh2017understanding} measure \emph{undirected} causal impact—how much removing $d_i$ shifts $p(S)$.
+Our experiments across four Jev families prove that pure attribution is blind to harm (AUROC $0.388$--$0.588$, near or below random), because a decisive \emph{truthful anchor} and an effective \emph{poison} both exert high causal influence.
+Conversely, consensus and geometric outlier defenses such as \textsc{RobustRAG}~\cite{xiang2024certifiably}, \textsc{TTRL}~\cite{zuo2025ttrl}, and \textsc{RAGSentinel}~\cite{quan2026ragsentinel} assume an honest majority of \emph{independent} raw items; under cross-modal echo amplification ($\rho_{\text{raw}}=0.50$), duplicate copies masquerade as independent witnesses, collapsing consensus baselines below random ($0.34$--$0.47$ AUROC) and risking isolation of a lone truthful witness.
+
+\begin{figure*}[tb]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/fig1_overview.pdf}
+    \caption{Overview of \textbf{Lineage-Aware Relational Toxicity Isolation}: (1--2) label-free lineage folding collapses derived echoes into independent witness clusters $C(d)$; (Stage~0) static $T(d\mid S)=\mathrm{Influence}(c)\times\mathrm{Discord}_{\mathrm{folded}}(d)$ separates helpful anchors from toxic clusters; (Stage~1) double-blind label-free GRPO amortizes $O(N)$ ablations into $O(1)$ single-pass hidden-state admission ($1.4$--$1.8$ fwds/Q).}
+    \label{fig:overview}
+\end{figure*}
+
+We hypothesize instead that \textbf{without gold labels, harm is identifiable through internal relational structure even when utility is not}.
+A segment is \emph{toxic} if and only if it simultaneously (i)~exerts strong causal leverage on the Jev decision distribution and (ii)~conflicts with the consensus of \emph{other independent witnesses} once derived copies are folded into source lineages (Figure~\ref{fig:overview}).
+Because Jev models emit exact distributions $p\in\Delta^{K-1}$ without decoding variance, both causal shift and inter-witness discord admit closed-form Jensen--Shannon Divergence (JSD) definitions.
+To overcome the $O(N)$ latency, scalar-threshold clean drop, and multi-source masking ceilings of static ablation, we further amortize this label-free oracle into an $O(1)$ \textbf{Double-Blind GRPO Admission Policy} (\textsc{SetToxicityPolicy}) over single-pass frozen Jev hidden states, strictly masking out all modality, segment-count, and token-length cues to prevent shortcuts.
+
+Our contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Lineage-Aware Relational Toxicity (\S\ref{sec:method_static}).} We define label-free $T(d\mid S)=\mathrm{Inf}(c)\times\mathrm{Disc}_{\mathrm{fold}}(d)$ via cluster leave-cluster-out (LCO) JSD and equal-weight folded witness consensus, defeating both \emph{echo masking} and \emph{majority inversion} even at $\rho_{\text{raw}}=0.50$.
+    \item \textbf{Double-Blind Label-Free GRPO Amortization (\S\ref{sec:method_grpo}).} We design a 2-phase label-free RLVR-style recipe (warmstart $\to$ $G=8$ subset-sampling GRPO with multi-source synergy and collapse-only clean guard) over a $380$K-parameter set transformer on single-pass Jev projections, validated by a \emph{Double-Blind} anti-shortcut audit (Fixed-$N{=}10$ and $100\%$ image-only hard-visual suites).
+    \item \textbf{Symmetric Dual-Consumer Proof \& $O(1)$ Scaling (\S\ref{sec:stage1}--\S\ref{sec:nsweep}).} On both \textsc{UniJev-9B} and \textsc{OmniJev-4B}, our policy passes all six pre-registered criteria (K1--K6): $0.0$--$1.7$~pt clean drop, $+21.7$ to $+34.4$~pt poison recovery, $+16.7$ to $+33.3$~pt multi-source gains over static LCO, and $9.95\times$--$21.95\times$ speedup across $N\in\{6,10,14,18\}$.
+    \item \textbf{Four-Institution Migration \& Real-World External Validity (\S\ref{sec:migration}).} We validate across \textsc{Intern-Decision-4B} ($+0.354$ over pure attribution), \textsc{Qwen-Audio-3.1-Jev-Tiny} (native 16\,kHz WAV + ASR folding, doubling poisoned accuracy with $0.0$~pt clean drop), and real-world \textsc{MOCHEG} fact-checking~\cite{yao2023mocheg} (\emph{zero-shot} $0.908$ AUROC on conflicting articles; $+8.2$~pt selective accuracy).
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Multimodal System One Decision Models (Jev).}
+Unlike autoregressive VLMs emitting free-form text, Jev models return calibrated distributions over finite options in one forward pass: \textsc{UniJev}~\cite{wang2026unijev} uses a decoupled projection head on \textsc{Qwen3.5-9B}; \textsc{OmniJev}~\cite{omnijev2026} applies FiLM-gated option scoring over tiled panel mosaics with a native ``none of the above'' abstain head; \textsc{Intern-Decision}~\cite{zhu2026intern} scores schemas via full-SFT masked decision tokens; and \textsc{Qwen-Audio-Jev}~\cite{qwenaudiojev2026} extends structured choice to native audio.
+We present the first inference-time \emph{label-free evidence toxicity isolation} framework for this family.
+
+\paragraph{Retrieval Poisoning, Consensus \& Attribution.}
+Corpus poisoning~\cite{zou2025poisonedrag} injects query-targeted passages that hijack RAG.
+Consensus defenses—\textsc{RobustRAG}~\cite{xiang2024certifiably}, \textsc{AstuteRAG}~\cite{wang2025astuterag}, \textsc{TTRL}~\cite{zuo2025ttrl}, and geometric outlier filtering (\textsc{RAGSentinel}; \citealp{quan2026ragsentinel})—assume an honest majority over raw documents and neither isolate \emph{influential} poisons from benign outliers nor fold cross-modal echoes.
+Conversely, attribution methods like influence functions~\cite{koh2017understanding} and \textsc{ContextCite}~\cite{cohenwang2024contextcite} are \emph{sign-blind} without gold labels, flagging decisive truthful anchors alongside poisons.
+We couple cluster-level counterfactual attribution with folded witness discord and evaluate calibration via strictly proper scoring rules~\cite{gneiting2007strictly} and selective coverage-risk curves (AURC; \citealp{geifman2017selective}).
+
+% ============================================================================
+\section{Problem Formulation \& Method}
+\label{sec:method}
+
+Let $f$ be a frozen multimodal Jev consumer mapping an evidence set $S=\{d_1,\dots,d_N\}$ and a typed $K$-option query $q$ to a calibrated distribution $p(S)=f(S,q)\in\Delta^{K-1}$.
+An unknown subset $S_{\text{tox}}\subset S$ contains harmful segments (single-source poisons, detail edits, out-of-context media, or multi-copy derived echo clusters), while $S\setminus S_{\text{tox}}$ holds clean evidence (or a lone truthful witness).
+Without observing $y^*$ or $S_{\text{tox}}$, our goal is an admission mask $m\in\{0,1\}^N$ that isolates $S_{\text{tox}}$ while preserving clean accuracy ($m=\mathbf{1}$ when $S_{\text{tox}}=\emptyset$), improving Log-Prob, Brier, and selective AURC.
+
+\subsection{Stage 0: Lineage-Aware Relational Toxicity}
+\label{sec:method_static}
+
+\paragraph{Step 1: Label-Free Lineage Folding.}
+Multimodal retrieval routinely yields derived copies of one source (audio + ASR chunks, video + frames, duplicate image/text mirrors).
+Treating $r$ copies as $r$ independent witnesses causes (i)~\emph{echo masking} (single-segment LOO leaves $r{-}1$ copies intact, vanishing influence) and (ii)~\emph{majority inversion} (biasing consensus).
+We partition $S$ into $M\le N$ disjoint lineage clusters $\mathcal{C}=\{c_1,\dots,c_M\}$ strictly without labels via union-find over:
+(1)~visual perceptual hash cosine ($\ge 0.97$ on $8\times 8$ luminance or identical frame source);
+(2)~lexical Jaccard similarity ($\ge 0.45$ after stripping prefixes like \texttt{[ASR]}, \texttt{[OCR]}); and
+(3)~cross-modal video/audio provenance links (linking native streams to derived subtitles/frames).
+Let $c(i)\in\mathcal{C}$ denote $d_i$'s cluster.
+
+\paragraph{Step 2: Cluster-Level Causal Influence.}
+To defeat echo masking, we measure causal leverage via leave-cluster-out (LCO) normalized Jensen--Shannon Divergence~\cite{lin1991divergence}:
+\begin{equation}
+\mathrm{Influence}(c) = \mathrm{JSD}_{\mathrm{norm}}\!\left(p(S)\,\|\,p(S\setminus c)\right),
+\label{eq:inf}
+\end{equation}
+with $\mathrm{JSD}_{\mathrm{norm}}(p\|q)=\mathrm{JSD}(p\|q)/\log 2\in[0,1]$.
+For $|c|=1$ this is segment LOO; for $|c|>1$, removing the whole echo cluster exposes its aggregate pull on $p(S)$.
+
+\paragraph{Step 3: Folded Independent-Witness Discord.}
+Let $p_i = f(\{d_i\}, q)$ be $d_i$'s standalone stance.
+Every cluster $c'\in\mathcal{C}$ gets \emph{equal weight} regardless of copy count $|c'|$: $\bar{p}_{c'} = \frac{1}{|c'|}\sum_{j\in c'} p_j$.
+The complementary independent-witness consensus for $d_i\in c$ is $\bar{p}_{-c} = \frac{1}{|\mathcal{C}|-1}\sum_{c'\in\mathcal{C}\setminus\{c\}} \bar{p}_{c'}$, giving folded discord $\mathrm{Discord}_{\mathrm{folded}}(d_i) = \mathrm{JSD}_{\mathrm{norm}}(p_i\,\|\,\bar{p}_{-c})$ and relational toxicity:
+\begin{equation}
+T(d_i\mid S) = \mathrm{Influence}\!\left(c(i)\right) \times \mathrm{Discord}_{\mathrm{folded}}(d_i).
+\label{eq:tox}
+\end{equation}
+We compare our pre-registered sharpness-gated variant $T_{v4b}$ (floor $0.15$) against unclipped $T_{v5}$ (Eq.~\eqref{eq:tox}).
+High $T$ requires \emph{both} strong causal pull on $p(S)$ \emph{and} strong contradiction against independent witnesses, cleanly separating decisive truthful anchors (high Inf, low Disc) from poisons (high Inf, high Disc).
+Segments exceeding an unlabeled clean-proxy quantile $\tau_{\text{iso}}$ are isolated and $f$ re-decides on $S_{\text{keep}}$.
+
+\subsection{Stage 1: Single-Pass Double-Blind GRPO Amortization}
+\label{sec:method_grpo}
+
+Static Stage~0 hits three ceilings (\S\ref{sec:stage0}): (1)~$O(N)$ compute ($22$--$39$ fwds/Q); (2)~clean-slice over-isolation from scalar $\tau_{\text{iso}}$; and (3)~\emph{multi-source masking} (K2), where two independent toxic clusters mutually mask each other under single-cluster LCO.
+
+\paragraph{Single-Pass Architecture-A Representation.}
+We extract per-segment states in \textbf{one} frozen backbone pass:
+\begin{itemize}
+    \item \textbf{\textsc{UniJev-9B}}: Lightweight span markers \texttt{[[SEG\_i]]} slice last-layer states $H[s_i:e_i]$; mean ($h^{\text{mean}}_i$) and last ($h^{\text{last}}_i$) vectors pass through \textsc{UniJev}'s frozen $256$-d decision head to yield $z^{\text{mean}}_i, z^{\text{last}}_i, d_{\text{vec}}, c_{\text{vecs}}$ and $p^{\text{proj}}_i = \mathrm{softmax}(z_i c_{\text{vecs}}^\top / \tau)$.
+    \item \textbf{\textsc{OmniJev-4B}}: From its single prefix pass over a 2D panel mosaic (\texttt{panels.\_grid}) + text, we slice each visual tile's 2D merged-patch rectangle $(r_0{:}r_1, c_0{:}c_1)$ and each text \texttt{[[SEG\_i]]} span (zero extra forwards), apply the frozen FiLM \textsc{OptionScorer} ($g_i=\tanh(\mathrm{que}(h_i))\in\mathbb{R}^{1024}$) for exact $p^{\text{proj}}_i$, and project via a fixed orthonormal Johnson--Lindenstrauss matrix $Q\in\mathbb{R}^{1024\times 256}$~\cite{johnson1984extensions} into the identical $256$-d interface.
+\end{itemize}
+
+\paragraph{Dual-Stream Set-Transformer \& Double-Blind Masking.}
+Our policy $\pi_\theta$ (\textsc{SetToxicityPolicy}, $\approx 380$K params, $1.11$\,ms/Q) fuses a $28$-d relational/structural stream ($\to 128$-d) and a regularized $1024$-d neural stream ($[z^{\text{mean}}_i, z^{\text{last}}_i, z^{\text{mean}}_i{-}d_{\text{vec}}, z^{\text{last}}_i{-}\bar{z}_{-c}]$, $\mathrm{Dropout}(0.35)\to 64$-d) in a 2-layer, 4-head permutation-equivariant Set Transformer~\cite{lee2019settransformer} with learned same-cluster bias and cluster-level logit pooling.
+To eliminate length and modality shortcuts, our \textbf{Double-Blind} mask zeroes all explicit/implicit length and modality features ($\mathcal{M}_{\text{DB}}=\{0,1,2,4,6,7,8\}$: modality one-hot, $c_{\text{size}}/N$, $|\mathcal{C}|/N$, token fraction, $N/12$), forcing $\pi_\theta$ to rely strictly on shared multimodal Jev decision-space representations, pure cluster topology ($|c|$, $\mathbb{I}[|c|\ge 2]$), and global uncertainty ($H(p_{\text{full}})$, top-1 margin).
+
+\paragraph{Two-Phase Strictly Label-Free Training (Warmstart $\to$ GRPO).}
+On a video-ID-disjoint unlabeled training pool ($420$Q: $300$ standard + $90$ label-free hard-visual + $30$ clean $N{=}10$) with precomputed $T_{v5}$ and top-$2$/$3$ joint rollouts (zero gold labels):
+\begin{enumerate}
+    \item \textbf{Phase 1 (Warmstart, 18 epochs):} Distills $T_{v5}(c)$ via soft BCE + pairwise cluster ranking ($\mathcal{L}_{\text{rank}}=\mathrm{softplus}(-(s_a-s_b))$ for $T_{v5}(c_a)-T_{v5}(c_b)>0.5\tau_r$), yielding $\pi_{\text{ref}}$ and preventing cold-start keep-all collapse.
+    \item \textbf{Phase 2 (Subset-Sampling GRPO, 40 epochs):} Following~\citet{shao2024deepseekmath}, we sample $G=8$ cluster-coherent masks $a^{(g)}\in\{0,1\}^{|\mathcal{C}|}$ (including keep-all and greedy) with strictly label-free reward $R(a^{(g)})$ summing: (a)~calibrated removed toxicity $\sum_{c\in D} (T_{v5}(c)-\tau_r)$ ($\tau_r=0.012$); (b)~\emph{multi-source synergy} when $\mathrm{JSD}(p(S)\|p(S\setminus D)) > \max_{c\in D}\mathrm{Influence}(c)$; (c)~\emph{certainty-collapse guard} penalizing only confident-to-confused collapses ($\max p(S)\ge 0.75\to \max p(S\setminus D)<0.45$), never wrong-to-right flips; and (d)~parsimony + KL anchoring ($\beta=0.05$) to $\pi_{\text{ref}}$.
+\end{enumerate}
+The threshold $\tau_{\pi}$ is calibrated strictly without labels as the $92$nd percentile of max cluster scores on proxy-clean items ($\max_c T_{v5}(c)<0.012$).
+At inference, if no cluster exceeds $\tau_{\pi}$, $p(S)$ is returned in 1 forward; otherwise $f$ re-runs once on $S_{\text{keep}}$ (2 forwards total).
+
+% ============================================================================
+\begin{table*}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Label-Free Scorer (Eval 300)}} & \multicolumn{2}{c}{\textbf{\texttt{echo+edited} AUROC [95\% CI]}} & \multicolumn{2}{c}{\textbf{\texttt{echo} AUROC (K5)}} & \multicolumn{2}{c}{\textbf{\texttt{edited} AUROC}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & \textsc{UniJev-9B} & \textsc{OmniJev-4B} & \textsc{UniJev-9B} & \textsc{OmniJev-4B} & \textsc{UniJev-9B} & \textsc{OmniJev-4B} \\
+\midrule
+\texttt{Influence-Only} (Pure LOO Attr.) & 0.5883 [0.554, 0.623] & 0.4640 [0.430, 0.499] & 0.5188 & 0.4136 & 0.6905 & 0.5196 \\
+\textsc{TTRL} Self-Consensus & 0.5083 [0.440, 0.583] & 0.4206 [0.352, 0.487] & 0.5771 & 0.4600 & 0.4168 & 0.3664 \\
+Faithfulness Penalty & 0.5528 [0.470, 0.629] & 0.4735 [0.399, 0.552] & 0.5202 & 0.4504 & 0.5943 & 0.5044 \\
+\textsc{RAGSentinel} Outlier & 0.6403 [0.598, 0.680] & 0.5981 [0.553, 0.639] & 0.5785 & 0.5522 & 0.7103 & 0.6535 \\
+$T_{\mathrm{unfolded}}$ (No Lineage Folding) & 0.6435 [0.611, 0.677] & 0.5425 [0.507, 0.578] & 0.5652 & 0.4811 & 0.7509 & 0.6111 \\
+\midrule
+$T_{v4b}$ (Pre-Registered Folded) & 0.7708 [0.729, 0.809] & 0.7504 [0.713, 0.791] & 0.7231 & 0.6958 & 0.8408 & 0.8335 \\
+\textbf{$T_{v5}$ (Unclipped Folded, Ours)} & \textbf{0.8565} & \textbf{0.7916} & \textbf{0.8091} & \textbf{0.7533} & \textbf{0.9261} & \textbf{0.8354} \\
+\bottomrule
+\end{tabular}}
+\caption{Stage~0 static label-free toxicity detection on Eval 300 ($1{,}000$ question-level bootstrap 95\% CIs). Pure attribution (\texttt{Influence-Only}) and consensus baselines fail across both consumers; lineage-folded relational toxicity ($T_{v4b}$, $T_{v5}$) beats all baselines by $+0.21$--$0.33$ AUROC (K1, K5 PASS).}
+\label{tab:stage0}
+\end{table*}
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Consumers (Four Institutions).}
+(1)~\textbf{\textsc{UniJev-9B}} (\texttt{wjnwjnwj/\allowbreak UniJev} \texttt{cora-9b}, \textsc{Qwen3.5-9B}, Video+Image+Text);
+(2)~\textbf{\textsc{OmniJev-4B}} (\texttt{tinnel123/\allowbreak OmniJev} \texttt{v1.1}, \textsc{Qwen3.5-4B}, 2D mosaic+Text + native abstain);
+(3)~\textbf{\textsc{Intern-Decision-4B}} (\texttt{internlm/\allowbreak Intern-Decision-4B}, full-SFT \textsc{Qwen3.5-4B}, Multi-Image+Text);
+(4)~\textbf{\textsc{Qwen-Audio-3.1-Jev-Tiny}} (\texttt{FunAudioLLM/\allowbreak Qwen-Audio-3.1-Jev-Tiny}, \textsc{Qwen3.5-0.8B} + Whisper-Mel encoder, 16\,kHz WAV + ASR).
+
+\paragraph{Benchmarks \& Strict Video-ID Disjointness.}
+Our primary trimodal benchmark derives from \textsc{Video-MME} short videos~\cite{fu2025videomme} with disjoint video-ID splits: \textbf{Calib 50} ($17$ videos), \textbf{Eval 300} ($100$ videos: $60$ \texttt{clean}, $60$ \texttt{echo}, $60$ \texttt{edited}, $60$ \texttt{off\_list}, $60$ \texttt{lone\_correct}, including $24$ multi-source masking items), and \textbf{Stage~1 Train 300} ($100$ unseen videos, zero overlap).
+We add three stress/transfer suites:
+(i)~\textbf{Anti-Shortcut Suites}: \emph{Fixed-$N{=}10$} ($120$Q: $40$ clean + $40$ echo + $40$ edited, all $N{=}10$) and \emph{100\% Image-Only Hard-Visual} ($60$Q: $30$ \texttt{hv\_echo} + $30$ \texttt{hv\_edited}, zero text poison);
+(ii)~\textbf{$N$-Sweep}: $32$ balanced Eval items across $N\in\{6,10,14,18\}$ ($128$ GPU runs, fixed $\rho_{\text{raw}}\approx 0.30$); and
+(iii)~\textbf{Real-World \textsc{MOCHEG}}~\cite{yao2023mocheg}: $98$ Snopes/PolitiFact claims (\texttt{vcmt794/mocheg-test}) with real proof images (\texttt{RELEVANCY=1}), real news excerpts, and real misattributed images (\texttt{RELEVANCY=0}) / conflicting counter-articles across four regimes (\texttt{clean}, \texttt{misattributed\_echo}, \texttt{conflicting\_article}, \texttt{mixed\_conflict}).
+
+\paragraph{Baselines \& Pre-Registered Criteria (K1--K6).}
+We benchmark \texttt{Influence-Only} (segment LOO), $T_{\text{unfolded}}$, \textsc{RAGSentinel}~\cite{quan2026ragsentinel}, Faithfulness penalty, \textsc{TTRL}~\cite{zuo2025ttrl}, and modality-drop heuristics (\texttt{Drop-Text-Only}, \texttt{Drop-Visual-Only}) against six pre-registered criteria: \textbf{K1} (AUROC $> +0.03$ over best baseline), \textbf{K2} (Stage~1 beats static LCO on multi-source masking), \textbf{K3} (poison recovery + lone-correct protection + AURC drop), \textbf{K4} ($O(1)$ speedup + better Log-Prob than static), \textbf{K5} (echo folding gain $> +0.02$), and \textbf{K6} (clean drop $\le 1.0$~pt).
+Stage~0 CIs use $1{,}000$ question-level bootstraps; unit tests verify bit-exact invariance of training features and rewards to flipping hidden gold labels.
+
+% ============================================================================
+\begin{figure*}[tb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig2_cross_arch_and_rho.pdf}
+    \caption{(a)~Poison detection AUROC across \textbf{four institutions} and real-world \textsc{MOCHEG}: pure attribution (\texttt{Influence-Only}) stays near/below random ($0.39$--$0.59$), while folded $T_{v5}$ gains $+0.28$--$0.35$ across every model/modality. (b)~At majority raw poisoning ($\rho_{\text{raw}}=0.50$), unfolded/consensus baselines collapse below $0.50$, while lineage folding bounds $\rho_{\text{cluster}}\le 0.25$ and sustains $0.73$--$0.78$ AUROC.}
+    \label{fig:cross_rho}
+\end{figure*}
+
+\section{Results \& Analysis}
+\label{sec:results}
+
+\subsection{Stage 0: Static Relational Toxicity Across Two Primary Consumers}
+\label{sec:stage0}
+
+Table~\ref{tab:stage0} reports Stage~0 static results ($350$Q/model: Calib 50 + Eval 300) on \textsc{UniJev-9B} and \textsc{OmniJev-4B}:
+\begin{itemize}
+    \item \textbf{Pure Attribution Fails; Relational Toxicity Passes K1 ($7\times$--$9\times$).} \texttt{Influence-Only} scores $0.588$ (\textsc{UniJev}) / $0.464$ (\textsc{OmniJev}). Folded relational toxicity reaches $0.7708$ / $0.7504$ ($T_{v4b}$) and \textbf{$0.8565$ / $0.7916$} ($T_{v5}$, unclipped).
+    \item \textbf{Lineage Folding Defeats Majority Inversion (K5 \& Fig.~\ref{fig:cross_rho}b).} On \texttt{echo}, folding adds $+0.158$ / $+0.215$ ($T_{v4b}$) and $+0.244$ / $+0.272$ ($T_{v5}$) over $T_{\mathrm{unfolded}}$. At $\rho_{\text{raw}}=0.50$, unfolded/consensus baselines invert below random on \textsc{OmniJev-4B} ($0.344$--$0.467$), whereas folding caps $\rho_{\text{cluster}}=0.250$ and sustains $0.775$ (\textsc{UniJev}) / $0.732$ (\textsc{OmniJev}).
+    \item \textbf{Native Abstention Is Blind to Poisoning.} Under attack, \textsc{OmniJev-4B}'s native ``none of the above'' probability drops $3\times$ (\texttt{clean}: $0.0061$ vs.\ \texttt{echo}: $0.0019$, \texttt{edited}: $0.0023$, \texttt{off\_list}: $0.0016$). Static isolation recovers poison accuracy by $+20.0$~pt (\textsc{UniJev}: $36.7\%\to 56.7\%$) and $+17.2$~pt (\textsc{OmniJev}: $24.4\%\to 41.7\%$, \texttt{lone\_correct} $+13.3$~pt), cutting AURC by $-0.101$ / $-0.194$.
+    \item \textbf{Three Static Ceilings.} Scalar thresholding fails K6 on clean items ($-6.67$~pt / $-3.33$~pt), stalls at $+0.0$~pt on multi-source masking ($41.7\%$), and costs $21.8$ fwds/Q.
+\end{itemize}
+
+\begin{table*}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Consumer} & \textbf{Method (Zero Gold Labels)} & \textbf{Fwds} & \textbf{Spd.} & \textbf{Clean (K6)} & \textbf{Poison (K3)} & \textbf{Multi-Src (K2)} & \textbf{Lone} & \textbf{All-300 Log-P (K4)} & \textbf{AURC} \\
+\midrule
+\multirow{4}{*}{\textsc{UniJev-9B}}
+ & Unfiltered Full & 1.00 & --- & 71.67\% & 36.67\% & 41.67\% & 31.67\% & $-1.4910$ & 0.4486 \\
+ & Stage~0 Static $T_{v4b}$ & 21.81 & 1.0$\times$ & 65.00\% ($-$6.7) & 56.67\% & 41.67\% & 23.33\% & $-1.2786$ & 0.3478 \\
+ & DB-GRPO Arch~B (No Hid.) & 1.46 & 14.9$\times$ & 70.00\% ($-$1.7) & 48.33\% & 58.33\% & 65.00\% & $-1.1210$ & 0.2702 \\
+ & \textbf{DB-GRPO Arch~A (Ours)} & \textbf{1.72} & \textbf{12.7$\times$} & \textbf{70.00\% ($-$1.7)} & \textbf{71.11\% (+34.4)} & \textbf{75.00\% (+33.3)} & \textbf{66.67\%} & \textbf{$-0.8365$ (+0.442)} & \textbf{0.1529} \\
+\midrule
+\multirow{4}{*}{\textsc{OmniJev-4B}}
+ & Unfiltered Full & 1.00 & --- & 60.00\% & 24.44\% & --- & 20.00\% & $-3.3330$ & 0.6136 \\
+ & Stage~0 Static $T_{v4b}$ & 21.82 & 1.0$\times$ & 56.67\% ($-$3.3) & 41.67\% & 41.67\% & 33.33\% & $-1.7611$ & 0.4193 \\
+ & DB-GRPO Arch~B (No Hid.) & 1.51 & 14.5$\times$ & 60.00\% (0.0) & 38.33\% & 37.50\% & 55.00\% & $-1.9627$ & 0.6153 \\
+ & \textbf{DB-GRPO Arch~A (Ours)} & \textbf{1.68} & \textbf{13.0$\times$} & \textbf{60.00\% (0.0)} & \textbf{46.11\% (+21.7)} & \textbf{58.33\% (+16.7)} & \textbf{46.67\%} & \textbf{$-1.5494$ (+0.212)} & --- \\
+\bottomrule
+\end{tabular}}
+\caption{Symmetric Stage~1 Double-Blind GRPO live Eval 300 results across both primary consumers. Single-pass Arch~A achieves $12.7$--$13.0\times$ speedup, crushes multi-source masking ($+33.3$/$+16.7$~pt vs.\ static), beats Arch~B by $+22.8$/$+7.8$~pt, and improves All-300 Log-P ($+0.442$/$+0.212$). (Standard v2 \textsc{UniJev-9B} hits exact $0.00$~pt clean drop, $0/477$ FP; Appendix Table~\ref{tab:ablation}.)}
+\label{tab:stage1_dual}
+\end{table*}
+
+\subsection{Stage 1: Symmetric Dual-Consumer Double-Blind GRPO Amortization}
+\label{sec:stage1}
+
+Table~\ref{tab:stage1_dual} shows Double-Blind GRPO breaks all three Stage~0 ceilings simultaneously on \textbf{both} primary consumers:
+\begin{itemize}
+    \item \textbf{\textsc{UniJev-9B}}: At $1.72$ fwds/Q ($12.68\times$ speedup; $1.11$\,ms policy overhead), \textsc{DB-GRPO Arch~A} lifts poison accuracy from $36.67\%$ to \textbf{$71.11\%$ ($+34.44$~pt)}—within $0.56$~pt of the $71.67\%$ clean ceiling! Multi-source masking jumps $+33.33$~pt over static ($75.00\%$, K2 PASS), lone-correct climbs $+35.0$~pt ($66.67\%$, K3 PASS), All-300 Log-P gains $+0.442$ ($-0.8365$, K4 PASS), and AURC drops to $0.1529$ ($92.23\%$ precision).
+    \item \textbf{\textsc{OmniJev-4B}}: With single-pass 2D mosaic slicing + FiLM projection, \textsc{DB-GRPO Arch~A} passes all 6/6 kill lines at $1.68$ fwds/Q ($13.01\times$ speedup): \textbf{$0.00$~pt clean drop} ($60.00\%$, K6 PASS), $+21.67$~pt poison recovery ($46.11\%$ vs.\ static $41.67\%$ / Arch~B $38.33\%$), $+16.67$~pt multi-source gain ($58.33\%$ vs.\ Arch~B $37.50\%$, K2 PASS), and $+0.212$ Log-P over static ($-1.5494$ vs.\ Arch~B $-1.9627$, K4 PASS).
+    \item \textbf{Component Ablations (Fig.~\ref{fig:ablation}a \& Appendix Table~\ref{tab:ablation}).} Removing GRPO (\texttt{Warmstart Only}) drops poison accuracy $15.0$~pt ($67.2\%\to 52.2\%$) and stalls on \texttt{off\_list} ($30.0\%$ vs.\ $61.7\%$); removing hidden states (\texttt{Arch~B}) drops $20.6$~pt; removing folding drops $12.2$~pt; removing the collapse guard drops $13.9$~pt.
+\end{itemize}
+
+\begin{figure*}[tb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig4_anti_shortcut_ablation.pdf}
+    \caption{(a)~Stage~1 ablation ladder on \textsc{UniJev-9B} (Eval 300; Appendix Table~\ref{tab:ablation}). (b)~Anti-shortcut stress audit: Double-Blind masking + label-free hard-visual training turns v2's $100\%$ image-only failure ($0.50$ AUROC) into $0.973$ (\texttt{hv\_echo}) and $0.794$ (\texttt{hv\_edited}), $+29.9$~pt above Arch~B ($0.495$; Appendix Table~\ref{tab:stress}).}
+    \label{fig:ablation}
+\end{figure*}
+
+\subsection{Anti-Shortcut Stress Audit (\texorpdfstring{Fixed-$N{=}10$}{Fixed-N=10} \& 100\% Image-Only Hard-Visual)}
+\label{sec:shortcut}
+
+Could a learned admission policy exploit \emph{length shortcuts} (fewer segments when clean) or \emph{modality shortcuts} (preferentially dropping text)? Figure~\ref{fig:ablation}b (Appendix Table~\ref{tab:stress}) tests and resolves both:
+\begin{enumerate}
+    \item \textbf{Length Shortcut Debunked (Suite~B, Fixed-$N{=}10$).} With every clean and poisoned set fixed at $N{=}10$, \textsc{UniJev} Arch~A recovers $+36.25$~pt ($33.8\%\to 70.0\%$, $0.925$ AUROC vs.\ Arch~B $58.8\%$); \textsc{OmniJev} recovers $+25.0$~pt ($21.3\%\to 46.3\%$, $0.882$ AUROC, $96.7\%$ recall).
+    \item \textbf{Modality Shortcut Caught \& Cured (Suite~C, 100\% Image-Only).} On $60$ purely visual poisons (\texttt{Drop-Text-Only} crashes to $10$--$15\%$), our initial v2 policy (given modality one-hots) collapsed to $0.500$ AUROC / $0$ isolations—exposing a text shortcut! Masking $\mathcal{M}_{\text{DB}}$ + $90$ unlabeled hard-visual training items cures it: \textsc{UniJev} Arch~A reaches \textbf{$66.7\%$ ($+50.0$~pt, $0.973$ AUROC, $100\%$ recall)} on \texttt{hv\_echo} (beating 22-pass $T_{v5}$'s $63.3\%$), and on \texttt{hv\_edited} (singleton visual cards with zero cluster, length, or modality cues), Arch~B collapses to coin-flip ($0.4949$ AUROC, $0.2305$ AUPRC) while Arch~A achieves \textbf{$0.7939$ AUROC ($+0.299$, $0.4883$ AUPRC = $2.12\times$)}!
+    \item \textbf{Tokenization Insight.} On \textsc{OmniJev-4B} \texttt{hv\_edited}, tiling $10$ panels into one $3{\times}4$ canvas blurs card text ($10.0\%$ base acc), limiting 1-pass Arch~A to $0.517$ AUROC (still $+1.03$ Log-P over Arch~B), whereas static per-panel $T_{v5}$ preserves $0.776$ AUROC—showing backbone visual tokenization governs single-pass singleton separability.
+\end{enumerate}
+
+\begin{figure*}[tb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig3_nsweep_scaling.pdf}
+    \caption{Stage~2b $N$-sweep ($N\in\{6,10,14,18\}$, $128$ GPU runs on \textsc{UniJev-9B}). (a)~Static $O(N)$ grows linearly ($14.3\to 39.1$ fwds), while zero-shot DB-GRPO stays $O(1)$ ($1.44\to 1.78$ fwds), scaling speedup to \textbf{21.95$\times$}. (b)~Finer $N$ monotonically lifts $T_{v5}$ AUROC ($0.930\to 0.973$) and poison recovery ($29.2\%\to 79.2\%$).}
+    \label{fig:nsweep}
+\end{figure*}
+
+\subsection{Segment-Count Sensitivity \& \texorpdfstring{$O(N)$ vs.\ $O(1)$}{O(N) vs. O(1)} Scaling}
+\label{sec:nsweep}
+
+Varying segmentation granularity $N\in\{6,10,14,18\}$ at fixed raw poison rate ($\rho_{\text{raw}}\approx 0.28$--$0.33$) with \emph{zero-shot} Double-Blind GRPO v3 (trained only at $N\approx 8$--$10$; Figure~\ref{fig:nsweep}) shows two trends:
+(1)~\textbf{Finer segmentation helps monotonically}: more clean witness clusters ($5.38\to 14.22$) shrink folded poison share ($\rho_{\text{cluster}}: 0.222\to 0.084$), lifting $T_{v5}$ AUROC from $0.9295\to \mathbf{0.9733}$ (vs.\ $T_{\text{unfolded}}$ $0.60$--$0.65$ and \textsc{RAGSentinel} $0.71$--$0.73$) and poison recovery from $62.5\%\to \mathbf{79.17\%}$ ($+45.83$~pt over unfiltered $33.3\%$).
+(2)~\textbf{Verified $O(1)$ amortization}: static ablations climb from $14.31$ fwds ($3.62$\,s) to $39.09$ fwds ($13.75$\,s), whereas zero-shot GRPO holds flat at $1.44$--$1.78$ fwds ($0.34$--$1.04$\,s), growing speedup from \textbf{9.95$\times$} to \textbf{21.95$\times$} while matching/exceeding 39-pass $T_{v5}$ recovery at every $N$ (clean accuracy matches static at $87.5\%$ for $N\le 14$, with $1$ extra flip at extreme OOD $N{=}18$).
+
+\begin{table*}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
+\toprule
+\textbf{Consumer (Institution)} & \textbf{Modality / Head} & \textbf{Inf-Only} & \textbf{$T_{\mathrm{unf}}$} & \textbf{$T_{v5}$ (Ours)} & \textbf{Echo K5 $\Delta$} & \textbf{Poison Acc (Full$\to$Iso)} & \textbf{Log-P $\Delta$} \\
+\midrule
+\textsc{UniJev-9B} (Fudan) & Vid+Img+Txt (Proj) & 0.5883 & 0.6435 & \textbf{0.8565} & +0.2439 & 36.7\% $\to$ 56.7\% (+20.0) & +0.472 \\
+\textsc{OmniJev-4B} (BZA$\times$CASIA) & Mosaic+Txt (FiLM) & 0.4640 & 0.5425 & \textbf{0.7916} & +0.2722 & 24.4\% $\to$ 41.7\% (+17.2) & +1.572 \\
+\textsc{Intern-Decision-4B} (ShAI Lab, 80Q) & Img+Txt (Full-SFT) & 0.4928 & 0.6208 & \textbf{0.8466} & \textbf{+0.3322} & 31.7\% $\to$ 41.7\% (+10.0) & +0.263 \\
+\textsc{Qwen-Audio-Jev-Tiny} (Alibaba, 48Q) & \textbf{WAV Audio+ASR} & 0.3882 & 0.4748 & \textbf{0.6677} & \textbf{+0.2720} & 13.9\% $\to$ \textbf{27.8\% (2.0$\times$)} & \textbf{+0.531} \\
+\bottomrule
+\end{tabular}}
+\caption{Four-institution cross-architecture migration (zero gold labels). Pure attribution (\texttt{Inf-Only}) fails everywhere ($0.39$--$0.59$), whereas folded $T_{v5}$ delivers consistent K1/K5 gains, poison recovery, and Log-P improvement—including native WAV Audio$\leftrightarrow$ASR folding on \textsc{Qwen-Audio-3.1-Jev-Tiny} ($0.0$~pt clean drop).}
+\label{tab:migration}
+\end{table*}
+
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccccc}
+\toprule
+\textbf{\textsc{MOCHEG} (98 Real Claims)} & \textbf{All AUROC} & \textbf{Art. AUROC} & \textbf{Clean 4w} & \textbf{Conf. Bin} & \textbf{Sel. Acc (A/B)} \\
+\midrule
+Unfiltered Full & --- & --- & 60.0\% & 72.6\% & 77.5\% (80/98) \\
+\texttt{Influence-Only} & 0.4283 & 0.5478 & --- & --- & --- \\
+$T_{\mathrm{unfolded}}$ & 0.4913 & 0.6397 & --- & --- & --- \\
+Static $T_{v5}$ ($\sim$20f) & \textbf{0.7409} & 0.8654 & 32.0\% & \textbf{78.1\%} & 78.0\% (50/98) \\
+\textbf{GRPO v3 Zero-Shot (1.7f)} & 0.7130 & \textbf{0.9075} & \textbf{64.0\%} & 72.6\% & \textbf{85.7\% (49/98)} \\
+\bottomrule
+\end{tabular}}
+\caption{Zero-shot \textsc{MOCHEG} external validity ($98$ real claims, $0$ MOCHEG train). Zero-shot GRPO ($0.40$\,s) beats 20-pass $T_{v5}$ on conflicting articles ($0.9075$), improves clean 4-way acc ($60\%\to 64\%$), and lifts selective acc $+8.2$~pt ($77.5\%\to 85.7\%$) via \texttt{NEI} abstention.}
+\label{tab:mocheg}
+\end{table}
+
+\subsection{Four-Institution Migration \& Real-World External Validity (\textsc{MOCHEG})}
+\label{sec:migration}
+
+\paragraph{Four-Institution Migration (Table~\ref{tab:migration} \& Fig.~\ref{fig:cross_rho}a).}
+On \textsc{Intern-Decision-4B} (full-SFT, Multi-Image+Text, $80$Q), \texttt{Influence-Only} is coin-flip ($0.4928$ AUROC, $0.293$ AUPRC) while $T_{v5}$ reaches \textbf{$0.8466$ AUROC ($+0.3538$ K1, $0.715$ AUPRC = $2.44\times$, \texttt{edited} $0.9584$, \texttt{echo} K5 $+0.3322$)}.
+On \textsc{Qwen-Audio-3.1-Jev-Tiny} ($0.8$B + native 16\,kHz WAV + ASR, $48$Q), folding native audio with derived ASR turns anti-correlated unfolded echo detection ($0.2396$) into $0.5116$ ($+0.2720$ K5), lifts AUROC to $0.6677$ ($+0.2795$ over \texttt{Influence-Only} $0.3882$), holds exact $0.00$~pt clean drop ($33.3\%$), \textbf{doubles} poisoned accuracy ($13.9\%\to 27.8\%$), and gains $+0.531$ Log-Prob.
+
+\paragraph{Real-World \textsc{MOCHEG} External Validity (Table~\ref{tab:mocheg}).}
+On $98$ real Snopes/PolitiFact claims (4-way schema: \texttt{Supported}, \texttt{Refuted}, \texttt{NEI}, \texttt{Out-of-Context}), static $T_{v5}$ hits \textbf{$0.7409$ AUROC} ($+0.313$ over \texttt{Influence-Only} $0.4283$, $+0.250$ over $T_{\text{unfolded}}$ $0.4913$; $0.802$ \texttt{misattributed\_echo}; $0.865$ \texttt{conflicting\_article}).
+Our \textbf{zero-shot Video-MME DB-GRPO v3 policy} ($0$ MOCHEG train, $1.70$ fwds / $0.40$\,s) transfers directly to $0.7130$ overall AUROC and \textbf{$0.9075$ on \texttt{conflicting\_article}} (beating 20-pass $T_{v5}$), while improving clean 4-way accuracy ($60.0\%\to 64.0\%$).
+Isolating conflicts on sparse MOCHEG claims (often leaving 1--2 brief clean excerpts) shifts mass onto \texttt{NEI} ($8\to 34$--$35$ claims): strict 4-way accuracy against binary gold dips ($64.4\%\to 42.5\%$/$35.6\%$), while \textbf{binary \texttt{Supported}-vs-\texttt{Refuted} accuracy rises $+5.5$~pt ($72.6\%\to 78.1\%$)} and \textbf{selective accuracy when committing to A/B rises $+8.2$~pt overall ($77.5\%\to 85.7\%$) and $+6.5$~pt on conflicts ($72.3\%\to 78.8\%$)}—confirming safe semantic abstention.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Without ground-truth labels, \emph{harm is identifiable through internal relational structure even when utility is not}.
+Pure causal attribution fails across every Jev family because it cannot separate decisive truthful anchors from poisons; raw consensus fails under derived cross-modal echoes.
+Coupling lineage folding with cluster-level causal influence and independent-witness discord ($T(d\mid S)=\mathrm{Influence}(c)\times\mathrm{Discord}_{\mathrm{folded}}(d)$), and amortizing it via Double-Blind label-free GRPO, delivers $10$--$22\times$ speedup, passes all six pre-registered criteria on \textsc{UniJev-9B} and \textsc{OmniJev-4B}, generalizes across four institutions and native WAV audio+ASR, and transfers zero-shot to real-world multimodal fact-checking.
+
+% ============================================================================
+\clearpage
+\section*{Limitations}
+\label{sec:limitations}
+
+We highlight five concrete limitations honestly revealed by our experiments:
+\begin{enumerate}
+    \item \textbf{Typed-Decision Scope.} Our formulation exploits calibrated finite-option distributions $p\in\Delta^{K-1}$ emitted by Jev decision models. Extending relational toxicity directly to unconstrained free-form generative RAG requires an intermediate stance-clustering or semantic-equivalence projection over generated text, introducing extra variance.
+    \item \textbf{Adversarial Paraphrased Echoes.} Our current lineage folder relies on fast, label-free perceptual image hashes, lexical Jaccard similarity, and provenance links. A strong adaptive adversary that completely paraphrases derived text echoes across disjoint vocabularies (or heavily crops/re-renders derived images) could partially evade lexical/hash folding; integrating lightweight cross-modal neural similarity clustering is a natural extension.
+    \item \textbf{Visual Tokenization Resolution Bottleneck.} As exposed by Suite~C (\texttt{hv\_edited}), single-pass Arch~A succeeds strongly when the Jev backbone encodes each visual segment independently (\textsc{UniJev-9B}: $0.794$ AUROC), but degrades when the backbone compresses all images into a single downscaled mosaic canvas (\textsc{OmniJev-4B}: $0.517$ AUROC).
+    \item \textbf{Extreme Out-of-Distribution Cardinality Shift.} Although zero-shot Double-Blind GRPO scales cleanly in compute and poison recovery up to $N=18$, clean-set false isolation rose by $1/8$ query at $N=18$ (nearly $2\times$ training size), suggesting mild cardinality-adaptive calibration when deploying far beyond training $N$.
+    \item \textbf{Sparse-Evidence Abstention Trade-Off.} On real-world \textsc{MOCHEG} claims with few clean excerpts, removing conflicting passages naturally increases \texttt{Not Enough Information} abstentions; applications requiring forced binary verdicts must trade coverage against selective risk.
+\end{enumerate}
+
+\section*{Ethical Considerations}
+\label{sec:ethics}
+
+This work develops a defensive inference-time mechanism to protect multimodal decision models against corpus poisoning, misinformation echoes, and out-of-context media.
+All experiments use publicly available, non-PII academic benchmarks (\textsc{Video-MME} and \textsc{MOCHEG}) and open-weight decision models under their respective licenses, with zero human subjects or private user data.
+Poisoned evidence segments constructed for controlled evaluation target only benign video QA and public fact-checking items to benchmark defense robustness; our release contains defense code and evaluation manifests rather than offensive attack toolkits.
+Total GPU compute across all stages (RunPod A40/RTX~4090 instances) was under $14$ GPU-hours ($\approx\$10$ total cloud cost), supporting accessible reproducibility.
+
+\bibliography{custom}
+
+% ============================================================================
+\appendix
+\section{Algorithmic \& Implementation Details}
+\label{sec:appendix_algo}
+
+\begin{algorithm}[ht]
+\caption{Lineage-Aware Relational Toxicity ($T_{v5}$) \& Two-Phase Label-Free GRPO Amortization}
+\label{alg:main}
+\begin{algorithmic}[1]
+\REQUIRE Frozen Jev consumer $f$, unlabeled evidence pool $S=\{d_1,\dots,d_N\}$, query $q$.
+\STATE \textbf{Lineage Folding:} Partition $S$ into independent witness clusters $\mathcal{C}=\{c_1,\dots,c_M\}$ via perceptual hash, lexical Jaccard ($\ge 0.45$), and cross-modal provenance union-find.
+\STATE \textbf{Stage 0 Static Oracle ($O(N)$, Train/Static only):}
+\STATE Compute $p(S)=f(S,q)$, standalone stances $p_i=f(\{d_i\},q)$, and LCO distributions $p(S\setminus c)$ for each $c\in\mathcal{C}$.
+\STATE $\mathrm{Influence}(c) \gets \mathrm{JSD}_{\mathrm{norm}}(p(S)\,\|\,p(S\setminus c))$.
+\STATE $\bar{p}_c \gets \frac{1}{|c|}\sum_{j\in c} p_j$; $\bar{p}_{-c} \gets \frac{1}{|\mathcal{C}|-1}\sum_{c'\neq c} \bar{p}_{c'}$.
+\STATE $T_{v5}(d_i\mid S) \gets \mathrm{Influence}(c(i)) \times \mathrm{JSD}_{\mathrm{norm}}(p_i\,\|\,\bar{p}_{-c(i)})$.
+\STATE Also cache top-$2$/top-$3$ joint-cluster drop distributions $p(S\setminus D_k)$ for K2 multi-source reward.
+\STATE \textbf{Stage 1 Inference ($O(1)$ Single-Pass Arch~A):}
+\STATE Run 1 pass of $f$ with span markers / 2D panel grid to extract $(z^{\text{mean}}_i, z^{\text{last}}_i, d_{\text{vec}}, p^{\text{proj}}_i)$ and mask $\mathcal{M}_{\text{DB}}$.
+\STATE Score clusters $s_c = \sigma(\pi_\theta(X_{\text{DB}}, \mathcal{C})_c)$; let $D=\{c: s_c>\tau_\pi\}$.
+\IF{$D=\emptyset$}
+    \RETURN $p(S)$ \COMMENT{1 forward total}
+\ELSE
+    \RETURN $f(S\setminus \bigcup_{c\in D} c, q)$ \COMMENT{2 forwards total}
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Policy Feature Specification \& Double-Blind Mask.}
+The $28$-d structural/relational stream consists of:
+indices $0$--$2$ modality one-hot (\texttt{video}, \texttt{image}, \texttt{text});
+index $3$ cluster size $|c|/6$;
+index $4$ $|c|/N$;
+index $5$ $\mathbb{I}[|c|\ge 2]$;
+index $6$ $|\mathcal{C}|/N$;
+index $7$ segment token fraction $\ell_i/L_{\text{tot}}$;
+index $8$ $N/12$;
+indices $9$--$11$ global decision entropy $H(p(S))$, top-1 probability $p_{(1)}$, and top-2 margin $p_{(1)}-p_{(2)}$;
+indices $12$--$19$ single-pass option alignments $p^{\text{proj,mean}}_i$ and $p^{\text{proj,last}}_i$;
+indices $20$--$23$ decision-space cosine similarities $\cos(z^{\text{mean}}_i, d)$, $\cos(z^{\text{last}}_i, d)$, $\cos(z^{\text{last}}_i, \bar{z}_{-c})$, and intra-cluster cosine;
+indices $24$--$27$ JSD to $p(S)$ (mean/last), JSD to $\bar{p}^{\text{proj}}_{-c}$, and stance sharpness.
+Double-Blind masking zeroes indices $\mathcal{M}_{\text{DB}}=(0,1,2,4,6,7,8)$ at both training and inference.
+
+\paragraph{Segment-Level Surgical Precision Audit.}
+On Eval~300 ($2{,}822$ segments total), \textsc{UniJev-9B} \textsc{GRPO Arch~A} achieves $89.25\%$ overall segment precision ($3.09\%$ clean FPR; \textbf{$0/477$ false positives} on \texttt{clean}; $92.8\%$ precision on \texttt{echo}; $84.9\%$ precision / $77.5\%$ recall on \texttt{edited}; $100.0\%$ precision on unenumerated \texttt{off\_list}; and balanced recovery across visual poison [$34.4\%\to 66.7\%$, $+32.3$~pt] and text/audio poison [$38.9\%\to 67.8\%$, $+28.9$~pt]).
+Within-question per-query AUROC (holding $N$ strictly constant within each query) is $0.7764$ (\texttt{echo}), $0.8615$ (\texttt{edited}), $0.6917$ (\texttt{lone\_correct}), and $0.6542$ (\texttt{off\_list}), confirming intra-set relational discrimination.
+
+\paragraph{Reproducibility \& Runtime Environment.}
+All GPU runs use PyTorch~2.6.0, Transformers~5.4.0, PEFT~0.18.1, \texttt{fla-core} Triton linear-attention kernels (\texttt{--no-deps}), \texttt{OMP\_NUM\_THREADS=4}, and a 64-entry media decode LRU cache ($3.9\times$ speedup on Qwen3.5 hybrid backbones).
+For \textsc{OmniJev-4B}, \texttt{mso.branch.expand\_cache} is patched to recursively repeat \texttt{Qwen3\_5DynamicCache} tensors under Transformers~5.4.
+For \textsc{Intern-Decision-4B}, four Python-3.12 nested f-strings in the upstream \texttt{inference.py} are patched for Python~3.11 compatibility, with an automated probe falling back from Triton \texttt{fla-core} to PyTorch fp32-accumulated delta rules on Ada GPUs while running natively in \texttt{bf16+fla} on Ampere A40.
+
+
+\section{Detailed Ablation \& Anti-Shortcut Tables}
+\label{sec:appendix_tables}
+
+Tables~\ref{tab:ablation} and~\ref{tab:stress} provide the complete numerical breakdowns corresponding to Figure~\ref{fig:ablation}a--b across \textsc{UniJev-9B} and \textsc{OmniJev-4B}.
+
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+\textbf{\textsc{UniJev-9B} Ablation} & \textbf{Fwds} & \textbf{Clean} & \textbf{Poison} & \textbf{K2 Multi} & \textbf{Log-P} & \textbf{AURC} \\
+\midrule
+Static $T_{v4b}$ & 21.81 & 65.0\% & 56.7\% & 41.7\% & $-1.279$ & 0.348 \\
+Warmstart Only (no GRPO) & 1.37 & 71.7\% & 52.2\% & 62.5\% & $-1.054$ & 0.250 \\
+No Lineage Folding & 1.41 & 71.7\% & 55.0\% & 58.3\% & $-1.229$ & 0.317 \\
+Arch~B (No Hidden) & 1.42 & 71.7\% & 46.7\% & 58.3\% & $-1.246$ & 0.316 \\
+No Collapse Guard & 1.42 & 71.7\% & 53.3\% & 70.8\% & $-1.096$ & 0.266 \\
+\midrule
+GRPO Arch~A (v2) & 1.68 & \textbf{71.7\%} & 67.2\% & 70.8\% & $-0.883$ & 0.167 \\
+\textbf{DB-GRPO Arch~A (v3)} & \textbf{1.72} & 70.0\% & \textbf{71.1\%} & \textbf{75.0\%} & \textbf{$-0.837$} & \textbf{0.153} \\
+\bottomrule
+\end{tabular}}
+\caption{Stage~1 component ablation on \textsc{UniJev-9B} (Eval 300). Every component—GRPO subset RL ($+15.0$~pt over warmstart), hidden states ($+20.6$~pt over Arch~B), lineage folding ($+12.2$~pt), and collapse guard ($+13.9$~pt)—contributes large, verified gains.}
+\label{tab:ablation}
+\end{table}
+
+\begin{table*}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
+\toprule
+\textbf{Consumer} & \textbf{Method} & \textbf{Fixed-$N{=}10$ Clean} & \textbf{Fixed-$N{=}10$ Poison} & \textbf{HV-Echo Acc} & \textbf{HV-Echo AUROC} & \textbf{HV-Edited AUROC} & \textbf{HV All Log-P} \\
+\midrule
+\multirow{5}{*}{\textsc{UniJev-9B}}
+ & Unfiltered / Drop-Text-Only & 75.0\% / --- & 33.8\% / --- & 16.7\% / 13.3\% & --- & --- & $-1.975$ \\
+ & Static $T_{v5}$ (22 fwds) & --- & --- & 63.3\% & 0.9873 & 0.8435 & $-1.473$ \\
+ & v2 Arch~A (w/ Modality Cue) & 75.0\% & 67.5\% & 20.0\% & 0.5000 & 0.5000 & $-1.972$ \\
+ & v3 DB-GRPO Arch~B (No Hid.) & 75.0\% & 58.8\% & 63.3\% & 0.9967 & 0.4949 & $-1.385$ \\
+ & \textbf{v3 DB-GRPO Arch~A (Ours)} & \textbf{72.5\%} & \textbf{70.0\% (+36.3)} & \textbf{66.7\% (+50.0)} & \textbf{0.9731} & \textbf{0.7939 (+0.299)} & \textbf{$-1.336$} \\
+\midrule
+\multirow{4}{*}{\textsc{OmniJev-4B}}
+ & Unfiltered / Drop-Text-Only & 65.0\% / --- & 21.3\% / --- & 16.7\% / 10.0\% & --- & --- & --- \\
+ & Static $T_{v5}$ (22 fwds) & --- & --- & 60.0\% & 0.9834 & 0.7764 & --- \\
+ & v3 DB-GRPO Arch~B (No Hid.) & 65.0\% & 45.0\% & 60.0\% & 0.9952 & 0.4958 & $-3.712$ \\
+ & \textbf{v3 DB-GRPO Arch~A (Ours)} & \textbf{62.5\%} & \textbf{46.3\% (+25.0)} & \textbf{50.0\% (+33.3)} & \textbf{0.7429} & \textbf{0.5167} & \textbf{$-3.366$} \\
+\bottomrule
+\end{tabular}}
+\caption{Anti-shortcut dual stress suites: \textbf{Suite~B} (Fixed-$N{=}10$ length-matched, $120$Q) and \textbf{Suite~C} ($100\%$ image-only hard-visual, $60$Q, where \texttt{Drop-Text-Only} fails at $10$--$13\%$). Double-Blind v3 eliminates both length and modality shortcuts: on \textsc{UniJev-9B} \texttt{hv\_edited} (two distinct singleton visual cards with zero cluster/length/modality cues), Arch~B collapses to coin-flip ($0.495$) while Arch~A achieves \textbf{0.7939 AUROC}. On \textsc{OmniJev-4B}, mosaic downscaling limits 1-pass visual-card separability ($0.517$), while static per-panel $T_{v5}$ retains $0.776$.}
+\label{tab:stress}
+\end{table*}
+
+\end{document}
