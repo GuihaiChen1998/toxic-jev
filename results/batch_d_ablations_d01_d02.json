@@ -1,0 +1,1478 @@
+{
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "models": {
+    "UniJev-9B": {
+      "d02_reward_proxy_audit": {
+        "n_multi_cluster_subsets": 1134,
+        "prob_js_mae": 0.0525,
+        "prob_js_p90": 0.1413,
+        "top1_pred_agreement": 0.7646,
+        "reward_abs_mae": 0.0653,
+        "reward_abs_p90": 0.268,
+        "reward_pearson_r": 0.9865
+      },
+      "d01_variants": {
+        "v3_full": {
+          "auroc": {
+            "mean": 0.7625,
+            "std": 0.0401
+          },
+          "auprc": {
+            "mean": 0.7612,
+            "std": 0.0249
+          },
+          "clean_q_fpr": {
+            "mean": 0.0367,
+            "std": 0.032
+          },
+          "poison_recall": {
+            "mean": 0.5235,
+            "std": 0.0359
+          },
+          "vis_poison_recall": {
+            "mean": 0.0215,
+            "std": 0.0482
+          },
+          "txt_poison_recall": {
+            "mean": 0.7236,
+            "std": 0.0411
+          },
+          "ms_poison_recall": {
+            "mean": 0.6261,
+            "std": 0.0583
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8063,
+              "auprc": 0.7992,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5548,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7761,
+              "ms_poison_recall": 0.6848
+            },
+            {
+              "auroc": 0.7312,
+              "auprc": 0.7512,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5088,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7117,
+              "ms_poison_recall": 0.6196
+            },
+            {
+              "auroc": 0.7108,
+              "auprc": 0.7308,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4759,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6656,
+              "ms_poison_recall": 0.5326
+            },
+            {
+              "auroc": 0.7751,
+              "auprc": 0.7638,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.5143,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7193,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.789,
+              "auprc": 0.7612,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0833,
+              "poison_recall": 0.5636,
+              "vis_poison_recall": 0.1077,
+              "txt_poison_recall": 0.7454,
+              "ms_poison_recall": 0.663
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7195,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "warmstart_only": {
+          "auroc": {
+            "mean": 0.8358,
+            "std": 0.0163
+          },
+          "auprc": {
+            "mean": 0.8229,
+            "std": 0.0182
+          },
+          "clean_q_fpr": {
+            "mean": 0.01,
+            "std": 0.0224
+          },
+          "poison_recall": {
+            "mean": 0.4625,
+            "std": 0.0616
+          },
+          "vis_poison_recall": {
+            "mean": 0.0031,
+            "std": 0.0069
+          },
+          "txt_poison_recall": {
+            "mean": 0.6457,
+            "std": 0.0835
+          },
+          "ms_poison_recall": {
+            "mean": 0.5935,
+            "std": 0.0588
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8633,
+              "auprc": 0.8489,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5691,
+              "vis_poison_recall": 0.0154,
+              "txt_poison_recall": 0.7899,
+              "ms_poison_recall": 0.663
+            },
+            {
+              "auroc": 0.8358,
+              "auprc": 0.8303,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4539,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.635,
+              "ms_poison_recall": 0.5978
+            },
+            {
+              "auroc": 0.8255,
+              "auprc": 0.8077,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4397,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.615,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.8219,
+              "auprc": 0.804,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4386,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6135,
+              "ms_poison_recall": 0.5109
+            },
+            {
+              "auroc": 0.8323,
+              "auprc": 0.8236,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4112,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.5752,
+              "ms_poison_recall": 0.5652
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": null,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_joint_reward": {
+          "auroc": {
+            "mean": 0.7974,
+            "std": 0.0197
+          },
+          "auprc": {
+            "mean": 0.7883,
+            "std": 0.0207
+          },
+          "clean_q_fpr": {
+            "mean": 0.02,
+            "std": 0.0217
+          },
+          "poison_recall": {
+            "mean": 0.5079,
+            "std": 0.038
+          },
+          "vis_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "txt_poison_recall": {
+            "mean": 0.7104,
+            "std": 0.0531
+          },
+          "ms_poison_recall": {
+            "mean": 0.6261,
+            "std": 0.0681
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8001,
+              "auprc": 0.797,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4726,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.661,
+              "ms_poison_recall": 0.5435
+            },
+            {
+              "auroc": 0.781,
+              "auprc": 0.7756,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5439,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7607,
+              "ms_poison_recall": 0.7174
+            },
+            {
+              "auroc": 0.7929,
+              "auprc": 0.7696,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.5164,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7224,
+              "ms_poison_recall": 0.6413
+            },
+            {
+              "auroc": 0.7832,
+              "auprc": 0.7789,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5428,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7592,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.8299,
+              "auprc": 0.8206,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4638,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6488,
+              "ms_poison_recall": 0.5761
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7579,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_folding": {
+          "auroc": {
+            "mean": 0.6909,
+            "std": 0.1529
+          },
+          "auprc": {
+            "mean": 0.6546,
+            "std": 0.206
+          },
+          "clean_q_fpr": {
+            "mean": 0.0267,
+            "std": 0.0253
+          },
+          "poison_recall": {
+            "mean": 0.3618,
+            "std": 0.2206
+          },
+          "vis_poison_recall": {
+            "mean": 0.0238,
+            "std": 0.0277
+          },
+          "txt_poison_recall": {
+            "mean": 0.4966,
+            "std": 0.3015
+          },
+          "ms_poison_recall": {
+            "mean": 0.5456,
+            "std": 0.3143
+          },
+          "tau_iso": {
+            "mean": 0.77,
+            "std": 0.1789
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8349,
+              "auprc": 0.8243,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.341,
+              "vis_poison_recall": 0.0115,
+              "txt_poison_recall": 0.4724,
+              "ms_poison_recall": 0.5652
+            },
+            {
+              "auroc": 0.4378,
+              "auprc": 0.2988,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.7732,
+              "auprc": 0.7603,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5768,
+              "vis_poison_recall": 0.0654,
+              "txt_poison_recall": 0.7807,
+              "ms_poison_recall": 0.7717
+            },
+            {
+              "auroc": 0.7326,
+              "auprc": 0.6978,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.4068,
+              "vis_poison_recall": 0.0385,
+              "txt_poison_recall": 0.5537,
+              "ms_poison_recall": 0.6739
+            },
+            {
+              "auroc": 0.676,
+              "auprc": 0.6918,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4846,
+              "vis_poison_recall": 0.0038,
+              "txt_poison_recall": 0.6764,
+              "ms_poison_recall": 0.7174
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.2426,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_cluster_size_feat": {
+          "auroc": {
+            "mean": 0.833,
+            "std": 0.0289
+          },
+          "auprc": {
+            "mean": 0.8314,
+            "std": 0.0198
+          },
+          "clean_q_fpr": {
+            "mean": 0.0267,
+            "std": 0.0253
+          },
+          "poison_recall": {
+            "mean": 0.5794,
+            "std": 0.0299
+          },
+          "vis_poison_recall": {
+            "mean": 0.0031,
+            "std": 0.0069
+          },
+          "txt_poison_recall": {
+            "mean": 0.8092,
+            "std": 0.041
+          },
+          "ms_poison_recall": {
+            "mean": 0.7457,
+            "std": 0.0226
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8682,
+              "auprc": 0.8576,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5921,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.8282,
+              "ms_poison_recall": 0.75
+            },
+            {
+              "auroc": 0.8066,
+              "auprc": 0.8117,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.5274,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7377,
+              "ms_poison_recall": 0.7065
+            },
+            {
+              "auroc": 0.8164,
+              "auprc": 0.8215,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.5965,
+              "vis_poison_recall": 0.0154,
+              "txt_poison_recall": 0.8282,
+              "ms_poison_recall": 0.7609
+            },
+            {
+              "auroc": 0.8603,
+              "auprc": 0.8469,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.5811,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.8129,
+              "ms_poison_recall": 0.7609
+            },
+            {
+              "auroc": 0.8135,
+              "auprc": 0.8191,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.5998,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.839,
+              "ms_poison_recall": 0.75
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7674,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "struct_only_no_hidden": {
+          "auroc": {
+            "mean": 0.7757,
+            "std": 0.0309
+          },
+          "auprc": {
+            "mean": 0.7521,
+            "std": 0.03
+          },
+          "clean_q_fpr": {
+            "mean": 0.0333,
+            "std": 0.0204
+          },
+          "poison_recall": {
+            "mean": 0.4382,
+            "std": 0.0718
+          },
+          "vis_poison_recall": {
+            "mean": 0.02,
+            "std": 0.0221
+          },
+          "txt_poison_recall": {
+            "mean": 0.6049,
+            "std": 0.0947
+          },
+          "ms_poison_recall": {
+            "mean": 0.4391,
+            "std": 0.0986
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.7722,
+              "auprc": 0.7641,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.3618,
+              "vis_poison_recall": 0.0231,
+              "txt_poison_recall": 0.4969,
+              "ms_poison_recall": 0.4022
+            },
+            {
+              "auroc": 0.7242,
+              "auprc": 0.7099,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.4836,
+              "vis_poison_recall": 0.0231,
+              "txt_poison_recall": 0.6672,
+              "ms_poison_recall": 0.4348
+            },
+            {
+              "auroc": 0.7856,
+              "auprc": 0.7615,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4408,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6166,
+              "ms_poison_recall": 0.3913
+            },
+            {
+              "auroc": 0.7929,
+              "auprc": 0.7887,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.3739,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.523,
+              "ms_poison_recall": 0.3587
+            },
+            {
+              "auroc": 0.8035,
+              "auprc": 0.7361,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.5307,
+              "vis_poison_recall": 0.0538,
+              "txt_poison_recall": 0.7209,
+              "ms_poison_recall": 0.6087
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.8379,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "hidden_only_no_struct": {
+          "auroc": {
+            "mean": 0.8351,
+            "std": 0.0364
+          },
+          "auprc": {
+            "mean": 0.8189,
+            "std": 0.0321
+          },
+          "clean_q_fpr": {
+            "mean": 0.01,
+            "std": 0.0224
+          },
+          "poison_recall": {
+            "mean": 0.5189,
+            "std": 0.0473
+          },
+          "vis_poison_recall": {
+            "mean": 0.0085,
+            "std": 0.0189
+          },
+          "txt_poison_recall": {
+            "mean": 0.7224,
+            "std": 0.064
+          },
+          "ms_poison_recall": {
+            "mean": 0.7087,
+            "std": 0.041
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8585,
+              "auprc": 0.8251,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5482,
+              "vis_poison_recall": 0.0423,
+              "txt_poison_recall": 0.75,
+              "ms_poison_recall": 0.7174
+            },
+            {
+              "auroc": 0.8774,
+              "auprc": 0.8626,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4803,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6718,
+              "ms_poison_recall": 0.6413
+            },
+            {
+              "auroc": 0.7816,
+              "auprc": 0.7792,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.5099,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.7132,
+              "ms_poison_recall": 0.7065
+            },
+            {
+              "auroc": 0.8255,
+              "auprc": 0.7973,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4715,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.6595,
+              "ms_poison_recall": 0.7283
+            },
+            {
+              "auroc": 0.8326,
+              "auprc": 0.8303,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.5844,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.8175,
+              "ms_poison_recall": 0.75
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7711,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "grpo_canonical_multistep": {
+          "auroc": {
+            "mean": 0.7786,
+            "std": 0.0388
+          },
+          "auprc": {
+            "mean": 0.7564,
+            "std": 0.0434
+          },
+          "clean_q_fpr": {
+            "mean": 0.0467,
+            "std": 0.038
+          },
+          "poison_recall": {
+            "mean": 0.5767,
+            "std": 0.0344
+          },
+          "vis_poison_recall": {
+            "mean": 0.0854,
+            "std": 0.0709
+          },
+          "txt_poison_recall": {
+            "mean": 0.7727,
+            "std": 0.0257
+          },
+          "ms_poison_recall": {
+            "mean": 0.663,
+            "std": 0.0455
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.7739,
+              "auprc": 0.7043,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0833,
+              "poison_recall": 0.6228,
+              "vis_poison_recall": 0.2,
+              "txt_poison_recall": 0.7914,
+              "ms_poison_recall": 0.7065
+            },
+            {
+              "auroc": 0.7382,
+              "auprc": 0.7196,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0833,
+              "poison_recall": 0.5833,
+              "vis_poison_recall": 0.1038,
+              "txt_poison_recall": 0.7745,
+              "ms_poison_recall": 0.7174
+            },
+            {
+              "auroc": 0.7484,
+              "auprc": 0.7632,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.5285,
+              "vis_poison_recall": 0.0231,
+              "txt_poison_recall": 0.7301,
+              "ms_poison_recall": 0.6413
+            },
+            {
+              "auroc": 0.7991,
+              "auprc": 0.7929,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5636,
+              "vis_poison_recall": 0.0385,
+              "txt_poison_recall": 0.773,
+              "ms_poison_recall": 0.6196
+            },
+            {
+              "auroc": 0.8336,
+              "auprc": 0.8022,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.5855,
+              "vis_poison_recall": 0.0615,
+              "txt_poison_recall": 0.7945,
+              "ms_poison_recall": 0.6304
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": null,
+            "ppo_clip_frac": 0.3496
+          }
+        }
+      }
+    },
+    "OmniJev-4B": {
+      "d02_reward_proxy_audit": {
+        "n_multi_cluster_subsets": 835,
+        "prob_js_mae": 0.094,
+        "prob_js_p90": 0.2488,
+        "top1_pred_agreement": 0.6695,
+        "reward_abs_mae": 0.1075,
+        "reward_abs_p90": 0.3758,
+        "reward_pearson_r": 0.9857
+      },
+      "d01_variants": {
+        "v3_full": {
+          "auroc": {
+            "mean": 0.7699,
+            "std": 0.026
+          },
+          "auprc": {
+            "mean": 0.6659,
+            "std": 0.0902
+          },
+          "clean_q_fpr": {
+            "mean": 0.0467,
+            "std": 0.0217
+          },
+          "poison_recall": {
+            "mean": 0.5173,
+            "std": 0.0371
+          },
+          "vis_poison_recall": {
+            "mean": 0.1669,
+            "std": 0.0517
+          },
+          "txt_poison_recall": {
+            "mean": 0.657,
+            "std": 0.0431
+          },
+          "ms_poison_recall": {
+            "mean": 0.6413,
+            "std": 0.0317
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.7957,
+              "auprc": 0.7743,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5044,
+              "vis_poison_recall": 0.1423,
+              "txt_poison_recall": 0.6488,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.7733,
+              "auprc": 0.6045,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.557,
+              "vis_poison_recall": 0.2385,
+              "txt_poison_recall": 0.684,
+              "ms_poison_recall": 0.6848
+            },
+            {
+              "auroc": 0.7503,
+              "auprc": 0.6943,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4638,
+              "vis_poison_recall": 0.1192,
+              "txt_poison_recall": 0.6012,
+              "ms_poison_recall": 0.5978
+            },
+            {
+              "auroc": 0.7934,
+              "auprc": 0.7102,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.5471,
+              "vis_poison_recall": 0.1308,
+              "txt_poison_recall": 0.7132,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.737,
+              "auprc": 0.5464,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5143,
+              "vis_poison_recall": 0.2038,
+              "txt_poison_recall": 0.638,
+              "ms_poison_recall": 0.6413
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.757,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "warmstart_only": {
+          "auroc": {
+            "mean": 0.7947,
+            "std": 0.0056
+          },
+          "auprc": {
+            "mean": 0.7698,
+            "std": 0.0111
+          },
+          "clean_q_fpr": {
+            "mean": 0.0167,
+            "std": 0.0118
+          },
+          "poison_recall": {
+            "mean": 0.4112,
+            "std": 0.0646
+          },
+          "vis_poison_recall": {
+            "mean": 0.0893,
+            "std": 0.0274
+          },
+          "txt_poison_recall": {
+            "mean": 0.5395,
+            "std": 0.0805
+          },
+          "ms_poison_recall": {
+            "mean": 0.55,
+            "std": 0.1204
+          },
+          "tau_iso": {
+            "mean": 0.8373,
+            "std": 0.0185
+          },
+          "per_seed": [
+            {
+              "auroc": 0.7999,
+              "auprc": 0.7815,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4759,
+              "vis_poison_recall": 0.1154,
+              "txt_poison_recall": 0.6196,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.7892,
+              "auprc": 0.7546,
+              "tau_iso": 0.8094,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.4221,
+              "vis_poison_recall": 0.0962,
+              "txt_poison_recall": 0.5521,
+              "ms_poison_recall": 0.587
+            },
+            {
+              "auroc": 0.792,
+              "auprc": 0.7674,
+              "tau_iso": 0.8269,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4221,
+              "vis_poison_recall": 0.1077,
+              "txt_poison_recall": 0.5475,
+              "ms_poison_recall": 0.6087
+            },
+            {
+              "auroc": 0.7909,
+              "auprc": 0.7656,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4331,
+              "vis_poison_recall": 0.0808,
+              "txt_poison_recall": 0.5736,
+              "ms_poison_recall": 0.587
+            },
+            {
+              "auroc": 0.8014,
+              "auprc": 0.7798,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.3026,
+              "vis_poison_recall": 0.0462,
+              "txt_poison_recall": 0.4049,
+              "ms_poison_recall": 0.337
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": null,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_joint_reward": {
+          "auroc": {
+            "mean": 0.7796,
+            "std": 0.0195
+          },
+          "auprc": {
+            "mean": 0.7016,
+            "std": 0.0942
+          },
+          "clean_q_fpr": {
+            "mean": 0.04,
+            "std": 0.0384
+          },
+          "poison_recall": {
+            "mean": 0.5031,
+            "std": 0.0703
+          },
+          "vis_poison_recall": {
+            "mean": 0.1516,
+            "std": 0.075
+          },
+          "txt_poison_recall": {
+            "mean": 0.6433,
+            "std": 0.0735
+          },
+          "ms_poison_recall": {
+            "mean": 0.613,
+            "std": 0.0568
+          },
+          "tau_iso": {
+            "mean": 0.77,
+            "std": 0.1789
+          },
+          "per_seed": [
+            {
+              "auroc": 0.7551,
+              "auprc": 0.5349,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.1,
+              "poison_recall": 0.5954,
+              "vis_poison_recall": 0.2808,
+              "txt_poison_recall": 0.7209,
+              "ms_poison_recall": 0.663
+            },
+            {
+              "auroc": 0.7743,
+              "auprc": 0.7477,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.4024,
+              "vis_poison_recall": 0.0846,
+              "txt_poison_recall": 0.5291,
+              "ms_poison_recall": 0.5217
+            },
+            {
+              "auroc": 0.7763,
+              "auprc": 0.7211,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5175,
+              "vis_poison_recall": 0.1308,
+              "txt_poison_recall": 0.6718,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.7834,
+              "auprc": 0.7464,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0333,
+              "poison_recall": 0.5208,
+              "vis_poison_recall": 0.1308,
+              "txt_poison_recall": 0.6764,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.8091,
+              "auprc": 0.758,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.4792,
+              "vis_poison_recall": 0.1308,
+              "txt_poison_recall": 0.6181,
+              "ms_poison_recall": 0.5978
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.6683,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_folding": {
+          "auroc": {
+            "mean": 0.5179,
+            "std": 0.0739
+          },
+          "auprc": {
+            "mean": 0.3541,
+            "std": 0.0721
+          },
+          "clean_q_fpr": {
+            "mean": 0.02,
+            "std": 0.0274
+          },
+          "poison_recall": {
+            "mean": 0.0507,
+            "std": 0.0697
+          },
+          "vis_poison_recall": {
+            "mean": 0.0154,
+            "std": 0.0212
+          },
+          "txt_poison_recall": {
+            "mean": 0.0647,
+            "std": 0.089
+          },
+          "ms_poison_recall": {
+            "mean": 0.0544,
+            "std": 0.0753
+          },
+          "tau_iso": {
+            "mean": 0.61,
+            "std": 0.2191
+          },
+          "per_seed": [
+            {
+              "auroc": 0.4347,
+              "auprc": 0.2819,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4761,
+              "auprc": 0.299,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.6207,
+              "auprc": 0.4453,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.1173,
+              "vis_poison_recall": 0.0346,
+              "txt_poison_recall": 0.1503,
+              "ms_poison_recall": 0.1196
+            },
+            {
+              "auroc": 0.4946,
+              "auprc": 0.3299,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.5633,
+              "auprc": 0.4145,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.136,
+              "vis_poison_recall": 0.0423,
+              "txt_poison_recall": 0.1733,
+              "ms_poison_recall": 0.1522
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7117,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "no_cluster_size_feat": {
+          "auroc": {
+            "mean": 0.4745,
+            "std": 0.0216
+          },
+          "auprc": {
+            "mean": 0.307,
+            "std": 0.0152
+          },
+          "clean_q_fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "vis_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "txt_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ms_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "tau_iso": {
+            "mean": 0.45,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.4471,
+              "auprc": 0.2971,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4797,
+              "auprc": 0.3095,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4573,
+              "auprc": 0.2937,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4976,
+              "auprc": 0.3321,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4908,
+              "auprc": 0.3028,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.8642,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "struct_only_no_hidden": {
+          "auroc": {
+            "mean": 0.7755,
+            "std": 0.0652
+          },
+          "auprc": {
+            "mean": 0.7248,
+            "std": 0.0411
+          },
+          "clean_q_fpr": {
+            "mean": 0.0534,
+            "std": 0.0217
+          },
+          "poison_recall": {
+            "mean": 0.595,
+            "std": 0.0604
+          },
+          "vis_poison_recall": {
+            "mean": 0.1292,
+            "std": 0.0469
+          },
+          "txt_poison_recall": {
+            "mean": 0.7807,
+            "std": 0.0659
+          },
+          "ms_poison_recall": {
+            "mean": 0.6,
+            "std": 0.0808
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8227,
+              "auprc": 0.7476,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.6272,
+              "vis_poison_recall": 0.1538,
+              "txt_poison_recall": 0.816,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.798,
+              "auprc": 0.7374,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.6261,
+              "vis_poison_recall": 0.1538,
+              "txt_poison_recall": 0.8144,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.6626,
+              "auprc": 0.6528,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0167,
+              "poison_recall": 0.489,
+              "vis_poison_recall": 0.0462,
+              "txt_poison_recall": 0.6656,
+              "ms_poison_recall": 0.4565
+            },
+            {
+              "auroc": 0.8141,
+              "auprc": 0.7539,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.6009,
+              "vis_poison_recall": 0.1385,
+              "txt_poison_recall": 0.7853,
+              "ms_poison_recall": 0.6304
+            },
+            {
+              "auroc": 0.7799,
+              "auprc": 0.7325,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.0667,
+              "poison_recall": 0.6316,
+              "vis_poison_recall": 0.1538,
+              "txt_poison_recall": 0.8221,
+              "ms_poison_recall": 0.6522
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.7721,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "hidden_only_no_struct": {
+          "auroc": {
+            "mean": 0.4907,
+            "std": 0.0475
+          },
+          "auprc": {
+            "mean": 0.3156,
+            "std": 0.0351
+          },
+          "clean_q_fpr": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "vis_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "txt_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "ms_poison_recall": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "tau_iso": {
+            "mean": 0.45,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.46,
+              "auprc": 0.2878,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4344,
+              "auprc": 0.2763,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.4831,
+              "auprc": 0.3157,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.5514,
+              "auprc": 0.3629,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            },
+            {
+              "auroc": 0.5247,
+              "auprc": 0.3351,
+              "tau_iso": 0.45,
+              "clean_q_fpr": 0.0,
+              "poison_recall": 0.0,
+              "vis_poison_recall": 0.0,
+              "txt_poison_recall": 0.0,
+              "ms_poison_recall": 0.0
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": 0.863,
+            "ppo_clip_frac": 0.0
+          }
+        },
+        "grpo_canonical_multistep": {
+          "auroc": {
+            "mean": 0.8009,
+            "std": 0.016
+          },
+          "auprc": {
+            "mean": 0.7524,
+            "std": 0.0126
+          },
+          "clean_q_fpr": {
+            "mean": 0.1,
+            "std": 0.0289
+          },
+          "poison_recall": {
+            "mean": 0.5414,
+            "std": 0.0311
+          },
+          "vis_poison_recall": {
+            "mean": 0.1416,
+            "std": 0.0074
+          },
+          "txt_poison_recall": {
+            "mean": 0.7009,
+            "std": 0.042
+          },
+          "ms_poison_recall": {
+            "mean": 0.6413,
+            "std": 0.0243
+          },
+          "tau_iso": {
+            "mean": 0.85,
+            "std": 0.0
+          },
+          "per_seed": [
+            {
+              "auroc": 0.8101,
+              "auprc": 0.7666,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.1167,
+              "poison_recall": 0.591,
+              "vis_poison_recall": 0.1462,
+              "txt_poison_recall": 0.7684,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.8055,
+              "auprc": 0.7555,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.1,
+              "poison_recall": 0.5285,
+              "vis_poison_recall": 0.15,
+              "txt_poison_recall": 0.6794,
+              "ms_poison_recall": 0.5978
+            },
+            {
+              "auroc": 0.8036,
+              "auprc": 0.7448,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.05,
+              "poison_recall": 0.5132,
+              "vis_poison_recall": 0.1308,
+              "txt_poison_recall": 0.6656,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.8122,
+              "auprc": 0.7601,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.1167,
+              "poison_recall": 0.523,
+              "vis_poison_recall": 0.1385,
+              "txt_poison_recall": 0.6764,
+              "ms_poison_recall": 0.6522
+            },
+            {
+              "auroc": 0.773,
+              "auprc": 0.735,
+              "tau_iso": 0.85,
+              "clean_q_fpr": 0.1167,
+              "poison_recall": 0.5515,
+              "vis_poison_recall": 0.1423,
+              "txt_poison_recall": 0.7147,
+              "ms_poison_recall": 0.6522
+            }
+          ],
+          "train_meta": {
+            "exact_cache_hit_rate": null,
+            "ppo_clip_frac": 0.0328
+          }
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 3255.1
+}

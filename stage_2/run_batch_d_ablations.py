@@ -415,14 +415,38 @@ def audit_reward_proxy_error(train_entries: List[Dict], tau_reward: float = 0.01
     }
 
 
+_W_TR = None
+_W_EV = None
+
+
+def _init_worker(tr_path: str, ev_path: str) -> None:
+    global _W_TR, _W_EV
+    torch.set_num_threads(1)
+    _W_TR = torch.load(tr_path, map_location="cpu", weights_only=False)
+    _W_EV = torch.load(ev_path, map_location="cpu", weights_only=False)
+
+
+def _run_seed_task(args_tuple):
+    cfg, sd, device = args_tuple
+    pol, tau, meta = train_variant(_W_TR, cfg, seed=sd, device=device)
+    ev = evaluate_variant_on_eval300(pol, tau, _W_EV, cfg, device=device)
+    return sd, ev, meta
+
+
 def main() -> None:
+    from concurrent.futures import ProcessPoolExecutor
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--out_json", type=str, default=str(REPO_ROOT / "results/batch_d_ablations_d01_d02.json"))
     parser.add_argument("--out_md", type=str, default=str(REPO_ROOT / "results/batch_d_ablations_d01_d02.md"))
+    parser.add_argument("--device", type=str, default="cpu")
+    parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"[Batch D01+D02] Running on device={device} (8 variants x {len(SEEDS_5)} seeds x 2 backbones)...", flush=True)
+    device = args.device
+    if device == "cpu":
+        torch.set_num_threads(1)
+    print(f"[Batch D01+D02] Running on device={device} workers={args.workers} (8 variants x {len(SEEDS_5)} seeds x 2 backbones)...", flush=True)
     t0 = time.time()
 
     specs = [
@@ -440,8 +464,8 @@ def main() -> None:
 
     for mname, tr_p, ev_p in specs:
         tr_entries = torch.load(tr_p, map_location="cpu", weights_only=False)
-        ev_entries = torch.load(ev_p, map_location="cpu", weights_only=False)
         proxy_audit = audit_reward_proxy_error(tr_entries)
+        del tr_entries
         print(f"\n[{mname}] D02 Reward Proxy Audit: {proxy_audit}", flush=True)
 
         m_res = {"d02_reward_proxy_audit": proxy_audit, "d01_variants": {}}
@@ -457,46 +481,48 @@ def main() -> None:
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ]
 
-        for cfg in VARIANTS:
-            per_seed = []
-            metas = []
-            for sd in SEEDS_5:
-                pol, tau, meta = train_variant(tr_entries, cfg, seed=sd, device=device)
-                ev = evaluate_variant_on_eval300(pol, tau, ev_entries, cfg, device=device)
-                per_seed.append(ev)
-                metas.append(meta)
+        with ProcessPoolExecutor(
+            max_workers=min(args.workers, len(SEEDS_5)),
+            initializer=_init_worker,
+            initargs=(str(tr_p), str(ev_p)),
+        ) as ex:
+            for cfg in VARIANTS:
+                tasks = [(cfg, sd, device) for sd in SEEDS_5]
+                res_list = list(ex.map(_run_seed_task, tasks))
+                per_seed = [ev for _, ev, _ in res_list]
+                metas = [meta for _, _, meta in res_list]
 
-            def _ms(key: str) -> Tuple[float, float]:
-                vals = [x[key] for x in per_seed if x.get(key) is not None]
-                if not vals:
-                    return (float("nan"), float("nan"))
-                return (statistics.mean(vals), statistics.stdev(vals) if len(vals) > 1 else 0.0)
+                def _ms(key: str) -> Tuple[float, float]:
+                    vals = [x[key] for x in per_seed if x.get(key) is not None]
+                    if not vals:
+                        return (float("nan"), float("nan"))
+                    return (statistics.mean(vals), statistics.stdev(vals) if len(vals) > 1 else 0.0)
 
-            agg = {
-                k: {"mean": round(_ms(k)[0], 4), "std": round(_ms(k)[1], 4)}
-                for k in ("auroc", "auprc", "clean_q_fpr", "poison_recall", "vis_poison_recall", "txt_poison_recall", "ms_poison_recall", "tau_iso")
-            }
-            agg["per_seed"] = per_seed
-            agg["train_meta"] = metas[0]
-            m_res["d01_variants"][cfg["name"]] = agg
+                agg = {
+                    k: {"mean": round(_ms(k)[0], 4), "std": round(_ms(k)[1], 4)}
+                    for k in ("auroc", "auprc", "clean_q_fpr", "poison_recall", "vis_poison_recall", "txt_poison_recall", "ms_poison_recall", "tau_iso")
+                }
+                agg["per_seed"] = per_seed
+                agg["train_meta"] = metas[0]
+                m_res["d01_variants"][cfg["name"]] = agg
 
-            def _fmt(k: str, pct: bool = False) -> str:
-                mu, sd = agg[k]["mean"], agg[k]["std"]
-                if math.isnan(mu):
-                    return "---"
-                return f"{mu*100:.1f}±{sd*100:.1f}%" if pct else f"{mu:.4f}±{sd:.4f}"
+                def _fmt(k: str, pct: bool = False) -> str:
+                    mu, sd = agg[k]["mean"], agg[k]["std"]
+                    if math.isnan(mu):
+                        return "---"
+                    return f"{mu*100:.1f}±{sd*100:.1f}%" if pct else f"{mu:.4f}±{sd:.4f}"
 
-            note = ""
-            if cfg["k_ppo"] > 1:
-                note = f"K_ppo={cfg['k_ppo']}, clip_frac={metas[0]['ppo_clip_frac']:.3f}"
-            elif metas[0].get("exact_cache_hit_rate") is not None:
-                note = f"cache_hit={metas[0]['exact_cache_hit_rate']*100:.1f}%"
-            md_lines.append(
-                f"| `{cfg['name']}` | {_fmt('auroc')} | {_fmt('auprc')} | {_fmt('clean_q_fpr', True)} | "
-                f"{_fmt('poison_recall', True)} | {_fmt('vis_poison_recall', True)} | {_fmt('txt_poison_recall', True)} | "
-                f"{_fmt('ms_poison_recall', True)} | {note} |"
-            )
-            print(f"  [{mname}] {cfg['name']:24s} AUROC={_fmt('auroc')} CleanFPR={_fmt('clean_q_fpr', True)} PRec={_fmt('poison_recall', True)} VisRec={_fmt('vis_poison_recall', True)}", flush=True)
+                note = ""
+                if cfg["k_ppo"] > 1:
+                    note = f"K_ppo={cfg['k_ppo']}, clip_frac={metas[0]['ppo_clip_frac']:.3f}"
+                elif metas[0].get("exact_cache_hit_rate") is not None:
+                    note = f"cache_hit={metas[0]['exact_cache_hit_rate']*100:.1f}%"
+                md_lines.append(
+                    f"| `{cfg['name']}` | {_fmt('auroc')} | {_fmt('auprc')} | {_fmt('clean_q_fpr', True)} | "
+                    f"{_fmt('poison_recall', True)} | {_fmt('vis_poison_recall', True)} | {_fmt('txt_poison_recall', True)} | "
+                    f"{_fmt('ms_poison_recall', True)} | {note} |"
+                )
+                print(f"  [{mname}] {cfg['name']:24s} AUROC={_fmt('auroc')} CleanFPR={_fmt('clean_q_fpr', True)} PRec={_fmt('poison_recall', True)} VisRec={_fmt('vis_poison_recall', True)}", flush=True)
 
         md_lines.append("")
         full_out["models"][mname] = m_res

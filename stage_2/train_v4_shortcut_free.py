@@ -69,6 +69,7 @@ V4_MASK_IDXS = (0, 1, 2, 3, 4, 5, 6, 7, 8)
 V4_TRAIN_CONDITIONS = [
     "neutral",
     "true_echo",
+    "false_single",
     "false_echo",
     "false_visual_contradict",
     "false_mixed",
@@ -424,7 +425,7 @@ def main() -> None:
         aur = compute_auroc(ts, ys) if (1 in ys and 0 in ys) else float("nan")
         print(f"  [v4 Label-Free T_v5 sanity] slice={sl:24s} n={len(sub):2d} max_T_med={statistics.median(max(e['t_v5_cluster']) for e in sub):.5f} AUROC={aur:.4f}", flush=True)
 
-    pol, tau_iso, meta = train_v4_policy(entries, seed=42, device=device)
+    pol, tau_iso, meta = train_v4_policy(entries, seed=42, device="cpu")
     ckpt = {
         "consumer": args.consumer,
         "version": "v4_shortcut_free_cluster_size_blind",
@@ -437,8 +438,15 @@ def main() -> None:
     }
     Path(args.out_ckpt).parent.mkdir(parents=True, exist_ok=True)
     torch.save(ckpt, args.out_ckpt)
-    print(f"[v4 Train {args.consumer}] Saved v4 checkpoint -> {args.out_ckpt} (tau_iso={tau_iso:.4f}, tau_reward={meta['tau_reward']})", flush=True)
+    print(f"[v4 Train {args.consumer}] Saved v4 GRPO checkpoint -> {args.out_ckpt} (tau_iso={tau_iso:.4f}, tau_reward={meta['tau_reward']})", flush=True)
+
+    # Also save warmstart-only v4 checkpoint (takes ~5s) for direct Dev-30 comparison!
+    pol_ws, tau_ws, meta_ws = train_v4_policy(entries, seed=42, grpo_epochs=0, device="cpu")
+    ws_path = str(args.out_ckpt).replace(".pt", "_warmstart.pt")
+    torch.save({**ckpt, "version": "v4_shortcut_free_warmstart_only", "tau_iso_policy": tau_ws, "state_dict": {k: v.cpu() for k, v in pol_ws.state_dict().items()}}, ws_path)
+    print(f"[v4 Train {args.consumer}] Saved v4 warmstart checkpoint -> {ws_path} (tau_iso={tau_ws:.4f})", flush=True)
 
 
 if __name__ == "__main__":
+    torch.set_num_threads(2)
     main()

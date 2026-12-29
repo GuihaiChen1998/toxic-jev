@@ -1,0 +1,71 @@
+{
+  "consumer": "omnijev4b",
+  "gpu": "NVIDIA L40",
+  "n_segments": 12,
+  "decode_cache_enabled": true,
+  "full_unmarked": {
+    "n": 10,
+    "mean_ms": 1194.88,
+    "p50_ms": 1182.32,
+    "p95_ms": 1331.38,
+    "q_per_min": 50.21
+  },
+  "static_v5": {
+    "n": 5,
+    "mean_ms": 5474.6,
+    "p50_ms": 5566.1,
+    "p95_ms": 5666.62,
+    "q_per_min": 10.96
+  },
+  "arch_a_prod_clean": {
+    "n": 10,
+    "mean_ms": 218.03,
+    "p50_ms": 213.77,
+    "p95_ms": 233.6,
+    "q_per_min": 275.19
+  },
+  "arch_a_prod_conflict": {
+    "n": 10,
+    "mean_ms": 414.75,
+    "p50_ms": 433.82,
+    "p95_ms": 542.04,
+    "q_per_min": 144.67
+  },
+  "breakdown_conflict_ms": {
+    "visible_clustering_cpu": {
+      "n": 10,
+      "mean_ms": 3.44,
+      "p50_ms": 3.48,
+      "p95_ms": 3.98,
+      "q_per_min": 17444.75
+    },
+    "arch_a_single_pass": {
+      "n": 10,
+      "mean_ms": 207.44,
+      "p50_ms": 210.43,
+      "p95_ms": 223.3,
+      "q_per_min": 289.24
+    },
+    "policy_set_transformer": {
+      "n": 10,
+      "mean_ms": 2.79,
+      "p50_ms": 2.75,
+      "p95_ms": 3.23,
+      "q_per_min": 21543.77
+    },
+    "conditional_redecision": {
+      "n": 10,
+      "mean_ms": 201.08,
+      "p50_ms": 204.78,
+      "p95_ms": 323.19,
+      "q_per_min": 298.38
+    }
+  },
+  "peak_vram_mb": {
+    "full_unmarked": 10026.7,
+    "arch_a_production": 10239.9,
+    "static_v5": 10012.0
+  },
+  "speedup_vs_static_v5_conflict": 13.2,
+  "speedup_vs_static_v5_clean": 25.11
+}
