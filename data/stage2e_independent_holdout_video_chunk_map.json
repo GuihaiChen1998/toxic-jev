@@ -1,0 +1,408 @@
+{
+  "total_target_videos": 60,
+  "total_matched": 60,
+  "total_bytes": 1368848658,
+  "total_gb": 1.275,
+  "holdout_video_ids": [
+    "PSyedQl9IiQ",
+    "V6ui161NyTg",
+    "7fnVcXfPe5c",
+    "-gnfUTPmnNU",
+    "91fi6egFsyA",
+    "Hw5qjcnhrW4",
+    "ad_higXixRA",
+    "p86ZOmxiTx4",
+    "_rC5V5vEprs",
+    "biiLScgI3u4",
+    "cVIfe0Gxa64",
+    "_8lBR0E_Tx8",
+    "kq9Q9-U0vrc",
+    "iC54QQSe4_I",
+    "p7HKvqRI_Bo",
+    "tPQX0lMk6U0",
+    "fFYNmVb3NCQ",
+    "RN1ZC7Tb2Pg",
+    "1uqupftxFOM",
+    "TIK01MpwWGg",
+    "orVnyudsNuw",
+    "xk8PdL_PdSo",
+    "I48vtTxdaeQ",
+    "FYqSATdr62Q",
+    "z2I5J1ArmeM",
+    "B7-6lRo2m4Y",
+    "A9fQPzZ1-hg",
+    "lNvBXLbInXE",
+    "InHaW59CmDw",
+    "Mxkg3qLIPC8",
+    "323v_FtWqvo",
+    "9QXXL96y3A0",
+    "t6V9i8fFADI",
+    "A30IuIjQYYg",
+    "hYTYb5sGznw",
+    "r-ySDrO4uf4",
+    "tVcEEw6qbBQ",
+    "tdAVvYsU8q8",
+    "dez7DLniEJA",
+    "vv6ATRPUjrI",
+    "s_TGkDcjBqI",
+    "pQIGOTs6XWg",
+    "S_MAesZsnMk",
+    "4aPxxE345OM",
+    "tjrvKA4w9-Y",
+    "Zjl2vmy02As",
+    "iC56xtbUOnM",
+    "uw30kZ_z0Q8",
+    "GWNzRtKzIRA",
+    "yA79KYMLUpI",
+    "UGMDV82m3Ro",
+    "9Y-YJEtxHeo",
+    "IaTaaNinolU",
+    "U8WCRz0Yh4Q",
+    "XoaWHHNiw1w",
+    "hjNX33W-99I",
+    "CC9VeHrI3Es",
+    "qJGqZ_g__So",
+    "dTUaWnvIOp4",
+    "tuZcS2Flabw"
+  ],
+  "chunks": {
+    "videos_chunked_01.zip": [
+      {
+        "videoID": "1uqupftxFOM",
+        "filename": "data/1uqupftxFOM.mp4",
+        "bytes": 19849456
+      }
+    ],
+    "videos_chunked_02.zip": [
+      {
+        "videoID": "323v_FtWqvo",
+        "filename": "data/323v_FtWqvo.mp4",
+        "bytes": 22612976
+      },
+      {
+        "videoID": "4aPxxE345OM",
+        "filename": "data/4aPxxE345OM.mp4",
+        "bytes": 19531864
+      }
+    ],
+    "videos_chunked_03.zip": [
+      {
+        "videoID": "7fnVcXfPe5c",
+        "filename": "data/7fnVcXfPe5c.mp4",
+        "bytes": 5601334
+      },
+      {
+        "videoID": "_8lBR0E_Tx8",
+        "filename": "data/_8lBR0E_Tx8.mp4",
+        "bytes": 41101038
+      }
+    ],
+    "videos_chunked_04.zip": [
+      {
+        "videoID": "91fi6egFsyA",
+        "filename": "data/91fi6egFsyA.mp4",
+        "bytes": 17465392
+      },
+      {
+        "videoID": "9QXXL96y3A0",
+        "filename": "data/9QXXL96y3A0.mp4",
+        "bytes": 17816621
+      },
+      {
+        "videoID": "9Y-YJEtxHeo",
+        "filename": "data/9Y-YJEtxHeo.mp4",
+        "bytes": 24272875
+      },
+      {
+        "videoID": "A30IuIjQYYg",
+        "filename": "data/A30IuIjQYYg.mp4",
+        "bytes": 24334034
+      },
+      {
+        "videoID": "A9fQPzZ1-hg",
+        "filename": "data/A9fQPzZ1-hg.mp4",
+        "bytes": 13300691
+      },
+      {
+        "videoID": "ad_higXixRA",
+        "filename": "data/ad_higXixRA.mp4",
+        "bytes": 16664670
+      }
+    ],
+    "videos_chunked_05.zip": [
+      {
+        "videoID": "B7-6lRo2m4Y",
+        "filename": "data/B7-6lRo2m4Y.mp4",
+        "bytes": 16402161
+      },
+      {
+        "videoID": "CC9VeHrI3Es",
+        "filename": "data/CC9VeHrI3Es.mp4",
+        "bytes": 16469073
+      },
+      {
+        "videoID": "biiLScgI3u4",
+        "filename": "data/biiLScgI3u4.mp4",
+        "bytes": 10975277
+      }
+    ],
+    "videos_chunked_06.zip": [
+      {
+        "videoID": "cVIfe0Gxa64",
+        "filename": "data/cVIfe0Gxa64.mp4",
+        "bytes": 23943370
+      },
+      {
+        "videoID": "dTUaWnvIOp4",
+        "filename": "data/dTUaWnvIOp4.mp4",
+        "bytes": 25544521
+      },
+      {
+        "videoID": "dez7DLniEJA",
+        "filename": "data/dez7DLniEJA.mp4",
+        "bytes": 30786775
+      }
+    ],
+    "videos_chunked_07.zip": [
+      {
+        "videoID": "fFYNmVb3NCQ",
+        "filename": "data/fFYNmVb3NCQ.mp4",
+        "bytes": 24898700
+      }
+    ],
+    "videos_chunked_08.zip": [
+      {
+        "videoID": "-gnfUTPmnNU",
+        "filename": "data/-gnfUTPmnNU.mp4",
+        "bytes": 9021430
+      },
+      {
+        "videoID": "FYqSATdr62Q",
+        "filename": "data/FYqSATdr62Q.mp4",
+        "bytes": 43676788
+      },
+      {
+        "videoID": "GWNzRtKzIRA",
+        "filename": "data/GWNzRtKzIRA.mp4",
+        "bytes": 15611676
+      }
+    ],
+    "videos_chunked_09.zip": [
+      {
+        "videoID": "Hw5qjcnhrW4",
+        "filename": "data/Hw5qjcnhrW4.mp4",
+        "bytes": 23022162
+      },
+      {
+        "videoID": "I48vtTxdaeQ",
+        "filename": "data/I48vtTxdaeQ.mp4",
+        "bytes": 39814445
+      },
+      {
+        "videoID": "IaTaaNinolU",
+        "filename": "data/IaTaaNinolU.mp4",
+        "bytes": 15648764
+      },
+      {
+        "videoID": "InHaW59CmDw",
+        "filename": "data/InHaW59CmDw.mp4",
+        "bytes": 45445440
+      },
+      {
+        "videoID": "hYTYb5sGznw",
+        "filename": "data/hYTYb5sGznw.mp4",
+        "bytes": 24057897
+      },
+      {
+        "videoID": "hjNX33W-99I",
+        "filename": "data/hjNX33W-99I.mp4",
+        "bytes": 24627244
+      },
+      {
+        "videoID": "iC54QQSe4_I",
+        "filename": "data/iC54QQSe4_I.mp4",
+        "bytes": 14646777
+      },
+      {
+        "videoID": "iC56xtbUOnM",
+        "filename": "data/iC56xtbUOnM.mp4",
+        "bytes": 39083116
+      }
+    ],
+    "videos_chunked_11.zip": [
+      {
+        "videoID": "kq9Q9-U0vrc",
+        "filename": "data/kq9Q9-U0vrc.mp4",
+        "bytes": 18543618
+      },
+      {
+        "videoID": "lNvBXLbInXE",
+        "filename": "data/lNvBXLbInXE.mp4",
+        "bytes": 21012858
+      }
+    ],
+    "videos_chunked_12.zip": [
+      {
+        "videoID": "Mxkg3qLIPC8",
+        "filename": "data/Mxkg3qLIPC8.mp4",
+        "bytes": 46012610
+      },
+      {
+        "videoID": "orVnyudsNuw",
+        "filename": "data/orVnyudsNuw.mp4",
+        "bytes": 11921953
+      }
+    ],
+    "videos_chunked_13.zip": [
+      {
+        "videoID": "PSyedQl9IiQ",
+        "filename": "data/PSyedQl9IiQ.mp4",
+        "bytes": 12735327
+      },
+      {
+        "videoID": "p7HKvqRI_Bo",
+        "filename": "data/p7HKvqRI_Bo.mp4",
+        "bytes": 10589170
+      },
+      {
+        "videoID": "p86ZOmxiTx4",
+        "filename": "data/p86ZOmxiTx4.mp4",
+        "bytes": 9547702
+      },
+      {
+        "videoID": "pQIGOTs6XWg",
+        "filename": "data/pQIGOTs6XWg.mp4",
+        "bytes": 28352250
+      },
+      {
+        "videoID": "qJGqZ_g__So",
+        "filename": "data/qJGqZ_g__So.mp4",
+        "bytes": 33265271
+      }
+    ],
+    "videos_chunked_14.zip": [
+      {
+        "videoID": "RN1ZC7Tb2Pg",
+        "filename": "data/RN1ZC7Tb2Pg.mp4",
+        "bytes": 43611268
+      },
+      {
+        "videoID": "_rC5V5vEprs",
+        "filename": "data/_rC5V5vEprs.mp4",
+        "bytes": 10453965
+      },
+      {
+        "videoID": "r-ySDrO4uf4",
+        "filename": "data/r-ySDrO4uf4.mp4",
+        "bytes": 18330634
+      }
+    ],
+    "videos_chunked_15.zip": [
+      {
+        "videoID": "S_MAesZsnMk",
+        "filename": "data/S_MAesZsnMk.mp4",
+        "bytes": 31933968
+      },
+      {
+        "videoID": "TIK01MpwWGg",
+        "filename": "data/TIK01MpwWGg.mp4",
+        "bytes": 16334794
+      },
+      {
+        "videoID": "s_TGkDcjBqI",
+        "filename": "data/s_TGkDcjBqI.mp4",
+        "bytes": 15129278
+      },
+      {
+        "videoID": "t6V9i8fFADI",
+        "filename": "data/t6V9i8fFADI.mp4",
+        "bytes": 13490585
+      },
+      {
+        "videoID": "tPQX0lMk6U0",
+        "filename": "data/tPQX0lMk6U0.mp4",
+        "bytes": 15510866
+      },
+      {
+        "videoID": "tdAVvYsU8q8",
+        "filename": "data/tdAVvYsU8q8.mp4",
+        "bytes": 25769552
+      },
+      {
+        "videoID": "tjrvKA4w9-Y",
+        "filename": "data/tjrvKA4w9-Y.mp4",
+        "bytes": 15380376
+      }
+    ],
+    "videos_chunked_16.zip": [
+      {
+        "videoID": "U8WCRz0Yh4Q",
+        "filename": "data/U8WCRz0Yh4Q.mp4",
+        "bytes": 32813491
+      },
+      {
+        "videoID": "UGMDV82m3Ro",
+        "filename": "data/UGMDV82m3Ro.mp4",
+        "bytes": 45493684
+      },
+      {
+        "videoID": "V6ui161NyTg",
+        "filename": "data/V6ui161NyTg.mp4",
+        "bytes": 9320768
+      },
+      {
+        "videoID": "tVcEEw6qbBQ",
+        "filename": "data/tVcEEw6qbBQ.mp4",
+        "bytes": 14070861
+      },
+      {
+        "videoID": "tuZcS2Flabw",
+        "filename": "data/tuZcS2Flabw.mp4",
+        "bytes": 16832511
+      },
+      {
+        "videoID": "uw30kZ_z0Q8",
+        "filename": "data/uw30kZ_z0Q8.mp4",
+        "bytes": 21671557
+      }
+    ],
+    "videos_chunked_17.zip": [
+      {
+        "videoID": "vv6ATRPUjrI",
+        "filename": "data/vv6ATRPUjrI.mp4",
+        "bytes": 19016219
+      }
+    ],
+    "videos_chunked_18.zip": [
+      {
+        "videoID": "XoaWHHNiw1w",
+        "filename": "data/XoaWHHNiw1w.mp4",
+        "bytes": 46649737
+      },
+      {
+        "videoID": "xk8PdL_PdSo",
+        "filename": "data/xk8PdL_PdSo.mp4",
+        "bytes": 17346916
+      }
+    ],
+    "videos_chunked_19.zip": [
+      {
+        "videoID": "yA79KYMLUpI",
+        "filename": "data/yA79KYMLUpI.mp4",
+        "bytes": 31926886
+      },
+      {
+        "videoID": "z2I5J1ArmeM",
+        "filename": "data/z2I5J1ArmeM.mp4",
+        "bytes": 20260037
+      }
+    ],
+    "videos_chunked_20.zip": [
+      {
+        "videoID": "Zjl2vmy02As",
+        "filename": "data/Zjl2vmy02As.mp4",
+        "bytes": 29293379
+      }
+    ]
+  }
+}

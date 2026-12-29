@@ -1,0 +1,51 @@
+{
+  "model_name": "OmniJev-4B v3 Double-Blind Arch A (SetToxicityPolicy)",
+  "checkpoint_path": "checkpoints/stage2c_omnijev4b_grpo_arch_a_double_blind.pt",
+  "backbone_hf_repo": "tinnel123/OmniJev",
+  "backbone_revision_note": "OmniJev v1.1 (Qwen3.5-4B + FiLM OptionScorer + 2D panel mosaic + native abstain head)",
+  "modalities": ["video_mosaic_panel", "image_mosaic_panel", "text"],
+  "policy_class": "stage_1.policy_grpo.SetToxicityPolicy",
+  "model_kwargs": {
+    "in_dim": 1052,
+    "low_dim": 28,
+    "d_low": 128,
+    "d_neural": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "dropout": 0.15
+  },
+  "single_pass_extraction": {
+    "visual_slicing": "Exact 2D merged-patch rectangle (r0:r1, c0:c1) from panels._grid prefix hidden states",
+    "text_slicing": "Lightweight [[SEG_i]] non-special span markers in prefix hidden states",
+    "option_alignment": "Frozen FiLM OptionScorer head g_i = tanh(que(h_i)) in R^1024",
+    "jl_projection": "Fixed deterministic orthonormal Johnson-Lindenstrauss matrix Q in R^(1024x256)",
+    "q_proj_seed": 2026
+  },
+  "double_blind_mask_idxs": [0, 1, 2, 4, 6, 7, 8],
+  "tau_iso_policy": 0.85,
+  "tau_calibration_rule": "Unlabeled 92nd percentile of max cluster score on proxy-clean train items (max_c T_v5(c) < 0.012), clamped to [0.55, 0.85]",
+  "use_hidden": true,
+  "use_folding": true,
+  "training": {
+    "train_cache_path": "checkpoints/stage2c_omnijev4b_train_420.pt",
+    "eval_feats_path": "checkpoints/stage2c_omnijev4b_eval_feats.pt",
+    "train_pool_size": 420,
+    "train_composition": "300 standard (video-ID-disjoint from Calib+Eval) + 90 label-free hard-visual + 30 clean N=10",
+    "gold_labels_used": false,
+    "warmstart_epochs": 18,
+    "grpo_epochs": 40,
+    "grpo_group_size": 8,
+    "tau_reward": 0.012,
+    "kl_beta": 0.05,
+    "seed": 42
+  },
+  "training_and_eval_script": "stage_2/run_omnijev_stage1.py",
+  "independent_audit_script": "stage_2/run_independent_order_audit.py",
+  "runtime_environment": {
+    "pytorch": "2.6.0",
+    "transformers": "5.4.0",
+    "peft": "0.18.1",
+    "mso_branch_patch": "Recursively repeat Qwen3_5DynamicCache tensors under Transformers 5.4",
+    "omp_num_threads": 4
+  }
+}

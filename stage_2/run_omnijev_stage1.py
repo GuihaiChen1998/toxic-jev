@@ -736,7 +736,7 @@ def main() -> None:
         )
         cov_r = compute_coverage_risk(
             [max(r["s2c_probs"]) for r in rows],
-            [int(max(range(4), key=lambda k: r["s2c_probs"][k]) == r["answer_idx"]) for r in rows],
+            [int(max(range(4), key=lambda k: r["s2c_probs"][k]) != r["answer_idx"]) for r in rows],
         )
         suite_a_summary[pname] = {
             "tau": round(tau, 4),

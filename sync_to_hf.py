@@ -24,14 +24,35 @@ def main() -> None:
 
     api = HfApi(token=token)
     api.create_repo(repo_id=args.repo_id, repo_type="model", private=args.private, exist_ok=True)
+    root = Path(args.local_dir).resolve()
     api.upload_folder(
-        folder_path=str(Path(args.local_dir).resolve()),
+        folder_path=str(root),
         path_in_repo=args.path_in_repo,
         repo_id=args.repo_id,
         repo_type="model",
         commit_message=args.message,
-        ignore_patterns=["__pycache__/*", "*.pyc", ".git/*", ".DS_Store"],
+        ignore_patterns=["__pycache__/*", "*.pyc", ".git/*", ".gitignore", ".DS_Store"],
     )
+    # Explicitly upload checkpoints/*.pt (ignored by root .gitignore for GitHub, required on HF!)
+    ckpt_dir = root / "checkpoints"
+    if ckpt_dir.is_dir() and args.path_in_repo == "":
+        from huggingface_hub import CommitOperationAdd
+
+        pt_files = sorted(ckpt_dir.glob("*.pt"))
+        if pt_files:
+            ops = [
+                CommitOperationAdd(
+                    path_in_repo=f"checkpoints/{p.name}",
+                    path_or_fileobj=str(p),
+                )
+                for p in pt_files
+            ]
+            api.create_commit(
+                repo_id=args.repo_id,
+                repo_type="model",
+                operations=ops,
+                commit_message=f"{args.message} (checkpoints/*.pt)",
+            )
     print(f"Synced {args.local_dir} -> https://huggingface.co/{args.repo_id}")
 
 
