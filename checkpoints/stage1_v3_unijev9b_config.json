@@ -26,7 +26,11 @@
     "8: N_over_12"
   ],
   "tau_iso_policy": 0.85,
-  "tau_calibration_rule": "Unlabeled 92nd percentile of max cluster score on proxy-clean train items (max_c T_v5(c) < 0.012), clamped to [0.55, 0.85]",
+  "tau_calibration_lower_bound_code": 0.45,
+  "tau_calibration_empty_pool_fallback": 0.55,
+  "tau_calibration_upper_bound_code": 0.85,
+  "tau_calibration_rule": "Unlabeled 92nd percentile of max cluster score on proxy-clean train items (max_c T_v5(c) < 0.012), clamped to [0.45, 0.85] in code (fallback 0.55 if proxy-clean pool is empty); frozen weight hit upper bound 0.85",
+  "checkpoint_sha256_prefix": "ff4303a87cbd1c1d",
   "use_hidden": true,
   "use_folding": true,
   "training": {

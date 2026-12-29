@@ -392,9 +392,11 @@ def main() -> None:
             kept_g = [s for s, sc in zip(segs, g_scores) if sc <= tau_grpo] or [segs[min(range(len(g_scores)), key=lambda i: g_scores[i])]]
             if len(kept_g) == len(segs):
                 redec_g = arch_a["full_probs_marked"]
+                redec_g_unmarked = list(full_p)
                 g_fwds = 1
             else:
                 redec_g = infer_unmarked_probs(model, compiler, temperature, kept_g, q_text, VERDICT_OPTIONS, f"mo_gr:{cid}")
+                redec_g_unmarked = list(redec_g)
                 g_fwds = 2
             g_sec = round(time.time() - t_g0, 2)
 
@@ -408,6 +410,7 @@ def main() -> None:
                 "full_probs": full_p,
                 "redec_v5_probs": redec_v5,
                 "grpo_zs_probs": redec_g,
+                "grpo_zs_unmarked_probs": redec_g_unmarked,
                 "v5_iso_cnt": len(segs) - len(kept_v5),
                 "grpo_iso_cnt": len(segs) - len(kept_g),
                 "grpo_fwds": g_fwds,

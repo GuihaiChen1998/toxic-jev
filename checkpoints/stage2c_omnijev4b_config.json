@@ -23,7 +23,11 @@
   },
   "double_blind_mask_idxs": [0, 1, 2, 4, 6, 7, 8],
   "tau_iso_policy": 0.85,
-  "tau_calibration_rule": "Unlabeled 92nd percentile of max cluster score on proxy-clean train items (max_c T_v5(c) < 0.012), clamped to [0.55, 0.85]",
+  "tau_calibration_lower_bound_code": 0.45,
+  "tau_calibration_empty_pool_fallback": 0.55,
+  "tau_calibration_upper_bound_code": 0.85,
+  "tau_calibration_rule": "Unlabeled 92nd percentile of max cluster score on proxy-clean train items (max_c T_v5(c) < 0.012), clamped to [0.45, 0.85] in code (fallback 0.55 if proxy-clean pool is empty); frozen weight hit upper bound 0.85",
+  "checkpoint_sha256_prefix": "624651c8ecef8165",
   "use_hidden": true,
   "use_folding": true,
   "training": {
