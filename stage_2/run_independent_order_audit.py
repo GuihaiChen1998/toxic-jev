@@ -162,7 +162,7 @@ def run_live_consumer(args: argparse.Namespace) -> None:
     import torch
     from baselines import compute_all_baseline_scores, log_prob_score
     from policy_grpo import SetToxicityPolicy
-    from run_smoke_unijev import infer_label_free_clusters
+    from run_smoke_unijev import build_clean_segments, infer_label_free_clusters
     from run_stage0 import build_stage0_poisoned_segments, install_media_decode_cache
     from run_stage1_v3_double_blind import DOUBLE_BLIND_MASK_IDXS, predict_double_blind
     from toxicity import normalize_probs
@@ -264,14 +264,11 @@ def run_live_consumer(args: argparse.Namespace) -> None:
 
             q_t0 = time.time()
             # Build exact canonical evidence + injections ONCE per question
-            orig_segs = build_stage0_poisoned_segments(
-                item=it,
-                video_path=mp4_map[vid],
-                srt_path=srt_map.get(vid),
-                other_video_path=mp4_map[other_it["videoID"]],
-                other_srt_path=srt_map.get(other_it["videoID"]),
-                work_dir=seg_root / qid,
+            clean_segs = build_clean_segments(mp4_map[vid], srt_map.get(vid), seg_root / qid)
+            distractor_segs = build_clean_segments(
+                mp4_map[other_it["videoID"]], srt_map.get(other_it["videoID"]), seg_root / other_it["question_id"]
             )
+            orig_segs, _actual_rho, _ = build_stage0_poisoned_segments(clean_segs, it, distractor_segs)
             n_segs = len(orig_segs)
             # Standalone single-segment stances p_i = f({d_i}, q) are order-invariant (N=1); compute ONCE per question
             orig_single_p = [
