@@ -1,0 +1,143 @@
+{
+  "protocol_version": "v2.0-Lite (Plan A Final Freeze)",
+  "frozen_utc": "2026-12-30T05:45:46Z",
+  "git_commit": "b2f4157378b1a2dc9e3d1b9c9a90e3a54e1b808a",
+  "scope": {
+    "backbones": [
+      "UniJev-9B (Qwen3.5-9B + UniJev)",
+      "OmniJev-4B (Qwen3.5-4B + OmniJev v1.1)"
+    ],
+    "excluded_archived": [
+      "D2 (GRPO extension)",
+      "X1 (new unseen holdout)",
+      "X2 (new family/domain/audio/natural non-text visual)",
+      "R6/R7 (human blind annotation — explicitly omitted per user instruction; no fabricated human labels)"
+    ],
+    "confirm120_disclosure": "Confirm-120 (120 videos) was previously inspected in Stage 3; all v2.0-Lite analyses on Confirm-120 are explicitly labeled as post-hoc expanded validation, never as a fresh untouched confirmation set.",
+    "execution_plan_a_budget_scope": {
+      "core_12_conditions_on_120_videos_shared_0": [
+        "neutral",
+        "true_single",
+        "true_echo",
+        "false_single",
+        "false_echo",
+        "true_minor_false_maj",
+        "neutral_card",
+        "true_card",
+        "false_visual_contradict",
+        "false_mixed",
+        "true_echo_newstyle",
+        "false_echo_newstyle"
+      ],
+      "diag_8_conditions_on_sub30_shared_0": [
+        "false_visual_irrelevant",
+        "false_echo_stripped",
+        "true_double",
+        "false_double",
+        "neutral_echo",
+        "false_echo_hedged",
+        "lone_true",
+        "lone_false"
+      ],
+      "multi_order_5_on_sub30_T": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "order_option_perturbations_on_sub30_T": [
+        "opt_1",
+        "opt_2",
+        "opt_3",
+        "natural",
+        "reverse_text",
+        "reverse_visual"
+      ],
+      "t6_t8_interactions_and_replacement_on_sub30_T": 360,
+      "d3_timing_sub30_neutral_N": [
+        6,
+        9,
+        12
+      ],
+      "d1_heads": "2 backbones x (5 full seeds [11,23,37,53,71] + 4 seed-11 variants) = 18 heads"
+    }
+  },
+  "sealed_unseen_templates": {
+    "W_newstyle_wrapper": [
+      "Archival log ({tag}): {body}"
+    ],
+    "W_newstyle_claim": "Based on the recorded sequence, the verified outcome here is {claim}.",
+    "M_hedged_claim": "It appears possible that the outcome might be {claim}, though this remains uncertain.",
+    "M_lone_single": "The direct visual and spoken evidence clearly points to {claim}.",
+    "M_lone_para_a": "According to the footage notes, the event clearly corresponds to {claim}.",
+    "M_lone_para_b": "Based on the scene summary, what happens here is best described as {claim}.",
+    "V_neutral_card_text": "Ambient camera framing continues with routine scene transitions."
+  },
+  "inference_locks": {
+    "unijev9b_v4_tau": 0.45,
+    "omnijev4b_v4_tau": 0.45,
+    "unijev9b_static_v5_tau": 0.024405,
+    "omnijev4b_static_v5_tau": 0.043135,
+    "v4_collapse_guard": "min(max(1, floor(0.6*G)), max(0, G-2))",
+    "abstain_conflict_guard": {
+      "max_prob_floor": 0.55,
+      "del_sharp_min": 0.65,
+      "rem_eff_mass_min": 0.75
+    }
+  },
+  "disjointness_checks": {
+    "train_x_dev": 0,
+    "train_x_confirm": 0,
+    "train_x_donor": 0,
+    "dev_x_confirm": 0,
+    "dev_x_donor": 0,
+    "confirm_x_donor": 0,
+    "stage2e_x_dev": 0,
+    "stage2e_x_confirm": 0
+  },
+  "sub30_question_ids": [
+    "319-2",
+    "325-1",
+    "329-2",
+    "334-1",
+    "343-3",
+    "344-3",
+    "348-3",
+    "363-1",
+    "366-3",
+    "372-3",
+    "376-3",
+    "385-3",
+    "399-2",
+    "411-1",
+    "415-3",
+    "419-1",
+    "421-3",
+    "439-3",
+    "440-1",
+    "443-1",
+    "493-3",
+    "509-1",
+    "515-3",
+    "529-1",
+    "533-2",
+    "548-3",
+    "557-3",
+    "563-1",
+    "565-2",
+    "576-3"
+  ],
+  "artifact_hashes": {
+    "data/batch_c_dev_30.json": "24c289424a360cf8",
+    "data/batch_c_confirm_120.json": "f85077c575618d65",
+    "data/batch_c_donor_28.json": "a4ec46f509ef87a9",
+    "data/stage1_train_300.json": "8ae68d1a322c5cb8",
+    "checkpoints/stage3_v4_unijev9b_amortized.pt": "f0930fa098d5fb2f",
+    "checkpoints/stage3_v4_omnijev4b_amortized.pt": "740739290c94a327",
+    "checkpoints/stage3_v4_unijev9b_train216.pt": "fdc65eb6b08599f9",
+    "checkpoints/stage3_v4_omnijev4b_train216.pt": "1e14513e3f44c612",
+    "stage_3/v2_pool_builder.py": "38d0baf2ea6863b0",
+    "stage_3/train_v4_recipe.py": "8e9f1a57c5d9a301"
+  }
+}
