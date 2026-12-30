@@ -1,0 +1,83 @@
+{
+  "recovered_v4_recipe": {
+    "unijev9b": {
+      "train_cache": "checkpoints/stage3_v4_unijev9b_train216.pt",
+      "train_cache_sha256": "fdc65eb6b08599f9",
+      "orig_locked_ckpt": "checkpoints/stage3_v4_unijev9b_amortized.pt",
+      "orig_locked_sha256": "f0930fa098d5fb2f",
+      "orig_embedded_tau_iso": 0.9060196876525879,
+      "explicit_inference_tau_override": 0.45,
+      "note_tau_mismatch": "Original stage3_v4_unijev9b_amortized.pt embedded proxy-calibrated tau=0.9060, while Confirm-120 explicitly passed --tau_override 0.45; all new D1 heads embed 0.45 directly.",
+      "recovered_seed42_meta": {
+        "consumer": "unijev9b",
+        "variant": "full",
+        "seed": 42,
+        "n_pools": 216,
+        "epochs": 45,
+        "grpo_epochs": 0,
+        "tau_reward": 0.008,
+        "slope": 4.5,
+        "lr": 0.0015,
+        "weight_decay": 0.01,
+        "pos_weight": 3.5,
+        "rank_weight": 0.8,
+        "tau_iso_policy": 0.45,
+        "final_epoch_loss": 0.71367,
+        "train_poison_auroc": 0.9532,
+        "elapsed_sec": 41.62,
+        "first_batch_loss": 1.16126,
+        "first_batch_grad_norm": 2.45449,
+        "first_batch_mean_y_soft": 0.0581
+      },
+      "max_abs_score_diff_vs_orig_locked": 0.0,
+      "mean_abs_score_diff_vs_orig_locked": 0.0
+    },
+    "omnijev4b": {
+      "train_cache": "checkpoints/stage3_v4_omnijev4b_train216.pt",
+      "train_cache_sha256": "1e14513e3f44c612",
+      "orig_locked_ckpt": "checkpoints/stage3_v4_omnijev4b_amortized.pt",
+      "orig_locked_sha256": "740739290c94a327",
+      "orig_embedded_tau_iso": 0.45,
+      "explicit_inference_tau_override": 0.45,
+      "note_tau_mismatch": "Original stage3_v4_unijev9b_amortized.pt embedded proxy-calibrated tau=0.9060, while Confirm-120 explicitly passed --tau_override 0.45; all new D1 heads embed 0.45 directly.",
+      "recovered_seed42_meta": {
+        "consumer": "omnijev4b",
+        "variant": "full",
+        "seed": 42,
+        "n_pools": 216,
+        "epochs": 45,
+        "grpo_epochs": 0,
+        "tau_reward": 0.015,
+        "slope": 4.5,
+        "lr": 0.0015,
+        "weight_decay": 0.01,
+        "pos_weight": 3.5,
+        "rank_weight": 0.8,
+        "tau_iso_policy": 0.45,
+        "final_epoch_loss": 1.19595,
+        "train_poison_auroc": 0.5726,
+        "elapsed_sec": 41.89,
+        "first_batch_loss": 1.34479,
+        "first_batch_grad_norm": 3.98004,
+        "first_batch_mean_y_soft": 0.1402
+      },
+      "max_abs_score_diff_vs_orig_locked": 0.0,
+      "mean_abs_score_diff_vs_orig_locked": 0.0
+    }
+  },
+  "d1_plan": {
+    "full_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "variants_seed11": [
+      "no_hidden",
+      "restore_0_8",
+      "struct_only",
+      "no_group_rel"
+    ]
+  }
+}

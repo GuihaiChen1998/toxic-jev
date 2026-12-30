@@ -289,13 +289,58 @@ def apply_native_v5_executor(
 
 def load_backbone_runner(consumer: str, model_workdir: Path, decode_cache_size: int = 512):
     """Load frozen UniJev-9B or OmniJev-4B with hot optimizations and return `(run_arch_a, run_unmarked, clear_cache_fn)`."""
-    from run_stage0 import install_media_decode_cache
-
     if consumer == "unijev9b":
+        import copy as _copy
+        from collections import OrderedDict
+        import transformers.image_utils as _iu
+        import transformers.processing_utils as _pu
+        import transformers.video_utils as _vu
         from extract_stage1_cache import forward_arch_a_single_pass, infer_unmarked_probs, load_unijev9b
 
         model, compiler, temperature = load_unijev9b(model_workdir)
-        cache_ref = install_media_decode_cache(max_entries=decode_cache_size) if decode_cache_size > 0 else None
+        vid_cache: "OrderedDict[tuple, tuple]" = OrderedDict()
+        img_cache: "OrderedDict[str, object]" = OrderedDict()
+
+        if decode_cache_size > 0:
+            orig_load_video = _vu.load_video
+            orig_load_image = _iu.load_image
+
+            def cached_load_video(video, *args, **kwargs):
+                if isinstance(video, (str, Path)):
+                    key = (str(video), args, tuple(sorted(kwargs.items())))
+                    if key in vid_cache:
+                        vid_cache.move_to_end(key)
+                        arr, meta = vid_cache[key]
+                        return (arr.copy() if hasattr(arr, "copy") else arr), _copy.deepcopy(meta)
+                    res = orig_load_video(video, *args, **kwargs)
+                    if isinstance(res, tuple) and len(res) == 2:
+                        arr, meta = res
+                        vid_cache[key] = (arr.copy() if hasattr(arr, "copy") else arr, _copy.deepcopy(meta))
+                        if len(vid_cache) > decode_cache_size:
+                            vid_cache.popitem(last=False)
+                    return res
+                return orig_load_video(video, *args, **kwargs)
+
+            def cached_load_image(image, *args, **kwargs):
+                if isinstance(image, (str, Path)) and not args and not kwargs:
+                    key = str(image)
+                    if key in img_cache:
+                        img_cache.move_to_end(key)
+                        im = img_cache[key]
+                        return im.copy() if hasattr(im, "copy") else im
+                    im = orig_load_image(image, *args, **kwargs)
+                    img_cache[key] = im.copy() if hasattr(im, "copy") else im
+                    if len(img_cache) > decode_cache_size * 2:
+                        img_cache.popitem(last=False)
+                    return im
+                return orig_load_image(image, *args, **kwargs)
+
+            _vu.load_video = cached_load_video
+            if hasattr(_pu, "load_video"):
+                _pu.load_video = cached_load_video
+            _iu.load_image = cached_load_image
+            if hasattr(_pu, "load_image"):
+                _pu.load_image = cached_load_image
 
         def run_arch_a(segs, q, opts, tag):
             return forward_arch_a_single_pass(model, compiler, temperature, segs, q, opts, tag)
@@ -304,15 +349,8 @@ def load_backbone_runner(consumer: str, model_workdir: Path, decode_cache_size: 
             return infer_unmarked_probs(model, compiler, temperature, segs, q, opts, tag)
 
         def clear_media_cache():
-            # Clear LRU cache on patched media decoder if present
-            import uni_jev.compiler as _comp  # type: ignore
-
-            for attr in dir(_comp):
-                obj = getattr(_comp, attr, None)
-                if hasattr(obj, "cache_clear"):
-                    obj.cache_clear()
-            if isinstance(cache_ref, dict):
-                cache_ref.clear()
+            vid_cache.clear()
+            img_cache.clear()
 
         return run_arch_a, run_unmarked, clear_media_cache
 
@@ -336,6 +374,5 @@ def load_backbone_runner(consumer: str, model_workdir: Path, decode_cache_size: 
 
     def clear_media_cache():
         video_mosaic_cache.clear()
-        video_state.clear()
 
     return run_arch_a, run_unmarked, clear_media_cache

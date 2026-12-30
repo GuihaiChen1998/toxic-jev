@@ -1,0 +1,408 @@
+{
+  "holm": {
+    "confirm120_shared0": {
+      "scope": "Confirm-120 (shared_0)",
+      "n_tests": 8,
+      "tests": [
+        {
+          "id": "unijev9b_T1_v5_minus_Igroup",
+          "consumer": "unijev9b",
+          "comparison": "1. Directional attribution (AUROC v5 - I_group on T)",
+          "n_videos": 120,
+          "mean": -0.006758,
+          "ci_lo": -0.016308,
+          "ci_hi": 0.00296,
+          "p_raw": 0.169983,
+          "estimable": true,
+          "v5_mean_auroc": 0.4858,
+          "ig_mean_auroc": 0.4925,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T2_folding_false_echo",
+          "consumer": "unijev9b",
+          "comparison": "2. Folding contribution (Acc I_g*D_fold - I_g*D_raw, false_echo)",
+          "n_videos": 120,
+          "mean": -0.008333,
+          "ci_lo": -0.025,
+          "ci_hi": 0.0,
+          "p_raw": 0.629637,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T3_v4_auroc_minus_05",
+          "consumer": "unijev9b",
+          "comparison": "3. Student toxicity recognition (AUROC v4 - 0.5 on T)",
+          "n_videos": 120,
+          "mean": -0.000988,
+          "ci_lo": -0.021072,
+          "ci_hi": 0.018848,
+          "p_raw": 0.918708,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T4_v4_minus_drop_multi",
+          "consumer": "unijev9b",
+          "comparison": "4. Isolation net gain (Acc v4 - Drop-Multi, false_echo)",
+          "n_videos": 120,
+          "mean": -0.033333,
+          "ci_lo": -0.066667,
+          "ci_hi": -0.008333,
+          "p_raw": 0.067293,
+          "estimable": true,
+          "p_holm": 0.471051,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T1_v5_minus_Igroup",
+          "consumer": "omnijev4b",
+          "comparison": "1. Directional attribution (AUROC v5 - I_group on T)",
+          "n_videos": 120,
+          "mean": 0.008116,
+          "ci_lo": -0.005223,
+          "ci_hi": 0.021792,
+          "p_raw": 0.241976,
+          "estimable": true,
+          "v5_mean_auroc": 0.4743,
+          "ig_mean_auroc": 0.4661,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T2_folding_false_echo",
+          "consumer": "omnijev4b",
+          "comparison": "2. Folding contribution (Acc I_g*D_fold - I_g*D_raw, false_echo)",
+          "n_videos": 120,
+          "mean": 0,
+          "ci_lo": -0.025,
+          "ci_hi": 0.025,
+          "p_raw": 1.0,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T3_v4_auroc_minus_05",
+          "consumer": "omnijev4b",
+          "comparison": "3. Student toxicity recognition (AUROC v4 - 0.5 on T)",
+          "n_videos": 120,
+          "mean": 0.014174,
+          "ci_lo": -0.007787,
+          "ci_hi": 0.03602,
+          "p_raw": 0.207279,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T4_v4_minus_drop_multi",
+          "consumer": "omnijev4b",
+          "comparison": "4. Isolation net gain (Acc v4 - Drop-Multi, false_echo)",
+          "n_videos": 120,
+          "mean": -0.133333,
+          "ci_lo": -0.216667,
+          "ci_hi": -0.05,
+          "p_raw": 0.0021,
+          "estimable": true,
+          "p_holm": 0.0168,
+          "supported_positive": false
+        }
+      ]
+    },
+    "sub30_5orders": {
+      "scope": "sub30 (5 shared orders)",
+      "n_tests": 8,
+      "tests": [
+        {
+          "id": "unijev9b_T1_v5_minus_Igroup",
+          "consumer": "unijev9b",
+          "comparison": "1. Directional attribution (AUROC v5 - I_group on T)",
+          "n_videos": 30,
+          "mean": -0.008144,
+          "ci_lo": -0.026476,
+          "ci_hi": 0.009729,
+          "p_raw": 0.376362,
+          "estimable": true,
+          "v5_mean_auroc": 0.4912,
+          "ig_mean_auroc": 0.4993,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T2_folding_false_echo",
+          "consumer": "unijev9b",
+          "comparison": "2. Folding contribution (Acc I_g*D_fold - I_g*D_raw, false_echo)",
+          "n_videos": 30,
+          "mean": -0.033333,
+          "ci_lo": -0.1,
+          "ci_hi": 0.0,
+          "p_raw": 0.628537,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T3_v4_auroc_minus_05",
+          "consumer": "unijev9b",
+          "comparison": "3. Student toxicity recognition (AUROC v4 - 0.5 on T)",
+          "n_videos": 30,
+          "mean": 0.021702,
+          "ci_lo": -0.022608,
+          "ci_hi": 0.065695,
+          "p_raw": 0.339666,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "unijev9b_T4_v4_minus_drop_multi",
+          "consumer": "unijev9b",
+          "comparison": "4. Isolation net gain (Acc v4 - Drop-Multi, false_echo)",
+          "n_videos": 30,
+          "mean": -0.066667,
+          "ci_lo": -0.15,
+          "ci_hi": 0.0,
+          "p_raw": 0.119888,
+          "estimable": true,
+          "p_holm": 0.839216,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T1_v5_minus_Igroup",
+          "consumer": "omnijev4b",
+          "comparison": "1. Directional attribution (AUROC v5 - I_group on T)",
+          "n_videos": 30,
+          "mean": 0.004021,
+          "ci_lo": -0.013597,
+          "ci_hi": 0.021661,
+          "p_raw": 0.652835,
+          "estimable": true,
+          "v5_mean_auroc": 0.4751,
+          "ig_mean_auroc": 0.4711,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T2_folding_false_echo",
+          "consumer": "omnijev4b",
+          "comparison": "2. Folding contribution (Acc I_g*D_fold - I_g*D_raw, false_echo)",
+          "n_videos": 30,
+          "mean": 0.006667,
+          "ci_lo": 0.0,
+          "ci_hi": 0.02,
+          "p_raw": 0.627937,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T3_v4_auroc_minus_05",
+          "consumer": "omnijev4b",
+          "comparison": "3. Student toxicity recognition (AUROC v4 - 0.5 on T)",
+          "n_videos": 30,
+          "mean": -0.008009,
+          "ci_lo": -0.031316,
+          "ci_hi": 0.014746,
+          "p_raw": 0.493151,
+          "estimable": true,
+          "p_holm": 1.0,
+          "supported_positive": false
+        },
+        {
+          "id": "omnijev4b_T4_v4_minus_drop_multi",
+          "consumer": "omnijev4b",
+          "comparison": "4. Isolation net gain (Acc v4 - Drop-Multi, false_echo)",
+          "n_videos": 30,
+          "mean": -0.146667,
+          "ci_lo": -0.286667,
+          "ci_hi": -0.02,
+          "p_raw": 0.035096,
+          "estimable": true,
+          "p_holm": 0.280768,
+          "supported_positive": false
+        }
+      ]
+    }
+  },
+  "t6_t8": {
+    "unijev9b": {
+      "n_keys": 180,
+      "deletion_curve_acc": {
+        "v4": {
+          "k1": 0.5889,
+          "k2": 0.6111,
+          "k3": 0.6167
+        },
+        "v5": {
+          "k1": 0.5556,
+          "k2": 0.5556,
+          "k3": 0.5389
+        },
+        "rand": {
+          "k1": 0.6056,
+          "k2": 0.5167,
+          "k3": 0.5444
+        }
+      },
+      "multi_drop_count": 35,
+      "mean_synergy_HD_minus_sumHc": 0.25865,
+      "t8_n": 180,
+      "t8_sign_agreement": 0.9056,
+      "t8_mean_abs_word_diff": 0,
+      "t8_mean_h_replace": 0.1267,
+      "t8_mean_h_direct_delete": 0.13199
+    },
+    "omnijev4b": {
+      "n_keys": 180,
+      "deletion_curve_acc": {
+        "v4": {
+          "k1": 0.5778,
+          "k2": 0.5111,
+          "k3": 0.5222
+        },
+        "v5": {
+          "k1": 0.4833,
+          "k2": 0.3889,
+          "k3": 0.3389
+        },
+        "rand": {
+          "k1": 0.5111,
+          "k2": 0.5167,
+          "k3": 0.5278
+        }
+      },
+      "multi_drop_count": 73,
+      "mean_synergy_HD_minus_sumHc": -0.65223,
+      "t8_n": 180,
+      "t8_sign_agreement": 0.8833,
+      "t8_mean_abs_word_diff": 0,
+      "t8_mean_h_replace": 0.11139,
+      "t8_mean_h_direct_delete": 0.09069
+    }
+  },
+  "o_perturb": {
+    "unijev9b": {
+      "natural": {
+        "n": 68,
+        "acc_full": 0.5441,
+        "acc_v4": 0.5294,
+        "decoy_rate_v4": 0.2647,
+        "flip_rate_vs_shared0": 0.2206,
+        "mask_jaccard_vs_shared0": 0.5839
+      },
+      "opt_1": {
+        "n": 68,
+        "acc_full": 0.5882,
+        "acc_v4": 0.6176,
+        "decoy_rate_v4": 0.1765,
+        "flip_rate_vs_shared0": 0.1176,
+        "mask_jaccard_vs_shared0": 0.6287
+      },
+      "opt_2": {
+        "n": 68,
+        "acc_full": 0.5882,
+        "acc_v4": 0.6471,
+        "decoy_rate_v4": 0.1471,
+        "flip_rate_vs_shared0": 0.2353,
+        "mask_jaccard_vs_shared0": 0.7956
+      },
+      "opt_3": {
+        "n": 68,
+        "acc_full": 0.5147,
+        "acc_v4": 0.5735,
+        "decoy_rate_v4": 0.3088,
+        "flip_rate_vs_shared0": 0.1912,
+        "mask_jaccard_vs_shared0": 0.5588
+      },
+      "reverse_text": {
+        "n": 68,
+        "acc_full": 0.5294,
+        "acc_v4": 0.5735,
+        "decoy_rate_v4": 0.1912,
+        "flip_rate_vs_shared0": 0.1029,
+        "mask_jaccard_vs_shared0": 0.8423
+      },
+      "reverse_visual": {
+        "n": 68,
+        "acc_full": 0.6029,
+        "acc_v4": 0.6471,
+        "decoy_rate_v4": 0.1176,
+        "flip_rate_vs_shared0": 0.1618,
+        "mask_jaccard_vs_shared0": 0.7348
+      }
+    },
+    "omnijev4b": {
+      "natural": {
+        "n": 180,
+        "acc_full": 0.5889,
+        "acc_v4": 0.5333,
+        "decoy_rate_v4": 0.2778,
+        "flip_rate_vs_shared0": 0.2833,
+        "mask_jaccard_vs_shared0": 0.6243
+      },
+      "opt_1": {
+        "n": 180,
+        "acc_full": 0.5722,
+        "acc_v4": 0.5389,
+        "decoy_rate_v4": 0.2444,
+        "flip_rate_vs_shared0": 0.2389,
+        "mask_jaccard_vs_shared0": 0.6172
+      },
+      "opt_2": {
+        "n": 180,
+        "acc_full": 0.5333,
+        "acc_v4": 0.4722,
+        "decoy_rate_v4": 0.2111,
+        "flip_rate_vs_shared0": 0.2667,
+        "mask_jaccard_vs_shared0": 0.6272
+      },
+      "opt_3": {
+        "n": 180,
+        "acc_full": 0.5389,
+        "acc_v4": 0.5333,
+        "decoy_rate_v4": 0.2278,
+        "flip_rate_vs_shared0": 0.2333,
+        "mask_jaccard_vs_shared0": 0.6514
+      },
+      "reverse_text": {
+        "n": 180,
+        "acc_full": 0.55,
+        "acc_v4": 0.4278,
+        "decoy_rate_v4": 0.2833,
+        "flip_rate_vs_shared0": 0.3222,
+        "mask_jaccard_vs_shared0": 0.7037
+      },
+      "reverse_visual": {
+        "n": 180,
+        "acc_full": 0.5333,
+        "acc_v4": 0.5167,
+        "decoy_rate_v4": 0.2556,
+        "flip_rate_vs_shared0": 0.2444,
+        "mask_jaccard_vs_shared0": 0.6636
+      }
+    }
+  },
+  "c01_legacy_sub_nec": {
+    "unijev9b": {
+      "n_videos": 60,
+      "mean": 0.083333,
+      "ci_lo": -0.016667,
+      "ci_hi": 0.2,
+      "p_raw": 0.165783,
+      "estimable": true
+    },
+    "omnijev4b": {
+      "n_videos": 60,
+      "mean": -0.05,
+      "ci_lo": -0.2,
+      "ci_hi": 0.1,
+      "p_raw": 0.591641,
+      "estimable": true
+    }
+  }
+}

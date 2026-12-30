@@ -33,16 +33,16 @@ def main() -> None:
         commit_message=args.message,
         ignore_patterns=["__pycache__/*", "*.pyc", ".git/*", ".gitignore", ".DS_Store"],
     )
-    # Explicitly upload checkpoints/*.pt (ignored by root .gitignore for GitHub, required on HF!)
+    # Explicitly upload all checkpoints/**/*.pt (ignored by root .gitignore for GitHub, required on HF!)
     ckpt_dir = root / "checkpoints"
     if ckpt_dir.is_dir() and args.path_in_repo == "":
         from huggingface_hub import CommitOperationAdd
 
-        pt_files = sorted(ckpt_dir.glob("*.pt"))
+        pt_files = sorted(ckpt_dir.rglob("*.pt"))
         if pt_files:
             ops = [
                 CommitOperationAdd(
-                    path_in_repo=f"checkpoints/{p.name}",
+                    path_in_repo=f"checkpoints/{p.relative_to(ckpt_dir).as_posix()}",
                     path_or_fileobj=str(p),
                 )
                 for p in pt_files
@@ -51,7 +51,7 @@ def main() -> None:
                 repo_id=args.repo_id,
                 repo_type="model",
                 operations=ops,
-                commit_message=f"{args.message} (checkpoints/*.pt)",
+                commit_message=f"{args.message} (checkpoints/**/*.pt)",
             )
     print(f"Synced {args.local_dir} -> https://huggingface.co/{args.repo_id}")
 

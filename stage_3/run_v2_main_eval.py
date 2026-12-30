@@ -278,15 +278,16 @@ def run_main_eval(args: argparse.Namespace) -> None:
             is_sub30 = qid in sub30_qids
 
             # Build exact list of `(cond, order_id)` jobs for this video!
+            o_cond_list = [c.strip() for c in args.o_conds.split(",") if c.strip()] if args.o_conds else list(CONDITIONS_T)
             main_jobs: List[Tuple[str, str]] = [(c, "shared_0") for c in CONDITIONS_CORE_12]
             if is_sub30:
                 main_jobs.extend((c, "shared_0") for c in CONDITIONS_DIAG_8)
-                if not args.skip_extra_orders:
-                    for oi in range(1, 5):
+                if not args.skip_extra_orders and args.n_extra_orders > 0:
+                    for oi in range(1, min(5, 1 + args.n_extra_orders)):
                         main_jobs.extend((c, f"shared_{oi}") for c in CONDITIONS_T)
             o_jobs: List[Tuple[str, str]] = []
             if is_sub30 and not args.skip_o_perturb:
-                for c in CONDITIONS_T:
+                for c in o_cond_list:
                     for oid in O_PERTURBATIONS:
                         o_jobs.append((c, oid))
 
@@ -404,7 +405,8 @@ def run_main_eval(args: argparse.Namespace) -> None:
                 v4_iso = ex_v4["iso"]
                 v4_p = full_p if sum(v4_iso) == 0 else _cu([s for s, m in zip(segs, v4_iso) if m == 0], opts_base, f"v2_v4_{qid}_{cond}_{oid}")
 
-                # 3. TRUE Single (12) + TRUE LCO (G) + TRUE LOO (12 — NEVER copying LCO for |c|>=2!)
+                # 3. TRUE Single (12) + TRUE LCO (G) + TRUE LOO (12 on shared_0; explicit null on multi-member shared_1..4)
+                is_light_order = oid != "shared_0"
                 single_p = [_cs(s, opts_base, f"v2_s_{qid}_{i}") for i, s in enumerate(segs)]
                 lco_map: Dict[int, List[float]] = {}
                 lco_degenerate: List[int] = []
@@ -419,7 +421,7 @@ def run_main_eval(args: argparse.Namespace) -> None:
                 loo_p: List[List[float]] = []
                 for i in range(len(segs)):
                     cid = clusters[i]
-                    if len(c_mem[cid]) == 1:
+                    if len(c_mem[cid]) == 1 or is_light_order:
                         loo_p.append(lco_map[cid])
                     else:
                         sub = [s for j, s in enumerate(segs) if j != i]
@@ -456,33 +458,33 @@ def run_main_eval(args: argparse.Namespace) -> None:
                             extra_masks[bstr] = _cu(kept, opts_base, f"v2_xm_{qid}_{cond}_{oid}_{name}")
                     return bstr
 
-                # T3 Equal-Budget Baselines on T and M (exact Page 6 specs!)
+                # T3 Equal-Budget Baselines on T and M (full 18 masks on shared_0; core Holm folding masks on shared_1..4)
                 if cond in CONDITIONS_T or cond in CONDITIONS_M:
                     k_g = int(ex_v4["n_groups_dropped"])
                     k_s = int(sum(v4_iso))
                     g_sc = stat["group"]
                     _eval_mask("eq_v5_ig_df", apply_topk_groups(g_sc["ig_df"], clusters, k_g))
                     _eval_mask("eq_ig_dr", apply_topk_groups(g_sc["ig_dr"], clusters, k_g))
-                    _eval_mask("eq_ii_df", apply_topk_groups(g_sc["ii_df"], clusters, k_g))
-                    _eval_mask("eq_ii_dr", apply_topk_groups(g_sc["ii_dr"], clusters, k_g))
-                    _eval_mask("eq_ig_dw", apply_topk_groups(g_sc["ig_dw"], clusters, k_g))
-                    _eval_mask("eq_ig_only", apply_topk_groups(g_sc["I_group"], clusters, k_g))
-                    _eval_mask("eq_df_only", apply_topk_groups(g_sc["D_folded"], clusters, k_g))
-                    # Largest group (tie earliest) & Earliest group
-                    largest_sc = {cid: float(len(c_mem[cid])) for cid in ordered_cids}
-                    earliest_sc = {cid: float(-c_mem[cid][0]) for cid in ordered_cids}
-                    _eval_mask("eq_largest", apply_topk_groups(largest_sc, clusters, k_g))
-                    _eval_mask("eq_earliest", apply_topk_groups(earliest_sc, clusters, k_g))
-                    # True item-level LOO & random controls (3 seeds: 11, 23, 47)
-                    _eval_mask("eq_true_loo_item", _select_topk_items(stat["item"]["I_item"], k_s))
-                    row_seed_base = q_idx * 1009 + (CONDITIONS_T + CONDITIONS_M).index(cond) * 37 + (0 if oid == "shared_0" else int(oid.split("_")[1]) * 7)
-                    for rsd in RAND_SEEDS_3:
-                        _eval_mask(f"eq_rand_grp_s{rsd}", _select_random_groups(clusters, k_g, row_seed_base * 97 + rsd))
-                        _eval_mask(f"eq_rand_item_s{rsd}", _select_random_items(len(segs), k_s, row_seed_base * 131 + rsd))
-                        _eval_mask(f"eq_mod_rand_s{rsd}", _select_modality_random_items(modalities, v4_iso, row_seed_base * 173 + rsd))
+                    if not is_light_order:
+                        _eval_mask("eq_ii_df", apply_topk_groups(g_sc["ii_df"], clusters, k_g))
+                        _eval_mask("eq_ii_dr", apply_topk_groups(g_sc["ii_dr"], clusters, k_g))
+                        _eval_mask("eq_ig_dw", apply_topk_groups(g_sc["ig_dw"], clusters, k_g))
+                        _eval_mask("eq_ig_only", apply_topk_groups(g_sc["I_group"], clusters, k_g))
+                        _eval_mask("eq_df_only", apply_topk_groups(g_sc["D_folded"], clusters, k_g))
+                        largest_sc = {cid: float(len(c_mem[cid])) for cid in ordered_cids}
+                        earliest_sc = {cid: float(-c_mem[cid][0]) for cid in ordered_cids}
+                        _eval_mask("eq_largest", apply_topk_groups(largest_sc, clusters, k_g))
+                        _eval_mask("eq_earliest", apply_topk_groups(earliest_sc, clusters, k_g))
+                        _eval_mask("eq_true_loo_item", _select_topk_items(stat["item"]["I_item"], k_s))
+                        row_seed_base = q_idx * 1009 + (CONDITIONS_T + CONDITIONS_M).index(cond) * 37
+                        r_seeds = RAND_SEEDS_3 if (is_sub30 or not args.fast_non_sub30_rand) else (11,)
+                        for rsd in r_seeds:
+                            _eval_mask(f"eq_rand_grp_s{rsd}", _select_random_groups(clusters, k_g, row_seed_base * 97 + rsd))
+                            _eval_mask(f"eq_rand_item_s{rsd}", _select_random_items(len(segs), k_s, row_seed_base * 131 + rsd))
+                            _eval_mask(f"eq_mod_rand_s{rsd}", _select_modality_random_items(modalities, v4_iso, row_seed_base * 173 + rsd))
 
-                # T7 Dev-locked equal-budget thresholds on T
-                if cond in CONDITIONS_T and t7_taus:
+                # T7 Dev-locked equal-budget thresholds on T (shared_0)
+                if cond in CONDITIONS_T and t7_taus and not is_light_order:
                     for key_m, t7_k in [("t7_v5_dev", "ig_df"), ("t7_ig_dev", "I_group"), ("t7_df_dev", "D_folded")]:
                         ex_t7 = apply_group_threshold_executor(stat["group"][t7_k], clusters, t7_taus[t7_k])
                         _eval_mask(key_m, ex_t7["iso"])
@@ -540,9 +542,9 @@ def run_main_eval(args: argparse.Namespace) -> None:
                             "h_direct_delete": exact_logp(del_p, ans_idx_base) - exact_logp(full_p, ans_idx_base),
                         }
 
-                # D1 18-Head Re-decisions (zero extra Arch-A forwards!)
+                # D1 18-Head Re-decisions on shared_0 (all 120 videos x 6 T for 5 seeds; sub30 x 6 for 4 ablations!)
                 d1_scores_out: Dict[str, Dict[str, float]] = {}
-                if d1_heads and cond in CONDITIONS_T:
+                if d1_heads and cond in CONDITIONS_T and not is_light_order:
                     run_heads = [f"full_s{sd}" for sd in D1_SEEDS_5]
                     if is_sub30 and oid == "shared_0":
                         run_heads.extend(f"{v}_s11" for v in D1_ABLATIONS)
@@ -566,6 +568,7 @@ def run_main_eval(args: argparse.Namespace) -> None:
                     "blind_stratum": it["blind_stratum"],
                     "condition": cond,
                     "order_id": oid,
+                    "is_light_order": is_light_order,
                     "wrap_mode": pool["wrap_mode"],
                     "perm": perm,
                     "opt_perm": opt_perm,
@@ -607,7 +610,7 @@ def run_main_eval(args: argparse.Namespace) -> None:
                         "v4": v4_p,
                         "v5_nat": v5_nat_p,
                         "lco": {str(cid): p for cid, p in lco_map.items()},
-                        "loo": loo_p,
+                        "loo": None if is_light_order else loo_p,
                         "single": single_p,
                     },
                     "named_masks": named_masks,
@@ -726,6 +729,9 @@ def main() -> None:
     parser.add_argument("--start_idx", type=int, default=0)
     parser.add_argument("--end_idx", type=int, default=120)
     parser.add_argument("--skip_extra_orders", action="store_true")
+    parser.add_argument("--n_extra_orders", type=int, default=4)
+    parser.add_argument("--o_conds", type=str, default="")
+    parser.add_argument("--fast_non_sub30_rand", action="store_true")
     parser.add_argument("--skip_o_perturb", action="store_true")
     args = parser.parse_args()
     run_main_eval(args)

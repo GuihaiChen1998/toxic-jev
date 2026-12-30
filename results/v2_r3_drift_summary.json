@@ -1,0 +1,23 @@
+{
+  "n_rows": 320,
+  "old_c40_vs_c120": {
+    "mask_diffs": 31,
+    "ans_diffs": 10,
+    "corr_diffs": 9
+  },
+  "new_replay_vs_c40": {
+    "mask_diffs": 79,
+    "ans_diffs": 30,
+    "corr_diffs": 18,
+    "mean_full_l1": 0.032877,
+    "max_score_diff": 0.355905
+  },
+  "new_replay_vs_c120": {
+    "mask_diffs": 81,
+    "ans_diffs": 31,
+    "corr_diffs": 17,
+    "mean_full_l1": 0.034134,
+    "max_score_diff": 0.366678
+  },
+  "clusters_match_c40_rate": 1
+}

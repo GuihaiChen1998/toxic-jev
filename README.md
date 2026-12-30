@@ -13,9 +13,31 @@ Research artifact, code, checkpoints, datasets, paper source, and experimental r
 
 ---
 
-## 🚀 Latest: Stage 3 Full Audit Response (Batches A–D + 120-Video Locked Confirmation)
+## 🏁 Latest (Authoritative Final Freeze): Stage 3 Final Freeze v2.0-Lite (Plan A)
 
-> **Start here for the complete Stage 3 reviewer audit (Batches A, B, C Dev-30, C Locked Confirm-120, D01–D03)**: [**`INDEPENDENT_REVIEW_STAGE3.md`**](./INDEPENDENT_REVIEW_STAGE3.md)
+> **Start here for the complete Final Freeze v2.0-Lite evaluation & honest claim-narrowing audit**: [**`REPORT_V2_FINAL.md`**](./REPORT_V2_FINAL.md)  
+> *(Supersedes prior exploratory Stage 3 drafts for manuscript claims. All Confirm-120 results are explicitly labeled as **post-hoc extended validation**; human annotations `R6/R7` were skipped per user instruction and are NEVER fabricated.)*
+
+- **Complete Reproducible Suite (`stage_3/`) & Raw Counterfactual Artifacts**:
+  - Protocol & Stratification (`R1`): `results/v2_protocol.json`, `data/v2_sub30_confirm.json`
+  - Bit-Exact `v4` Recipe Recovery (`0.000000` max score diff) & 18 New `D1` Heads (`R2 + D1`): `results/v2_r2_recipe.json`, `results/v2_d1_train_runs.csv`, `checkpoints/v2_d1_heads/*.pt` (20 `.pt` heads hosted on HuggingFace)
+  - Historical `OmniJev-4B` Drift Audit (`R3`): `results/v2_r3_drift.csv`, `results/v2_r3_drift_summary.json`
+  - Dev-30 Interface Audit & Exact Equal-Budget Lock (`R5 + T7`, `528` rows): `results/v2_r5_dev_*.jsonl`, `results/v2_t7_dev_lock.json`
+  - Raw Dual-Backbone Counterfactual Evaluations (`T/V/W/M/T6/T8/O`): `results/v2_main_omnijev4b.jsonl` (`2,400` rows), `results/v2_main_unijev9b.jsonl` (`1,776` rows), `results/v2_o_perturb_omnijev4b.jsonl` (`1,080` rows), `results/v2_o_perturb_unijev9b.jsonl` (`408` rows)
+  - End-to-End Production Timing (`D3`, NVIDIA L40 + `fla-core` Triton + TF32, `N=6,9,12`): `results/v2_d3_timing.csv`, `results/v2_d3_timing.json`
+  - Statistical Tables & Holm Gate (`T4/T5/M2/M3/D4`): `results/v2_t4_harm.csv`, `results/v2_t4_harm_by_cond.csv`, `results/v2_t5_effects.csv`, `results/v2_m2_folding.csv`, `results/v2_m3_abstain.csv`, `results/v2_d4_fidelity.csv`, `results/v2_holm_primary.json`
+
+- **Headline Final Freeze Findings (Strict Pre-Registered Claim Narrowing)**:
+  - **Pre-Registered 8 Holm-Corrected Tests (`Confirm-120 shared_0`)**: **`0 / 8` supported** — formally requiring narrowing all four broad claims.
+  - **Core Mechanistic Finding (`false_*` vs. `true_*` Symmetry)**: Without gold labels, `I × D` acts as an **unsigned high-influence/high-discord outlier filter**, NOT a truth oracle. On `UniJev-9B`, native `v4` recovers strongly on **every adversarial condition** with zero template/card-style shortcut (`false_single` `+12.5 pp`, `false_echo` `+20.0 pp`, `false_echo_newstyle` `+24.2 pp`, `false_visual_contradict` **`+35.0 pp`**, `false_mixed` **`+35.0 pp`**; `neutral` / `neutral_card` / `neutral_echo` untouched within `±0.8 pp`), beating `Drop-Multi` by `+13.4 to +34.2 pp` on single-source & visual-card contradictions—but symmetrically degrades on strong true-outlier injections (`true_single` `-19.2 pp`, `true_echo` `-20.0 pp`, `true_card` `-42.5 pp`), averaging balanced-`T` signed $H(c)$ AUROC to `~0.49–0.51`.
+  - **4-Cell Folding Decomposition (`M2`)**: Cluster-level counterfactual removal (`I_group` LCO vs. item-level `I_item` LOO) drives the entire `+20.0 to +23.3 pp` echo gain on `UniJev-9B`, whereas discord re-weighting (`D_folded` vs. `D_raw`) adds `~0 pp` once `I_group` is used.
+  - **Amortization Fidelity, Backbone Asymmetry & Efficiency (`D1/D4/D3`)**: On `UniJev-9B`, 5-seed `D1` heads stably amortize `v5` (`Spearman 0.29–0.36`, `Eq-Budget Jaccard 0.68`; removing hidden states collapses `Spearman` to `-0.100`), whereas `OmniJev-4B` shows weak teacher fidelity (`Spearman 0.06–0.08`). End-to-end production timing at `N=12` reduces backbone counterfactual forwards from $O(N)$ (`25.3`) to constant (`1.33–1.40`), achieving **`13.3×`** (`UniJev-9B`) and **`19.7×`** (`OmniJev-4B`) speedup.
+
+---
+
+## 📦 Prior: Stage 3 Initial Audit Response (Batches A–D + 120-Video Locked Confirmation)
+
+> **Prior Stage 3 exploratory audit**: [**`INDEPENDENT_REVIEW_STAGE3.md`**](./INDEPENDENT_REVIEW_STAGE3.md)
 
 - **Shortcut-Free, Cluster-Size-Blind `v4_amortized` Checkpoints & Train Caches**:
   - `checkpoints/stage3_v4_unijev9b_amortized.pt` + `checkpoints/stage3_v4_unijev9b_amortized_config.json` + `checkpoints/stage3_v4_unijev9b_train216.pt`

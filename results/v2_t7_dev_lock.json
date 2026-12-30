@@ -1,0 +1,82 @@
+{
+  "omnijev4b": {
+    "n_dev_all_rows": 264,
+    "n_dev_t_rows": 180,
+    "r5_interface_checks": {
+      "max_marked_vs_unmarked_l1": 1.233033,
+      "mean_marked_vs_unmarked_l1": 0.156075,
+      "max_feature_isolation_diff": 0.0,
+      "zero_token_spans": 0
+    },
+    "v4_dev_t_mean_groups_dropped": 2.011111,
+    "v4_dev_t_acc": 0.4667,
+    "v4_dev_t_nll": 1.44216,
+    "v4_dev_t_brier": 0.69022,
+    "calibrated_thresholds": {
+      "ig_df": {
+        "tau_locked": 0.003990195436746267,
+        "dev_target_v4_mean_groups": 2.011111,
+        "dev_matched_mean_groups": 2.011111,
+        "dev_budget_abs_err": 0.0
+      },
+      "I_group": {
+        "tau_locked": 0.03368599447719891,
+        "dev_target_v4_mean_groups": 2.011111,
+        "dev_matched_mean_groups": 2.011111,
+        "dev_budget_abs_err": 0.0
+      },
+      "D_folded": {
+        "tau_locked": 0.22486906128908257,
+        "dev_target_v4_mean_groups": 2.011111,
+        "dev_matched_mean_groups": 2.011111,
+        "dev_budget_abs_err": 0.0
+      }
+    },
+    "i_group_dev_quintiles": [
+      0.000786,
+      0.003813,
+      0.011289,
+      0.030603
+    ]
+  },
+  "unijev9b": {
+    "n_dev_all_rows": 264,
+    "n_dev_t_rows": 180,
+    "r5_interface_checks": {
+      "max_marked_vs_unmarked_l1": 0.522457,
+      "mean_marked_vs_unmarked_l1": 0.09274,
+      "max_feature_isolation_diff": 0.0,
+      "zero_token_spans": 0
+    },
+    "v4_dev_t_mean_groups_dropped": 0.894444,
+    "v4_dev_t_acc": 0.6167,
+    "v4_dev_t_nll": 0.95414,
+    "v4_dev_t_brier": 0.45956,
+    "calibrated_thresholds": {
+      "ig_df": {
+        "tau_locked": 0.0035952238866317813,
+        "dev_target_v4_mean_groups": 0.894444,
+        "dev_matched_mean_groups": 0.894444,
+        "dev_budget_abs_err": 0.0
+      },
+      "I_group": {
+        "tau_locked": 0.024376495959595745,
+        "dev_target_v4_mean_groups": 0.894444,
+        "dev_matched_mean_groups": 0.894444,
+        "dev_budget_abs_err": 0.0
+      },
+      "D_folded": {
+        "tau_locked": 0.3037258326130184,
+        "dev_target_v4_mean_groups": 0.894444,
+        "dev_matched_mean_groups": 0.894444,
+        "dev_budget_abs_err": 0.0
+      }
+    },
+    "i_group_dev_quintiles": [
+      6.7e-05,
+      0.00034,
+      0.0015,
+      0.007229
+    ]
+  }
+}
