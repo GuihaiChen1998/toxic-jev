@@ -1,0 +1,5 @@
+model,metric,n_complete_videos,mean,ci95_lo,ci95_hi,p_raw,p_holm,positive_eligible,cell_LT,cell_LF,cell_ST,cell_SF
+unijev9b,joint_minus_max_single_JS,49,0.32433,0.278976,0.371847,0.0001,0.0004,False,0.20417,0.425,0.21844,0.44971
+unijev9b,log_v4_minus_log_KO,49,0.14083,-0.026517,0.302559,0.088891,0.177782,False,-0.29085,0.61878,-0.3382,0.57359
+omnijev4b,joint_minus_max_single_JS,49,0.382717,0.327338,0.436316,0.0001,0.0004,False,0.26798,0.47679,0.27184,0.51426
+omnijev4b,log_v4_minus_log_KO,49,-0.093057,-0.724995,0.658412,0.79632,0.79632,False,-0.04738,0.23185,-0.02333,-0.53337

@@ -1,0 +1,6 @@
+{
+  "verifier_model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "n_bundles": 232,
+  "n_pairs": 3480,
+  "elapsed_sec": 286.74
+}

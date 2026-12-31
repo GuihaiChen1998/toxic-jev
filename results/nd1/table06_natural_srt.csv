@@ -1,0 +1,3 @@
+model,n_total,n_eligible,n_ineligible,any_repeat_text_cluster_rate,exact_dup_text_rate,non_exact_near_dup_rate,all_acc_full,all_acc_v4,all_acc_ko,all_acc_dm,all_fixed,all_broken,v4_any_drop_rate,n_repeat_subset,rep_acc_full,rep_acc_v4,rep_acc_ko,rep_acc_dm
+unijev9b,120,120,0,0.0667,0.05,0.025,0.5333,0.5333,0.525,0.5333,4,4,0.4083,8,0.5,0.5,0.5,0.625
+omnijev4b,120,120,0,0.0667,0.05,0.025,0.4667,0.4583,0.4833,0.4417,5,6,0.4333,8,0.375,0.375,0.5,0.25

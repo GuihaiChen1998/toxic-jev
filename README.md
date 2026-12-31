@@ -13,7 +13,25 @@ Research artifact, code, checkpoints, datasets, paper source, and experimental r
 
 ---
 
-## 🏁 Latest (Authoritative Final Freeze): Stage 3 Final Freeze v2.0-Lite (Plan A)
+## 🧪 Latest (ND-1 Final Supplement): Near-Duplicate Evidence Attribution, Isolation & Generalization Boundaries
+
+> **Complete ND-1 Report (7 Tables + 4 Holm Primary Tests + Natural SRT Audit)**: [**`REPORT_ND1.md`**](./REPORT_ND1.md)  
+> *(Frozen `ND-1` kit `stage_nd1/kit/`, `4,080` scheduled inputs across `UniJev-9B` & `OmniJev-4B`, frozen `v4` heads `tau=0.45`, zero retraining, zero GRPO, zero human annotation. Verified by official kit `check_batch.py results` and `primary.py`: `2,888 ok`, `1,192 ineligible`, `0 failed`.)*
+
+- **Key ND-1 Artifacts (`results/nd1/`)**:
+  - Locked protocol & blind silver-label rewrites: `protocol_nd1.json`, `rewrites_raw.jsonl`, `qc_log.jsonl`, `rewrites_locked.jsonl` (`Qwen2.5-14B-Instruct` generator + `Mistral-7B-Instruct-v0.3` independent blind `Q1/Q2` verifier)
+  - Clustering audit & `S0` semantic grouping (`sub30` A/C): `clusters.jsonl`, `s0_semantic_groups.jsonl`, `s0_meta.json`
+  - Complete predictions & sidecar probes (`4,080` rows): `results_flat.jsonl`, `flat_*.jsonl`, `detail_*.jsonl`, `smoke_*.json`
+  - Primary Holm tests & 7 mandatory tables: `primary_results.json`, `table01_text_quality.csv` through `table07_primary.csv`, `table06_natural_srt.csv`
+- **Headline ND-1 Findings**:
+  - **Collective Masking Generalizes Across All Near-Duplicate Families (`E / L / S / P`)**: Removing all 3 passages shifts decisions far more than the strongest single removal (`M > 0` on `91.4%–100.0%` of questions across both backbones and directions; primary common-set `n=49`: `UniJev-9B` `M = +0.3243 [0.2790, 0.3718]`, `p_Holm = 0.0004`; `OmniJev-4B` `M = +0.3827 [0.3273, 0.4363]`, `p_Holm = 0.0004`; note `positive_eligible = false` solely due to strict silver-label coverage `49 < 96`). Near-equal-length neutral replacement (`<1.2` mean token diff) reproduces the full shift.
+  - **Lexical Clustering Boundary (`Jaccard ≥ 0.65`) & Opposite-Answer Over-Merge (`Batch C`)**: Production `Jaccard ≥ 0.65` recovers `100%` of `E`, `37.1%` of `S`, `12.3%` of `L`, and `3.6%` of `P` (proving it is lexical/syntactic rather than general semantic clustering), and incurs a `35.7%` cross-side false-merge rate on `TTF/FFT`.
+  - **Amortized `v4` vs. Exact/Keep-One Dedup (`Table 04` & `Primary Test 2`)**: On `UniJev-9B` false near-duplicates where `Exact-KO` fails completely, `v4` still recovers `+21.1 pp` (`L`), `+31.4 pp` (`S`), and `+17.1 pp` (`P`) from hidden states—yet symmetrically loses `-10.0 to -27.9 pp` on true near-duplicates, leaving equal-weight `log_v4 - log_KO` non-significant (`UniJev +0.141`, `p_Holm = 0.178`; `OmniJev -0.093`, `p_Holm = 0.796`).
+  - **Natural No-Injection Subtitles (`Batch N`, `120/120` eligible)**: Pure query-Jaccard timestamped SRT retrieval exhibits `6.67%` (`8/120`) natural repeat text clusters (`5.0%` exact, `2.5%` non-exact near-duplicate), with neutral overall accuracy change (`UniJev 53.3% → 53.3%`, `+4/-4`; `OmniJev 46.7% → 45.8%`, `+5/-6`).
+
+---
+
+## 🏁 Prior (v2.0-Lite Final Freeze): Stage 3 Final Freeze v2.0-Lite (Plan A)
 
 > **Start here for the complete Final Freeze v2.0-Lite evaluation & honest claim-narrowing audit**: [**`REPORT_V2_FINAL.md`**](./REPORT_V2_FINAL.md)  
 > *(Supersedes prior exploratory Stage 3 drafts for manuscript claims. All Confirm-120 results are explicitly labeled as **post-hoc extended validation**; human annotations `R6/R7` were skipped per user instruction and are NEVER fabricated.)*

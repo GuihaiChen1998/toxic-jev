@@ -248,6 +248,7 @@ def main() -> None:
     ap.add_argument("--subtitle_dir", type=str, required=True)
     ap.add_argument("--workdir", type=str, required=True)
     ap.add_argument("--smoke_only", action="store_true")
+    ap.add_argument("--only_batches", type=str, default="", help="Optional comma-separated batches e.g. R,N")
     args = ap.parse_args()
 
     consumer = args.consumer
@@ -259,9 +260,14 @@ def main() -> None:
     all_jobs = [json.loads(l) for l in (KIT_DIR / "jobs.jsonl").read_text().splitlines() if l.strip()]
     my_jobs = [j for j in all_jobs if j["model"] == consumer]
     assert len(my_jobs) == 2040, f"Expected 2040 jobs for {consumer}, got {len(my_jobs)}"
+    allowed_batches = {b.strip() for b in args.only_batches.split(",") if b.strip()} if args.only_batches else None
+    if allowed_batches:
+        my_jobs = [j for j in my_jobs if j["batch"] in allowed_batches]
+        print(f"[ND-1 Eval {consumer}] Filtered to batches={sorted(allowed_batches)}: {len(my_jobs)} jobs", flush=True)
 
     keys = {r["qid"]: r for r in (json.loads(l) for l in (KIT_DIR / "audit_only_keys.jsonl").read_text().splitlines() if l.strip())}
-    rewrites = {r["text_id"]: r for r in (json.loads(l) for l in (OUT_DIR / "rewrites_locked.jsonl").read_text().splitlines() if l.strip())}
+    rw_path = OUT_DIR / "rewrites_locked.jsonl"
+    rewrites = {r["text_id"]: r for r in (json.loads(l) for l in rw_path.read_text().splitlines() if l.strip())} if rw_path.is_file() else {}
     confirm = json.loads((REPO_ROOT / "data/batch_c_confirm_120.json").read_text())
     q_by_qid = {it["question_id"]: it for it in confirm}
 
@@ -304,8 +310,13 @@ def main() -> None:
     print(f"[ND-1 Eval {consumer}] Resuming: {len(done_ids)}/2040 jobs already done", flush=True)
 
     policy, mask_idxs = _load_policy_ckpt(Path(args.policy_ckpt), device)
-    run_arch_a, run_unmarked, backbone_obj = load_backbone_runner(consumer, Path(args.model_workdir), decode_cache_size=512)
-    tokenizer = getattr(backbone_obj, "tokenizer", None) or getattr(getattr(backbone_obj, "processor", None), "tokenizer", None)
+    run_arch_a, run_unmarked, _clear_media_cache = load_backbone_runner(consumer, Path(args.model_workdir), decode_cache_size=512)
+    try:
+        from transformers import AutoTokenizer
+        tok_repo = "Qwen/Qwen3.5-9B" if consumer == "unijev9b" else "Qwen/Qwen3.5-4B"
+        tokenizer = AutoTokenizer.from_pretrained(tok_repo, use_fast=True)
+    except Exception:
+        tokenizer = None
 
     workdir = Path(args.workdir).resolve()
     seg_root = workdir / f"nd1_segs_{consumer}"
@@ -350,7 +361,7 @@ def main() -> None:
                     if q_idx in smoke_indices:
                         smoke_hits += 1
                     return sub_cache[key]
-                p = _norm4(run_unmarked(it["question"], opts_cur, segs_in, tag))
+                p = _norm4(run_unmarked(segs_in, it["question"], list(opts_cur), tag))
                 sub_cache[key] = p
                 total_gpu_fwds += 1
                 v_fwds += 1
@@ -367,7 +378,7 @@ def main() -> None:
                     if q_idx in smoke_indices:
                         smoke_hits += 1
                     return single_cache[key]
-                p = _norm4(run_unmarked(it["question"], opts_cur, [seg_one], tag))
+                p = _norm4(run_unmarked([seg_one], it["question"], list(opts_cur), tag))
                 single_cache[key] = p
                 total_gpu_fwds += 1
                 v_fwds += 1
@@ -399,7 +410,7 @@ def main() -> None:
                 opts_cur = build_options_from_perm(it["options"], opt_perm)
 
                 segs_pre, extra_meta = build_nd1_preperm_segments(
-                    job, base_clean_8, extra_jpg, krow, it, rewrites, srt_p=srt_p, seed=20261230
+                    job, base_clean_8, extra_jpg, krow, it, rewrites, srt_path=srt_p, seed=20261230
                 )
                 segs_perm = [segs_pre[orig_i] for orig_i in perm]
                 clusters = infer_visible_clusters(segs_perm, jaccard_thresh=0.65, hash_thresh=6, strip_prefix=True)
@@ -408,7 +419,15 @@ def main() -> None:
 
                 # 1. Full unmarked + single-pass Arch-A marked -> v4 policy
                 p_full = _cu(segs_perm, opts_cur, f"{jid}_full")
-                ent = run_arch_a(it["question"], opts_cur, segs_perm, clusters, f"{jid}_archA")
+                arch_a = run_arch_a(segs_perm, it["question"], list(opts_cur), f"{jid}_archA")
+                ent = {
+                    "num_segments": len(segs_perm),
+                    "num_clusters": len(set(clusters)),
+                    "clusters": clusters,
+                    "modalities": modalities,
+                    "full_probs": p_full,
+                    **arch_a,
+                }
                 total_gpu_fwds += 1
                 v_fwds += 1
                 if q_idx in smoke_indices:
@@ -491,16 +510,16 @@ def main() -> None:
                             mset = set(mems)
                             p_lco[cid] = _eval_mask(segs_perm, [1 if i in mset else 0 for i in range(12)], opts_cur, p_full, f"{jid}_lco_{cid}")
 
-                    sig = compute_v2_static_signals(p_full, p_single, p_loo, p_lco, clusters)
+                    sig = compute_v2_static_signals(p_full, p_loo, p_lco, p_single, clusters)
                     k_g = int(v4_exec["n_groups_dropped"])
 
                     # Native static filter (V2 thresholds & fallback)
-                    v5_exec = apply_native_v5_executor(sig["item"]["v5_native_rounded"], clusters, TAU_V5_NATIVE[consumer])
+                    v5_exec = apply_native_v5_executor(sig["item"]["v5_native_rounded"], TAU_V5_NATIVE[consumer])
                     p_out["static"] = _eval_mask(segs_perm, v5_exec["iso"], opts_cur, p_full, f"{jid}_stat")
 
                     # Equal-cluster-budget ii_df, ig_df, random_g (seed 11)
-                    ii_iso = apply_topk_groups(sig["group"]["ii_df"], clusters, k_g)["iso"]
-                    ig_iso = apply_topk_groups(sig["group"]["ig_df"], clusters, k_g)["iso"]
+                    ii_iso = apply_topk_groups(sig["group"]["ii_df"], clusters, k_g)
+                    ig_iso = apply_topk_groups(sig["group"]["ig_df"], clusters, k_g)
                     rg_iso = _select_random_groups(clusters, k_g, seed=11)
                     p_out["ii_df"] = _eval_mask(segs_perm, ii_iso, opts_cur, p_full, f"{jid}_iidf")
                     p_out["ig_df"] = _eval_mask(segs_perm, ig_iso, opts_cur, p_full, f"{jid}_igdf")
@@ -620,8 +639,8 @@ def main() -> None:
                 flush=True,
             )
 
-            # Record Step 04 Smoke report right after the 6th smoke video finishes!
-            if not smoke_recorded and v_pos + 1 == len(smoke_indices):
+            # Record Step 04 Smoke report right after the 6th smoke video finishes (full queue only)!
+            if not allowed_batches and not smoke_recorded and v_pos + 1 == len(smoke_indices):
                 peak_mb = round(torch.cuda.max_memory_allocated() / (1024 ** 2), 1) if torch.cuda.is_available() else 0.0
                 smoke_info = {
                     "consumer": consumer,

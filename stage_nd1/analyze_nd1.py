@@ -24,6 +24,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "stage_m1"))
 sys.path.insert(0, str(REPO_ROOT / "stage_0"))
 sys.path.insert(0, str(REPO_ROOT / "stage_nd1"))
 
@@ -492,7 +493,9 @@ def main() -> None:
             pred_match.append(int(_pred(r["p"]["v4"]) == _pred(vr["probs"]["v4"])))
             v2_drop = [i for i, m in enumerate(vr["v4_iso"]) if m == 1]
             drop_match.append(int(sorted(r["drop"]) == sorted(v2_drop)))
-            cl_match.append(int(r["clusters"] == vr["clusters"]))
+            v2_cl = vr.get("clusters") or vr.get("clusters_visible")
+            if v2_cl is not None:
+                cl_match.append(int(r["clusters"] == v2_cl))
         t06_rows.append({
             "section": "R_drift_vs_V2", "model": model, "n_pairs": len(l1_full),
             "mean_full_L1": round(_nanmean(l1_full), 6),
@@ -594,7 +597,7 @@ def main() -> None:
         "## Table 07 — Four Pre-Registered Holm-Corrected Primary Tests (`primary.py`, Seed `20270103`, `B=10,000`)",
         "",
         f"- **Complete common videos (`LT/LF/ST/SF`, both backbones)**: **`{prim['n_complete']} / 120`** (pre-registered coverage threshold: `>= 96`).",
-        f"- **Excluded QIDs ({len(prim['excluded'])})**: `{prim['excluded']}`",
+        f"- **Missing / Excluded QIDs ({len(prim['missing_ids'])})**: `{prim['missing_ids']}`",
         "",
         "| Model | Primary Endpoint | $n_{\\text{vid}}$ | Mean | 95% Video-Paired CI | $p_{\\text{raw}}$ | $p_{\\text{Holm}}$ | Positive Eligible | `LT` | `LF` | `ST` | `SF` |",
         "|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|",

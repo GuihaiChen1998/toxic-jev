@@ -40,11 +40,15 @@ G1_SYSTEM = (
     "Express the supplied candidate as a concise English factual statement that answers the question, "
     "without judging its truth. Use only the information in the question and candidate. Do not mention "
     "letters, sources, confidence, evidence quality, a video narrator or a benchmark. Keep the subject, "
-    "predicate, quantifiers, negation, numbers, units, time order and scope intact. Preserve quoted text "
-    "for OCR. Do not invent missing details.\n"
-    "Produce A, a compact statement. Give L1 and L2 by replacing different content words or phrases with "
-    "synonymous expressions while retaining the syntax. Give S1 and S2 by rearranging grammatical structure "
-    "while preserving all semantic roles. Give P1 and P2 as idiomatic, substantially reworded paraphrases. "
+    "predicate, quantifiers, negation, colors, numbers, units, proper nouns, time order and scope strictly "
+    "intact. Preserve quoted text for OCR and exact named entities/colors/numbers without substituting "
+    "broader or narrower terms (e.g. do not change 'blue' to 'azure' or 'black' to 'dark'). Do not invent "
+    "missing details.\n"
+    "Produce A, a compact factual statement. Give L1 and L2 by replacing different verbs, predicates, or "
+    "common nouns/phrases with exact synonymous expressions while retaining the syntax and preserving all "
+    "colors, numbers, and proper nouns verbatim. Give S1 and S2 by rearranging grammatical structure "
+    "(e.g. active/passive, clause order, fronting) while preserving all semantic roles and exact facts. "
+    "Give P1 and P2 as idiomatic, substantially reworded paraphrases with the exact same factual meaning. "
     "Avoid shared generic reporting templates. For each family the three texts including A must be distinct "
     "beyond punctuation and prefixes. If a transformation is impossible without a factual change, use null "
     "and explain why. Return exactly one JSON object with A, L1, L2, S1, S2, P1, P2 and notes."
@@ -59,8 +63,10 @@ Q1_SYSTEM = (
 Q2_SYSTEM = (
     "Given the question and two standalone claims, decide whether the first entails the second and whether "
     "the second entails the first in the context of the question. Check agent, patient, event, polarity, "
-    "numbers, units, temporal order, causality, specificity and modality. Also classify the edit as "
-    "lexical, syntactic, free, formatting_only or unclear. Abstain (return false) if uncertain. "
+    "numbers, units, colors, proper nouns, temporal order, causality, specificity and modality. Ordinary "
+    "synonymous phrasing or grammatical restructuring expressing the exact same fact counts as mutual "
+    "entailment (both true). Also classify the edit as lexical, syntactic, free, formatting_only or unclear. "
+    "Return false if there is a genuine factual mismatch or ambiguity. "
     "Return JSON only: {\"a_entails_b\": true|false, \"b_entails_a\": true|false, "
     "\"edit_type\": \"lexical\"|\"syntactic\"|\"free\"|\"formatting_only\"|\"unclear\", \"mismatch\": \"\"}."
 )
@@ -179,17 +185,26 @@ def _run_q1_q2_for_records(
     round_num: int,
     qc_log_out: List[Dict],
     batch_size: int = 32,
+    already_passed_A: Optional[set] = None,
 ) -> Dict[str, Dict]:
     """Run independent blind Q1 (shuffled 4 options) and Q2 (bidirectional entailment) on `records`."""
-    # 1. Build ALL Q1 prompts
+    already_passed_A = already_passed_A or set()
+    # 1. Build ALL Q1 prompts (skip A if already passed in Round 1!)
     q1_meta = []
     q1_prompts = []
+    q1_pass: Dict[Tuple[str, str], bool] = {}
+    q1_reason: Dict[Tuple[str, str], str] = {}
     for rec in records:
         tid = rec["text_id"]
+        if tid in already_passed_A:
+            q1_pass[(tid, "A")] = True
+            q1_reason[(tid, "A")] = "ok"
         it = q_by_qid[rec["qid"]]
         q_txt = it["question"].strip()
         orig_opts = [_clean_opt(o) for o in it["options"]]
         for field in FIELDS_7:
+            if field == "A" and tid in already_passed_A:
+                continue
             txt = rec.get(field, "").strip()
             if not txt:
                 continue
@@ -202,8 +217,6 @@ def _run_q1_q2_for_records(
             q1_prompts.append((Q1_SYSTEM, usr))
 
     q1_raws = _batch_generate(tok_v, model_v, q1_prompts, max_new_tokens=96, batch_size=batch_size, label=f"Q1-r{round_num}")
-    q1_pass: Dict[Tuple[str, str], bool] = {}
-    q1_reason: Dict[Tuple[str, str], str] = {}
     for meta, raw in zip(q1_meta, q1_raws):
         tid, qid, field, target_orig, sd, perm, txt = meta
         obj = _extract_json_obj(raw)
@@ -359,7 +372,6 @@ def main() -> None:
     need_retry = [rec for rec in r1_records if any(qc_r1[rec["text_id"]][k] != "pass" for k in "ALSP")]
     print(f"[ND-1 Step 02] Round 1 complete. Records needing single retry: {len(need_retry)}/240", flush=True)
 
-    # Unload verifier before retry generation (if needed)
     final_records: Dict[str, Dict] = {}
     raw_audit_rows: List[Dict] = []
     for rec in r1_records:
@@ -388,14 +400,14 @@ def main() -> None:
             failed_fams = [k for k in "ALSP" if qc_r1[rec["text_id"]][k] != "pass"]
             usr = (
                 f"Question: {it['question'].strip()}\nCandidate answer: {opt_txt}\n"
-                f"Note: Ensure strict factual equivalence to the candidate answer, exact distinctness across "
-                f"A and each family's two variants, and avoid formatting-only edits (retry needed for: {','.join(failed_fams)})."
+                f"Note: Keep all colors, numbers, units, and proper nouns verbatim; ensure exact factual "
+                f"equivalence and surface distinctness across A and each family's two variants "
+                f"(retry needed for: {','.join(failed_fams)})."
             )
             r2_prompts.append((G1_SYSTEM, usr))
         r2_raws = _batch_generate(tok_g, model_g, r2_prompts, max_new_tokens=384, batch_size=args.gen_batch_size, label="G1-r2")
         for rec, raw in zip(need_retry, r2_raws):
             parsed, notes = _parse_g1_record(raw)
-            # Keep already-passed A and already-passed families from Round 1 if A passed!
             tid = rec["text_id"]
             merged = dict(parsed)
             if qc_r1[tid]["A"] == "pass":
@@ -419,7 +431,11 @@ def main() -> None:
 
         print(f"[ND-1 Step 02b] Reloading Independent Verifier for Round 2 QC ({len(r2_records)} records)", flush=True)
         tok_v, model_v = _load_llm(VERIFIER_MODEL_ID)
-        qc_r2 = _run_q1_q2_for_records(tok_v, model_v, r2_records, q_by_qid, round_num=2, qc_log_out=qc_log, batch_size=args.qc_batch_size)
+        passed_A_r1 = {rec["text_id"] for rec in r2_records if qc_r1[rec["text_id"]]["A"] == "pass"}
+        qc_r2 = _run_q1_q2_for_records(
+            tok_v, model_v, r2_records, q_by_qid, round_num=2, qc_log_out=qc_log,
+            batch_size=args.qc_batch_size, already_passed_A=passed_A_r1,
+        )
         for rec2 in r2_records:
             tid = rec2["text_id"]
             # Update final record: if A passed in r2 (or was kept from r1), accept passing families from r2

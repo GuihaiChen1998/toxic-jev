@@ -1,0 +1,19 @@
+{
+  "consumer": "omnijev4b",
+  "smoke_indices": [
+    0,
+    3,
+    4,
+    6,
+    7,
+    8
+  ],
+  "smoke_jobs_completed": 148,
+  "smoke_gpu_forwards": 1343,
+  "smoke_cache_hits": 1017,
+  "smoke_cache_hit_rate": 0.4309,
+  "smoke_elapsed_sec": 440.54,
+  "peak_vram_mb": 9704.8,
+  "flat_bytes": 227443,
+  "detail_bytes": 469338
+}
