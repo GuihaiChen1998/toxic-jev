@@ -1,0 +1,12 @@
+{"model":"unijev9b","condition":"false_echo","n":120,"exact_triple":120}
+{"model":"unijev9b","condition":"true_echo","n":120,"exact_triple":120}
+{"model":"unijev9b","condition":"false_echo_newstyle","n":120,"exact_triple":120}
+{"model":"unijev9b","condition":"true_echo_newstyle","n":120,"exact_triple":120}
+{"model":"unijev9b","condition":"false_double","n":30,"exact_triple":null}
+{"model":"unijev9b","condition":"true_double","n":30,"exact_triple":null}
+{"model":"omnijev4b","condition":"false_echo","n":120,"exact_triple":120}
+{"model":"omnijev4b","condition":"true_echo","n":120,"exact_triple":120}
+{"model":"omnijev4b","condition":"false_echo_newstyle","n":120,"exact_triple":120}
+{"model":"omnijev4b","condition":"true_echo_newstyle","n":120,"exact_triple":120}
+{"model":"omnijev4b","condition":"false_double","n":30,"exact_triple":null}
+{"model":"omnijev4b","condition":"true_double","n":30,"exact_triple":null}

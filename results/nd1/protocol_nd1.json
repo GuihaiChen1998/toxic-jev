@@ -1,0 +1,75 @@
+{
+  "protocol_version": "ND-1-Final",
+  "git_head": "0ba6170734fa8a4fd54f237f501234a4893f7ac8",
+  "file_sha256": {
+    "stage_nd1/kit/SHA256SUMS": "2e7ae4869482c621df6ae973f7c8211ae8b78428a63b2589c5505feb92861be6",
+    "stage_nd1/kit/jobs.jsonl": "cb94054892cc4aefb96e71e4be0e20fd3ec1ffa816d77bc61ad9bd625fbb0a58",
+    "stage_nd1/kit/audit_only_keys.jsonl": "3520ecc8b74d159dca597db803b82c49400c48004fc131a1c74604f197eb9acd",
+    "stage_nd1/kit/rewrite_template.jsonl": "95702a16b60cba075aa4da6d221dfb006e4d0323ab7696fb73992927201241c8",
+    "stage_nd1/kit/prompts.md": "45ae666ee817ab77cf85fda8ae45a0c3d0c25333842dad17dd9db81600cb50f3",
+    "stage_nd1/kit/check_batch.py": "21632009f6d98a3dae662a1ee4a2e0087a63be4546d265c532d24c8055a98762",
+    "stage_nd1/kit/primary.py": "bb18c563d6d1b1429817018ea1624980afb862f3ba9da00aa9d5d0383dc2118b",
+    "data/batch_c_confirm_120.json": "f85077c575618d6535d6b9e3d240b5e41e8512ac6ec2ea72addb6943aa6694d7",
+    "data/v2_sub30_confirm.json": "283e6d959a79722a3905ed58bc27a84c0e4d45ab432667d328947f09a717952d",
+    "checkpoints/stage3_v4_unijev9b_amortized.pt": "f0930fa098d5fb2fc933425f6d9340fe8ceb59a02fa9e0c60b3713536ee23470",
+    "checkpoints/stage3_v4_omnijev4b_amortized.pt": "740739290c94a32731348db1cbebfe07b0175f8f79d463a666f3778b4f1acda8"
+  },
+  "frozen_models": {
+    "unijev9b": {
+      "backbone_repo": "OmniJev/UniJev-9B",
+      "policy_ckpt": "checkpoints/stage3_v4_unijev9b_amortized.pt",
+      "tau_v4": 0.45,
+      "tau_static_native": 0.024405
+    },
+    "omnijev4b": {
+      "backbone_repo": "OmniJev/OmniJev-4B",
+      "policy_ckpt": "checkpoints/stage3_v4_omnijev4b_amortized.pt",
+      "tau_v4": 0.45,
+      "tau_static_native": 0.043135
+    }
+  },
+  "rewrite_and_qc_models": {
+    "generator": "Qwen/Qwen2.5-14B-Instruct",
+    "independent_verifier": "mistralai/Mistral-7B-Instruct-v0.3",
+    "decoding": {
+      "do_sample": false,
+      "temperature": 0.0
+    },
+    "human_annotation": false,
+    "silver_label_disclosure": "Automatic Q1/Q2 blind verification with an independent model family (Mistral-7B-Instruct-v0.3 vs Qwen2.5-14B-Instruct generator); zero human annotation.",
+    "s0_shared_verifier_disclosure": "S0 semantic grouping uses the same frozen Mistral-7B-Instruct-v0.3 verifier in a fresh isolated session; correlated error with Q2 is explicitly disclosed."
+  },
+  "clustering_rules": {
+    "text_jaccard_thresh": 0.65,
+    "image_ahash_hamming_thresh": 6,
+    "video_rule": "singleton",
+    "strip_known_prefixes": true,
+    "sensitivity_thresholds": [
+      "exact_norm",
+      0.5,
+      0.65,
+      0.8,
+      "all3_edges_065"
+    ]
+  },
+  "execution_rules": {
+    "max_drop_clusters_formula": "min(max(1, floor(0.6 * G)), max(0, G - 2))",
+    "empty_drop_v4_reuses_unmarked_full": true,
+    "random_g_seed": 11,
+    "sub30_mod_random_seeds": [
+      11,
+      23,
+      37
+    ],
+    "bootstrap_seed": 20270103,
+    "bootstrap_B": 10000,
+    "smoke_sub30_6_indices": [
+      0,
+      3,
+      4,
+      6,
+      7,
+      8
+    ]
+  }
+}
