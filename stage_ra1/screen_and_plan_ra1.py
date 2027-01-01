@@ -162,7 +162,10 @@ def main() -> None:
         c120_cm_p = REPO_ROOT / "data/batch_c_confirm_video_chunk_map.json"
         if c120_cm_p.is_file():
             c120_cm = json.loads(c120_cm_p.read_text())
-            for ch, mems in c120_cm.items():
+            c120_chunks = c120_cm.get("chunks", c120_cm)
+            for ch, mems in c120_chunks.items():
+                if not isinstance(mems, list):
+                    continue
                 for m in mems:
                     stem = Path(m["filename"]).stem
                     if stem in all_needed_vids:
