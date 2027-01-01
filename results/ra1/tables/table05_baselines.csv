@@ -1,0 +1,33 @@
+model,view,method,role,feasible_n,top1_stable_R_rate_feas,ep_pair_stable_rate_feas,mean_st_R_feas,mean_st_D_feas,queries_mean_all
+unijev9b,M6,"Random-1 (expectation, D=E)",simple_display,3,0.1667,NA,1.0,6.0,0.0
+unijev9b,M6,Earliest-1 (D=E),simple_display,3,0.0,NA,1.0,6.0,0.0
+unijev9b,M6,LOO,single_del_score,3,0.6667,1.0,1.333,3.0,6.0
+unijev9b,M6,Visible-LCO,cluster_del_score,3,0.6667,1.0,1.333,3.0,6.0
+unijev9b,M6,Shapley,offline_full_cube,3,0.6667,1.0,1.333,2.333,63.0
+unijev9b,M6,Ridge,offline_full_cube,3,0.6667,1.0,1.333,2.333,63.0
+unijev9b,M6,Greedy-Shrink (stable),heuristic_stable,3,NA,1.0,1.333,2.333,13.8
+unijev9b,M6,Adaptive Exact Search (Ours),exact_optimal,3,NA,1.0,1.333,2.0,16.0
+unijev9b,T6,"Random-1 (expectation, D=E)",simple_display,2,0.0833,NA,1.0,6.0,0.0
+unijev9b,T6,Earliest-1 (D=E),simple_display,2,0.0,NA,1.0,6.0,0.0
+unijev9b,T6,LOO,single_del_score,2,0.5,0.5,2.5,2.5,6.0
+unijev9b,T6,Visible-LCO,cluster_del_score,2,0.5,0.5,2.5,2.5,6.0
+unijev9b,T6,Shapley,offline_full_cube,2,0.5,0.5,2.5,2.5,63.0
+unijev9b,T6,Ridge,offline_full_cube,2,0.5,0.5,2.5,2.5,63.0
+unijev9b,T6,Greedy-Shrink (stable),heuristic_stable,2,NA,1.0,1.5,3.0,9.7
+unijev9b,T6,Adaptive Exact Search (Ours),exact_optimal,2,NA,1.0,1.5,2.5,10.7
+omnijev4b,M6,"Random-1 (expectation, D=E)",simple_display,4,0.0417,NA,1.0,6.0,0.0
+omnijev4b,M6,Earliest-1 (D=E),simple_display,4,0.0,NA,1.0,6.0,0.0
+omnijev4b,M6,LOO,single_del_score,4,0.25,0.5,4.0,5.0,6.0
+omnijev4b,M6,Visible-LCO,cluster_del_score,4,0.25,0.5,4.0,5.0,6.0
+omnijev4b,M6,Shapley,offline_full_cube,4,0.25,0.5,4.0,5.0,63.0
+omnijev4b,M6,Ridge,offline_full_cube,4,0.25,0.5,4.0,5.0,63.0
+omnijev4b,M6,Greedy-Shrink (stable),heuristic_stable,4,NA,1.0,3.75,4.25,7.7
+omnijev4b,M6,Adaptive Exact Search (Ours),exact_optimal,4,NA,1.0,3.75,4.25,15.7
+omnijev4b,T6,"Random-1 (expectation, D=E)",simple_display,5,0.2667,NA,1.0,6.0,0.0
+omnijev4b,T6,Earliest-1 (D=E),simple_display,5,0.2,NA,1.0,6.0,0.0
+omnijev4b,T6,LOO,single_del_score,5,0.6,0.6,1.8,3.4,6.0
+omnijev4b,T6,Visible-LCO,cluster_del_score,5,0.6,0.6,1.8,3.4,6.0
+omnijev4b,T6,Shapley,offline_full_cube,5,0.6,0.6,1.8,3.4,63.0
+omnijev4b,T6,Ridge,offline_full_cube,5,0.6,0.6,2.0,3.4,63.0
+omnijev4b,T6,Greedy-Shrink (stable),heuristic_stable,5,NA,1.0,1.8,3.4,19.8
+omnijev4b,T6,Adaptive Exact Search (Ours),exact_optimal,5,NA,1.0,1.8,3.4,22.8

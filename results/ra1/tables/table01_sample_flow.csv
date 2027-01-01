@@ -1,0 +1,3 @@
+model,candidates,prior_clear,media_ok,srt6_ok,fits_both,eligible,selected,scheduled_calls,ok_calls,failed_calls,total_attempts,uniform_outputs,top1_ties,median_ms,p95_ms,peak_vram_mb,elapsed_min,mean_srt_zero_match_rate
+unijev9b,62,62,62,10,10,10,10,5248,5248,0,5248,0,0,616.12,808.11,16785.4,51.45,0.1
+omnijev4b,62,62,62,10,10,10,10,5248,5248,0,5248,0,1,295.33,353.63,9642.6,27.79,0.1

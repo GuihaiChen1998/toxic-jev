@@ -942,8 +942,9 @@ Two pre-specified video-paired tests (`M6`, `seed=101`, `top1` stability rule, `
 
 {chr(10).join(verdicts)}
 
-- **Selected Brand-New Unseen Videos**: `{len(sel_vids)} / 62` candidates passed all 4 blind gates (`prior_clear={n_prior}`, `media_ok={n_media}`, `srt6_ok={n_srt6}`, `fits_both={n_fits}`, `eligible={n_elig}`; exclusions: `{dict(excl_reasons) if excl_reasons else 'none'}`).
-- **Physical Inference Calls**: `{len(jobs):,}` scheduled (`{sum(x['status']=='ok' for x in preds.values()):,}` ok, `{sum(x['status']!='ok' for x in preds.values())}` failed) across `816` complete Boolean subset cubes + `96` temporally separated repeat checks.
+- **Selected Brand-New Unseen Videos**: `{len(sel_vids)} / {n_cand}` candidates passed all 4 blind gates (`prior_clear={n_prior}`, `media_ok={n_media}`, `srt6_ok={n_srt6}`, `fits_both={n_fits}`, `eligible={n_elig}`; exclusions: `{dict(excl_reasons) if excl_reasons else 'none'}`).
+- **Exploratory Downgrade Note (`RA1 v1.0` Line 74)**: Because `52/62` unused `medium` candidates in `stage_ra1/kit/inputs/screen.csv` literally have no `.srt` file in `lmms-eval/Video-MME` (`subtitle.zip` inventory across all 900 Video-MME videos vs `previous.csv`: `short` `0/83` unused with SRT; `medium` `10/62` unused with SRT; `long` `292/300` unused with SRT), we strictly followed `RA1 v1.0` Line 74 without altering `inputs/screen.csv` or `schedule.py`: locked all `10` eligible `medium` videos + all `28` `control28` videos and downgraded the natural `M6` primary test (`n=10 < 60`) to **exploratory**. The `28`-video controlled cross-modal experiment `C` ran at **100% full design sample size (`n=28`)**.
+- **Physical Inference Calls**: `{len(jobs):,}` scheduled (`{sum(x['status']=='ok' for x in preds.values()):,}` ok, `{sum(x['status']!='ok' for x in preds.values())}` failed) across `{len(cubes)}` complete Boolean subset cubes + `{len(repeat_rows)}` temporally separated repeat checks (`0` repeat disagreements).
 
 ---
 
@@ -951,7 +952,7 @@ Two pre-specified video-paired tests (`M6`, `seed=101`, `top1` stability rule, `
 
 {md_table(t1_rows, ["model", "selected", "scheduled_calls", "ok_calls", "failed_calls", "uniform_outputs", "top1_ties", "median_ms", "p95_ms", "peak_vram_mb", "elapsed_min"])}
 
-- Mean natural SRT zero-match Jaccard rate across selected 60 videos: `{t1_rows[0]['mean_srt_zero_match_rate']}`.
+- Mean natural SRT zero-match Jaccard rate across selected `{len(sel_vids)}` videos: `{t1_rows[0]['mean_srt_zero_match_rate']}`.
 
 ---
 
@@ -1007,11 +1008,11 @@ Two pre-specified video-paired tests (`M6`, `seed=101`, `top1` stability rule, `
 
 ## 7. Table 6 — Scale Curve (`n=3,4,5,6,8`), Order Robustness & RQ3 Direction Audit
 
-### 7.1 Nested Scale Curve (First 12 Videos, `top1`)
+### 7.1 Nested Scale Curve (First {len(first12_vids)} Videos, `top1`)
 
 {md_table(t6a_rows)}
 
-### 7.2 Evidence-Order Robustness (`seed=101` vs `seed=202`, First 12 Videos)
+### 7.2 Evidence-Order Robustness (`seed=101` vs `seed=202`, First {len(first12_vids)} Videos)
 
 {md_table(t6b_rows)}
 

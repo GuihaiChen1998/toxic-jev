@@ -1,0 +1,22 @@
+{
+  "consumer": "unijev9b",
+  "backbone_id": "wjnwjnwj/UniJev:cora-9b+Qwen/Qwen3.5-9B",
+  "processor_sig": "unijev_temp=1.000000_bf16_tf32_fla",
+  "hot_opt": {
+    "cuda_available": true,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA A40",
+    "tf32_enabled": true,
+    "has_fla": true,
+    "has_causal_conv1d": false,
+    "causal_conv1d_err": "No module named 'causal_conv1d'",
+    "has_flash_attn": false,
+    "flash_attn_err": "No module named 'flash_attn'"
+  },
+  "total_assigned": 5248,
+  "total_ok": 5248,
+  "run_ok": 5248,
+  "run_fail": 0,
+  "elapsed_min": 51.45,
+  "peak_vram_mb": 16785.4
+}

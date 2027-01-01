@@ -1,0 +1,9 @@
+model,rule,metric,n_videos,aligned_mean,conflict_mean,diff_conflict_minus_aligned,ci95,p_boot_2sided
+unijev9b,top1,nonmonotone_rate,28,0.0179,0.6429,0.625,"[0.4643,0.7857]",0.0001
+unijev9b,top1,ep1_fail_rate_all,28,0.0179,0.4286,0.4107,"[0.2857,0.5357]",0.0001
+unijev9b,top1_drop10,nonmonotone_rate,28,0.0357,0.6964,0.6607,"[0.5000,0.8036]",0.0001
+unijev9b,top1_drop10,ep1_fail_rate_all,28,0.0357,0.5893,0.5536,"[0.4107,0.6964]",0.0001
+omnijev4b,top1,nonmonotone_rate,28,0.0536,0.625,0.5714,"[0.4464,0.6964]",0.0001
+omnijev4b,top1,ep1_fail_rate_all,28,0.0536,0.3571,0.3036,"[0.1607,0.4464]",0.0001
+omnijev4b,top1_drop10,nonmonotone_rate,28,0.0893,0.5536,0.4643,"[0.3036,0.6250]",0.0001
+omnijev4b,top1_drop10,ep1_fail_rate_all,28,0.0714,0.375,0.3036,"[0.1607,0.4464]",0.0002

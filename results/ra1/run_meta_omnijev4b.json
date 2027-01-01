@@ -1,0 +1,22 @@
+{
+  "consumer": "omnijev4b",
+  "backbone_id": "tinnel123/OmniJev:v1.1+Qwen/Qwen3.5-4B",
+  "processor_sig": "omnijev_v1.1_system_one_bf16_tf32_fla",
+  "hot_opt": {
+    "cuda_available": true,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA A40",
+    "tf32_enabled": true,
+    "has_fla": true,
+    "has_causal_conv1d": false,
+    "causal_conv1d_err": "No module named 'causal_conv1d'",
+    "has_flash_attn": false,
+    "flash_attn_err": "No module named 'flash_attn'"
+  },
+  "total_assigned": 5248,
+  "total_ok": 5248,
+  "run_ok": 5248,
+  "run_fail": 0,
+  "elapsed_min": 27.79,
+  "peak_vram_mb": 9642.6
+}

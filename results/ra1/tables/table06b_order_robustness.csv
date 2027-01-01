@@ -1,0 +1,5 @@
+model,view,n_videos,full_top1_agree,feasible_agree,both_feasible,opt_cost_agree_of_both_feas,rep_pair_exact_agree,family_opt_agree,mean_R_jaccard,mean_D_jaccard
+unijev9b,T6,10,8/10,7/10,0,0/0,0/0,0/0,NA,NA
+unijev9b,M6,10,8/10,8/10,2,1/2,1/2,1/2,0.75,0.667
+omnijev4b,T6,10,8/10,8/10,4,2/4,1/4,1/4,0.583,0.646
+omnijev4b,M6,10,8/10,8/10,2,1/2,0/2,0/2,0.55,0.5

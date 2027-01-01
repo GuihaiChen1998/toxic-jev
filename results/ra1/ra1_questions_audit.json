@@ -1,0 +1,1006 @@
+{
+  "natural": {
+    "weOrNMHcDTI": {
+      "video_id": "408",
+      "videoID": "weOrNMHcDTI",
+      "question_id": "408-1",
+      "duration": "medium",
+      "domain": "Film & Television",
+      "sub_category": "Movie & TV Show",
+      "task_type": "Action Reasoning",
+      "question": "Which animal doesn't appear in the video?",
+      "options": [
+        "A. Panda.",
+        "B. Hawk.",
+        "C. lizard.",
+        "D. Snake."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "remapped_options": [
+        "A. Panda.",
+        "B. Hawk.",
+        "C. lizard.",
+        "D. Snake."
+      ],
+      "answer_idx_new": 0
+    },
+    "x8zGsWuu-e0": {
+      "video_id": "546",
+      "videoID": "x8zGsWuu-e0",
+      "question_id": "546-3",
+      "duration": "medium",
+      "domain": "Life Record",
+      "sub_category": "Fashion",
+      "task_type": "Object Reasoning",
+      "question": "What makes Thursday's outfit different from the rest of the year?",
+      "options": [
+        "A. Wear a lot.",
+        "B. No bag.",
+        "C. With sunglasses.",
+        "D. No boots."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "remapped_options": [
+        "A. No boots.",
+        "B. Wear a lot.",
+        "C. With sunglasses.",
+        "D. No bag."
+      ],
+      "answer_idx_new": 3
+    },
+    "edAu5_O4C54": {
+      "video_id": "392",
+      "videoID": "edAu5_O4C54",
+      "question_id": "392-2",
+      "duration": "medium",
+      "domain": "Film & Television",
+      "sub_category": "Animation",
+      "task_type": "Object Reasoning",
+      "question": "Who is the mentor of the Chased black spider-man?",
+      "options": [
+        "A. The spider-man with hang gliders.",
+        "B. The spider-woman with golden hair.",
+        "C. The spider-woman with motorcycle.",
+        "D. The spider-man with a baby."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "remapped_options": [
+        "A. The spider-woman with motorcycle.",
+        "B. The spider-man with hang gliders.",
+        "C. The spider-woman with golden hair.",
+        "D. The spider-man with a baby."
+      ],
+      "answer_idx_new": 3
+    },
+    "PAI-gQ19pbs": {
+      "video_id": "478",
+      "videoID": "PAI-gQ19pbs",
+      "question_id": "478-3",
+      "duration": "medium",
+      "domain": "Sports Competition",
+      "sub_category": "Other Sports",
+      "task_type": "Action Recognition",
+      "question": "As depicted in this video, what happened to the last shot in this baseball game?",
+      "options": [
+        "A. It hits the goalpost and ricochets back onto the field.",
+        "B. It is blocked by the goalkeeper.",
+        "C. It bounces off the referee's head and goes out of bounds.",
+        "D. It goes past the goalkeeper's shoulder and into the net."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. It bounces off the referee's head and goes out of bounds.",
+        "B. It goes past the goalkeeper's shoulder and into the net.",
+        "C. It is blocked by the goalkeeper.",
+        "D. It hits the goalpost and ricochets back onto the field."
+      ],
+      "answer_idx_new": 1
+    },
+    "0ag_Qi5OEd0": {
+      "video_id": "522",
+      "videoID": "0ag_Qi5OEd0",
+      "question_id": "522-1",
+      "duration": "medium",
+      "domain": "Life Record",
+      "sub_category": "Handicraft",
+      "task_type": "Object Recognition",
+      "question": "Which ingredient is not used in the video?",
+      "options": [
+        "A. Flower sticker.",
+        "B. Can lids.",
+        "C. Wool thread.",
+        "D. Glue gun."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "remapped_options": [
+        "A. Glue gun.",
+        "B. Flower sticker.",
+        "C. Wool thread.",
+        "D. Can lids."
+      ],
+      "answer_idx_new": 1
+    },
+    "9XCKnN6o19k": {
+      "video_id": "333",
+      "videoID": "9XCKnN6o19k",
+      "question_id": "333-1",
+      "duration": "medium",
+      "domain": "Knowledge",
+      "sub_category": "Finance & Commerce",
+      "task_type": "Object Reasoning",
+      "question": "What is the role of the woman speaking in a white blouse in the video?",
+      "options": [
+        "A. Journalist.",
+        "B. Employee.",
+        "C. Company Executive.",
+        "D. Counselor."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "remapped_options": [
+        "A. Employee.",
+        "B. Company Executive.",
+        "C. Counselor.",
+        "D. Journalist."
+      ],
+      "answer_idx_new": 2
+    },
+    "UeOy1WKeTRY": {
+      "video_id": "487",
+      "videoID": "UeOy1WKeTRY",
+      "question_id": "487-3",
+      "duration": "medium",
+      "domain": "Artistic Performance",
+      "sub_category": "Stage Play",
+      "task_type": "Spatial Reasoning",
+      "question": "From the staging and setting in the video, what type of ambiance is suggested for the activity?",
+      "options": [
+        "A. Grandiose and theatrical.",
+        "B. Intimate and minimalist.",
+        "C. Casual and impromptu.",
+        "D. Modern and high-tech."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. Casual and impromptu.",
+        "B. Modern and high-tech.",
+        "C. Intimate and minimalist.",
+        "D. Grandiose and theatrical."
+      ],
+      "answer_idx_new": 3
+    },
+    "MaAv2IVzqhM": {
+      "video_id": "346",
+      "videoID": "MaAv2IVzqhM",
+      "question_id": "346-2",
+      "duration": "medium",
+      "domain": "Knowledge",
+      "sub_category": "Astronomy",
+      "task_type": "Spatial Reasoning",
+      "question": "What can be inferred about the location of LIGO Hanford in the video?",
+      "options": [
+        "A. It is located in a remote area, beside a small town.",
+        "B. it is located in an open area, beside a trail.",
+        "C. It is located in a plain area next to some cultivated land.",
+        "D. It cannot be inferred."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "remapped_options": [
+        "A. It is located in a remote area, beside a small town.",
+        "B. it is located in an open area, beside a trail.",
+        "C. It cannot be inferred.",
+        "D. It is located in a plain area next to some cultivated land."
+      ],
+      "answer_idx_new": 1
+    },
+    "2Gg4OQo7-zA": {
+      "video_id": "456",
+      "videoID": "2Gg4OQo7-zA",
+      "question_id": "456-2",
+      "duration": "medium",
+      "domain": "Sports Competition",
+      "sub_category": "Football",
+      "task_type": "Object Recognition",
+      "question": "In Germany vs Argentina, Which player scores the first goal?",
+      "options": [
+        "A. Germany's player number 19.",
+        "B. Germany's player number 9.",
+        "C. Argentina's player number 10.",
+        "D. Argentina's player number 19."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "remapped_options": [
+        "A. Germany's player number 19.",
+        "B. Argentina's player number 19.",
+        "C. Germany's player number 9.",
+        "D. Argentina's player number 10."
+      ],
+      "answer_idx_new": 0
+    },
+    "JwxALozuKfY": {
+      "video_id": "583",
+      "videoID": "JwxALozuKfY",
+      "question_id": "583-1",
+      "duration": "medium",
+      "domain": "Life Record",
+      "sub_category": "Exercise",
+      "task_type": "Action Recognition",
+      "question": "In the first stage of the workout, what training did the male protagonist in the video not undergo?",
+      "options": [
+        "A. Front plank.",
+        "B. Dumbbell pullover.",
+        "C. Weighted russian twist.",
+        "D. Leg raise."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "remapped_options": [
+        "A. Weighted russian twist.",
+        "B. Dumbbell pullover.",
+        "C. Front plank.",
+        "D. Leg raise."
+      ],
+      "answer_idx_new": 1
+    }
+  },
+  "control": {
+    "319-2": {
+      "question_id": "319-2",
+      "videoID": "MrRvX5I8PyY",
+      "question": "Which one is listed top 2 according to the video?",
+      "options": [
+        "A. Wangjing Soho.",
+        "B. London Aquatics Centre.",
+        "C. Messner Mountain Museum.",
+        "D. 600 Collins Street."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "remapped_options": [
+        "A. London Aquatics Centre.",
+        "B. 600 Collins Street.",
+        "C. Wangjing Soho.",
+        "D. Messner Mountain Museum."
+      ],
+      "answer_idx_new": 0
+    },
+    "325-1": {
+      "question_id": "325-1",
+      "videoID": "CxBbw8eT624",
+      "question": "What is the role of Neuralink's first product, Telepathy according to the video?",
+      "options": [
+        "A. Telepathy is designed for communication between users through thought alone without controlling devices.",
+        "B. Telepathy enhances the brain's natural cognitive abilities without external interaction.",
+        "C. Telepathy enhances the brain's natural cognitive abilities without external interaction.",
+        "D. Telepathy allows the user to reach out and control pretty much everything interconnected."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "remapped_options": [
+        "A. Telepathy enhances the brain's natural cognitive abilities without external interaction.",
+        "B. Telepathy is designed for communication between users through thought alone without controlling devices.",
+        "C. Telepathy allows the user to reach out and control pretty much everything interconnected.",
+        "D. Telepathy enhances the brain's natural cognitive abilities without external interaction."
+      ],
+      "answer_idx_new": 2
+    },
+    "329-2": {
+      "question_id": "329-2",
+      "videoID": "3uV8XZcIBbk",
+      "question": "According to the video, how many heart transplants are performed annually, and how many are requested in the U.S. and worldwide?",
+      "options": [
+        "A. 10,000 transplants were performed, 500,000 were requested in the U.S., and 5,000,000 were requested worldwide.",
+        "B. 6,000 transplants were performed, 600,000 were requested in the U.S., and 1,000,000 were requested worldwide.",
+        "C. 20,000 transplants were performed, 200,000 were requested in the U.S., and 2,000,000 were requested worldwide.",
+        "D. 3,000 transplants were performed, 300,000 were requested in the U.S., and 3,000,000 were requested worldwide."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "remapped_options": [
+        "A. 10,000 transplants were performed, 500,000 were requested in the U.S., and 5,000,000 were requested worldwide.",
+        "B. 3,000 transplants were performed, 300,000 were requested in the U.S., and 3,000,000 were requested worldwide.",
+        "C. 20,000 transplants were performed, 200,000 were requested in the U.S., and 2,000,000 were requested worldwide.",
+        "D. 6,000 transplants were performed, 600,000 were requested in the U.S., and 1,000,000 were requested worldwide."
+      ],
+      "answer_idx_new": 3
+    },
+    "334-1": {
+      "question_id": "334-1",
+      "videoID": "257wV-AbKaE",
+      "question": "What is the main point of this video?",
+      "options": [
+        "A. Who is Al Capone.",
+        "B. Al Capone's estate.",
+        "C. The operational process of money laundering.",
+        "D. How to Start a Laundry Business."
+      ],
+      "answer": "C",
+      "opt_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "remapped_options": [
+        "A. How to Start a Laundry Business.",
+        "B. Al Capone's estate.",
+        "C. The operational process of money laundering.",
+        "D. Who is Al Capone."
+      ],
+      "answer_idx_new": 2
+    },
+    "344-3": {
+      "question_id": "344-3",
+      "videoID": "GQEYGAJIzAM",
+      "question": "The main character of the video is observing the surface of the moon when he notices a straight line, what is it?",
+      "options": [
+        "A. Lunar Ridge.",
+        "B. Collapsed lava tubes.",
+        "C. Rift valley systems.",
+        "D. Scratch marks."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "remapped_options": [
+        "A. Collapsed lava tubes.",
+        "B. Rift valley systems.",
+        "C. Scratch marks.",
+        "D. Lunar Ridge."
+      ],
+      "answer_idx_new": 0
+    },
+    "348-3": {
+      "question_id": "348-3",
+      "videoID": "HLxvq_M4218",
+      "question": "At least how many total solar eclipses occurred between 1921 and 1970 according to the video?",
+      "options": [
+        "A. 7 total solar eclipses.",
+        "B. 6 total solar eclipses.",
+        "C. 5 total solar eclipses.",
+        "D. 4 total solar eclipses."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "remapped_options": [
+        "A. 6 total solar eclipses.",
+        "B. 5 total solar eclipses.",
+        "C. 4 total solar eclipses.",
+        "D. 7 total solar eclipses."
+      ],
+      "answer_idx_new": 2
+    },
+    "363-1": {
+      "question_id": "363-1",
+      "videoID": "HwpzzAefx9M",
+      "question": "What is the video mainly about?",
+      "options": [
+        "A. Social ethics.",
+        "B. The laws of War.",
+        "C. The laws of nature.",
+        "D. National regulations."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "remapped_options": [
+        "A. Social ethics.",
+        "B. National regulations.",
+        "C. The laws of War.",
+        "D. The laws of nature."
+      ],
+      "answer_idx_new": 2
+    },
+    "366-3": {
+      "question_id": "366-3",
+      "videoID": "zOgYnntFl-k",
+      "question": "In the real trial transcript in the second half of the video, how many people raised their right hands during the jury discussion?",
+      "options": [
+        "A. 8.",
+        "B. 6.",
+        "C. 9.",
+        "D. 7."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "remapped_options": [
+        "A. 7.",
+        "B. 9.",
+        "C. 8.",
+        "D. 6."
+      ],
+      "answer_idx_new": 0
+    },
+    "372-3": {
+      "question_id": "372-3",
+      "videoID": "phM_SYH6aA0",
+      "question": "What is the trick of evolving backward tuck into a backflip in the video?",
+      "options": [
+        "A. By adding a moment of rotation just before you enter the tuck.",
+        "B. By using the hands less on the mat.",
+        "C. By swinging the arms faster.",
+        "D. By landing with both feet pointed towards the ceiling."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "remapped_options": [
+        "A. By landing with both feet pointed towards the ceiling.",
+        "B. By adding a moment of rotation just before you enter the tuck.",
+        "C. By swinging the arms faster.",
+        "D. By using the hands less on the mat."
+      ],
+      "answer_idx_new": 3
+    },
+    "376-3": {
+      "question_id": "376-3",
+      "videoID": "VBygMK8jRoI",
+      "question": "What is this video mainly about?",
+      "options": [
+        "A. It teaches rollerblading.",
+        "B. It teaches to ski.",
+        "C. It teaches roller skating.",
+        "D. It teaches ice skating."
+      ],
+      "answer": "C",
+      "opt_perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "remapped_options": [
+        "A. It teaches rollerblading.",
+        "B. It teaches ice skating.",
+        "C. It teaches to ski.",
+        "D. It teaches roller skating."
+      ],
+      "answer_idx_new": 3
+    },
+    "385-3": {
+      "question_id": "385-3",
+      "videoID": "bepwr1-CNRU",
+      "question": "What is the driving range of Tesla Model X Long Range version on a single charge?",
+      "options": [
+        "A. 360 miles.",
+        "B. 353 miles.",
+        "C. 405 miles.",
+        "D. 340 milse."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "remapped_options": [
+        "A. 340 milse.",
+        "B. 360 miles.",
+        "C. 353 miles.",
+        "D. 405 miles."
+      ],
+      "answer_idx_new": 1
+    },
+    "399-2": {
+      "question_id": "399-2",
+      "videoID": "I5cFBi02O34",
+      "question": "Why does the hero wait until the last moment to save the princess?",
+      "options": [
+        "A. She is not the princess he desires.",
+        "B. He is unable to overcome the monsters.",
+        "C. He mistakenly follows the wrong path.",
+        "D. He seeks to encounter more princesses."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "remapped_options": [
+        "A. He is unable to overcome the monsters.",
+        "B. He mistakenly follows the wrong path.",
+        "C. She is not the princess he desires.",
+        "D. He seeks to encounter more princesses."
+      ],
+      "answer_idx_new": 2
+    },
+    "411-1": {
+      "question_id": "411-1",
+      "videoID": "K759eXmaMTY",
+      "question": "What caused the dilapidated scene at the beginning of the video?",
+      "options": [
+        "A. Typhoon.",
+        "B. War.",
+        "C. Fire.",
+        "D. Earthquake."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. Fire.",
+        "B. Earthquake.",
+        "C. War.",
+        "D. Typhoon."
+      ],
+      "answer_idx_new": 1
+    },
+    "419-1": {
+      "question_id": "419-1",
+      "videoID": "3EQLFHRHpag",
+      "question": "The problems people encounter in the video are caused by what?",
+      "options": [
+        "A. Catastrophic weather.",
+        "B. Global warming.",
+        "C. Financial crisis.",
+        "D. Oil crisis."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "remapped_options": [
+        "A. Oil crisis.",
+        "B. Catastrophic weather.",
+        "C. Global warming.",
+        "D. Financial crisis."
+      ],
+      "answer_idx_new": 2
+    },
+    "421-3": {
+      "question_id": "421-3",
+      "videoID": "9SEMSQDO-pg",
+      "question": "Who is the person with white hair wearing a black top that appears in the middle of the video?",
+      "options": [
+        "A. News reporter.",
+        "B. Malaysian official.",
+        "C. News anchor.",
+        "D. Family member of an MH370 victim."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "remapped_options": [
+        "A. News anchor.",
+        "B. News reporter.",
+        "C. Malaysian official.",
+        "D. Family member of an MH370 victim."
+      ],
+      "answer_idx_new": 1
+    },
+    "439-3": {
+      "question_id": "439-3",
+      "videoID": "kGR4r4Av1ig",
+      "question": "What color is the hat of player's figure?",
+      "options": [
+        "A. Yellow.",
+        "B. Brown.",
+        "C. Green.",
+        "D. Blue."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "remapped_options": [
+        "A. Yellow.",
+        "B. Brown.",
+        "C. Blue.",
+        "D. Green."
+      ],
+      "answer_idx_new": 2
+    },
+    "440-1": {
+      "question_id": "440-1",
+      "videoID": "IN8t1d3pRMY",
+      "question": "How many players hold a weapon in their left hand?",
+      "options": [
+        "A. 6.",
+        "B. 5.",
+        "C. 7.",
+        "D. 8."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. 8.",
+        "B. 7.",
+        "C. 5.",
+        "D. 6."
+      ],
+      "answer_idx_new": 3
+    },
+    "443-1": {
+      "question_id": "443-1",
+      "videoID": "cPlpZdGLa5A",
+      "question": "How many attempts do it take for Phonzy to hit a 3-pointer in the first game?",
+      "options": [
+        "A. 2.",
+        "B. 4.",
+        "C. 3.",
+        "D. 5."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "remapped_options": [
+        "A. 5.",
+        "B. 4.",
+        "C. 2.",
+        "D. 3."
+      ],
+      "answer_idx_new": 0
+    },
+    "493-3": {
+      "question_id": "493-3",
+      "videoID": "F4v0BZtrSbY",
+      "question": "What happened to the ring?",
+      "options": [
+        "A. It was levitating while spinning, and then dropped on the ground.",
+        "B. It was taken away by the female judge.",
+        "C. It was levitating while spinning, and then put on the finger of the female judge.",
+        "D. It disappeared mysteriously from the stage."
+      ],
+      "answer": "C",
+      "opt_perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. It disappeared mysteriously from the stage.",
+        "B. It was levitating while spinning, and then put on the finger of the female judge.",
+        "C. It was taken away by the female judge.",
+        "D. It was levitating while spinning, and then dropped on the ground."
+      ],
+      "answer_idx_new": 1
+    },
+    "509-1": {
+      "question_id": "509-1",
+      "videoID": "MQEcUPeAdFs",
+      "question": "What is the first competition conducted in the video?",
+      "options": [
+        "A. Boat Carry.",
+        "B. Arm Wrestling.",
+        "C. Deadlift.",
+        "D. Bench Press."
+      ],
+      "answer": "C",
+      "opt_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "remapped_options": [
+        "A. Boat Carry.",
+        "B. Deadlift.",
+        "C. Arm Wrestling.",
+        "D. Bench Press."
+      ],
+      "answer_idx_new": 1
+    },
+    "515-3": {
+      "question_id": "515-3",
+      "videoID": "a7jZszvFpTY",
+      "question": "What do the performers wear?",
+      "options": [
+        "A. Red scarfs.",
+        "B. White belts.",
+        "C. Black hats.",
+        "D. Rimless glasses."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "remapped_options": [
+        "A. White belts.",
+        "B. Rimless glasses.",
+        "C. Red scarfs.",
+        "D. Black hats."
+      ],
+      "answer_idx_new": 2
+    },
+    "529-1": {
+      "question_id": "529-1",
+      "videoID": "jWa2yrLGxCM",
+      "question": "According to the video, what is the sequential order in which the following types of jewelry are made?\n(a) Fairy Wing Earrings.\n(b) Pastel Necklace.\n(c) Pearl Earrings.\n(d) Tiered Necklace.",
+      "options": [
+        "A. (a)(b)(d)(c).",
+        "B. (b)(c)(a)(d).",
+        "C. (b)(d)(a)(c).",
+        "D. (d)(c)(a)(b)."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "remapped_options": [
+        "A. (a)(b)(d)(c).",
+        "B. (b)(d)(a)(c).",
+        "C. (d)(c)(a)(b).",
+        "D. (b)(c)(a)(d)."
+      ],
+      "answer_idx_new": 3
+    },
+    "533-2": {
+      "question_id": "533-2",
+      "videoID": "5xi1iD4fkhc",
+      "question": "Which cat in the video took the salmon directly from the plate?",
+      "options": [
+        "A. Joaquin.",
+        "B. Dali.",
+        "C. Rothko.",
+        "D. Summer."
+      ],
+      "answer": "C",
+      "opt_perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "remapped_options": [
+        "A. Summer.",
+        "B. Dali.",
+        "C. Rothko.",
+        "D. Joaquin."
+      ],
+      "answer_idx_new": 2
+    },
+    "548-3": {
+      "question_id": "548-3",
+      "videoID": "-fbRaGwfqRw",
+      "question": "Which Glambot did Cole Walliser almost miss capturing due to an unexpected eyeroll and movement from the celebrity?",
+      "options": [
+        "A. Cara Delevingne.",
+        "B. Charlie D'Amelio.",
+        "C. Salma Hayek.",
+        "D. Anita."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "remapped_options": [
+        "A. Cara Delevingne.",
+        "B. Salma Hayek.",
+        "C. Charlie D'Amelio.",
+        "D. Anita."
+      ],
+      "answer_idx_new": 0
+    },
+    "557-3": {
+      "question_id": "557-3",
+      "videoID": "FtIF8VafVZY",
+      "question": "In the video, what did the male protagonist do after giving the presentation?",
+      "options": [
+        "A. Heading to an event to meet up with friends.",
+        "B. Cycling back to the dormitory.",
+        "C. Studying in the student center.",
+        "D. Eating dinner."
+      ],
+      "answer": "A",
+      "opt_perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "remapped_options": [
+        "A. Studying in the student center.",
+        "B. Eating dinner.",
+        "C. Cycling back to the dormitory.",
+        "D. Heading to an event to meet up with friends."
+      ],
+      "answer_idx_new": 3
+    },
+    "563-1": {
+      "question_id": "563-1",
+      "videoID": "MIYDzEYfI6U",
+      "question": "Where did the author of the video learn that \"people can adapt and find happiness\"?",
+      "options": [
+        "A. North Africa.",
+        "B. East Asian.",
+        "C. South Africa.",
+        "D. Southeast Asia."
+      ],
+      "answer": "D",
+      "opt_perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "remapped_options": [
+        "A. North Africa.",
+        "B. East Asian.",
+        "C. Southeast Asia.",
+        "D. South Africa."
+      ],
+      "answer_idx_new": 2
+    },
+    "565-2": {
+      "question_id": "565-2",
+      "videoID": "QHFy-nWNJYk",
+      "question": "How many attractions are shown in the video?",
+      "options": [
+        "A. 9.",
+        "B. 10.",
+        "C. 11.",
+        "D. 8."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "remapped_options": [
+        "A. 8.",
+        "B. 9.",
+        "C. 11.",
+        "D. 10."
+      ],
+      "answer_idx_new": 3
+    },
+    "576-3": {
+      "question_id": "576-3",
+      "videoID": "LFGE_8SoYVA",
+      "question": "What does the white parrot do in this video?",
+      "options": [
+        "A. Drinking water.",
+        "B. Shouting to a mug.",
+        "C. Finding food.",
+        "D. Quarreling with others."
+      ],
+      "answer": "B",
+      "opt_perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "remapped_options": [
+        "A. Finding food.",
+        "B. Quarreling with others.",
+        "C. Drinking water.",
+        "D. Shouting to a mug."
+      ],
+      "answer_idx_new": 3
+    }
+  }
+}

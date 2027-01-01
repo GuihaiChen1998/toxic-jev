@@ -1,0 +1,7 @@
+model,view,n,feasible,exhaustive_mean,empty_first_mean,ordered_mean,endpoints_mean,adaptive_mean,adaptive_mean_feas,endpoints_mean_feas,saved_vs_endpoints_all,saved_vs_endpoints_feas,saved_feas_ci95,win_tie_loss,primary_ci95,primary_p_raw,primary_p_holm
+unijev9b,T6,10,2,63.0,13.4,11.5,11.0,10.7,49.5,51.0,0.3,1.5,"[0.00,3.00]",1/9/0,NA,NA,NA
+unijev9b,M6,10,3,63.0,19.6,15.6,15.6,16.0,51.0,49.67,-0.4,-1.333,"[-6.00,2.00]",1/8/1,"[-1.800,0.600]",0.62554,0.62554
+unijev9b,X8,10,4,255.0,102.6,70.0,73.9,65.7,162.75,183.25,8.2,20.5,"[3.00,38.00]",3/7/0,NA,NA,NA
+omnijev4b,T6,10,5,63.0,32.0,24.9,27.4,22.8,44.6,53.8,4.6,9.2,"[1.60,16.80]",3/7/0,NA,NA,NA
+omnijev4b,M6,10,4,63.0,25.8,22.5,21.7,15.7,37.75,52.75,6.0,15.0,"[1.00,29.00]",3/6/1,"[-0.200,14.400]",0.10949,0.21898
+omnijev4b,X8,10,5,255.0,128.0,95.8,90.8,49.8,98.6,180.6,41.0,82.0,"[61.40,104.80]",5/5/0,NA,NA,NA

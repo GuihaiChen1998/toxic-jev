@@ -13,7 +13,24 @@ Research artifact, code, checkpoints, datasets, paper source, and experimental r
 
 ---
 
-## 🧪 Latest (ND-1 Final Supplement): Near-Duplicate Evidence Attribution, Isolation & Generalization Boundaries
+## 🎯 Latest (Route A / `RA1`): When Sufficient Evidence Is Not Necessary — Exact Subset Attribution & Adaptive Search
+
+> **Complete Route A (`RA1`) Report (14 Tables + Official `replay.py` Primary Tests + RQ3 Direction Audit)**: [**`REPORT_RA1.md`**](./REPORT_RA1.md)  
+> *(Frozen `RA1 v1.0` kit `stage_ra1/kit/` — `SHA256SUMS` untouched and verified 100% OK. Pure frozen unmarked inference across `UniJev-9B` & `OmniJev-4B`, zero silent fallback, zero training/GRPO/rewrites. Verified by untouched `schedule.py check` & `replay.py`: `10,496 / 10,496 ok`, `0` missing, `0` failed, `0` uniform, `0/96` repeat disagreements.)*
+
+- **Key RA1 Artifacts (`results/ra1/`)**:
+  - Blind screening, locked manifest & audit keys: `screened.csv`, `jobs.jsonl`, `ra1_questions_audit.json`, `ra1_natural_srt_cache.json`, `ra1_video_chunk_map.json`, `control_cards_meta.json`
+  - Complete predictions, attempts & checksums: `predictions.jsonl` (`10,496` rows), `attempts.jsonl`, `visible_clusters_natural.json`, `run_meta_*.json`, `RUN_SHA256SUMS`
+  - Official `replay.py` outputs (`results/ra1/analysis/`): `primary.csv`, `per_pool.csv`, `traces.jsonl`, `repeat.csv`
+  - All 14 paper CSV tables (`results/ra1/tables/`): `table01_sample_flow.csv` through `table07b_illustrative_cases.csv`
+- **Headline RA1 Findings**:
+  - **Blind Screening & Video-MME Subtitle Inventory (`RA1 v1.0` Line 74)**: All `62/62` unseen `medium` candidates in `inputs/screen.csv` passed `prior_clear` and `media_ok`, but `52/62` have no `.srt` file in `lmms-eval/Video-MME` `subtitle.zip` (across all 900 Video-MME videos vs `previous.csv`: `short 0/83`, `medium 10/62`, `long 292/300` unused with SRT). Strictly following `RA1 v1.0` Line 74 without modifying `screen.csv` or `schedule.py`, all `10` eligible `medium` videos + all `28` `control28` videos were locked (`10,496` calls, `604` complete Boolean cubes), downgrading the natural `M6` primary Holm test (`n=10 < 60`) to **exploratory** (`UniJev-9B`: `q_saved = -0.400`, `p_holm = 0.6255`; `OmniJev-4B`: `q_saved = +6.000`, `p_holm = 0.2190`). At larger `X8` (`n=8`, `255` oracle masks), `Adaptive` saves `+8.2` (`+20.5` feasible) on `UniJev-9B` and `+41.0` (`+82.0` feasible; `5/5` certified optimal at budget 128 vs `0/5` for `Endpoints`) on `OmniJev-4B`.
+  - **Full-Sample Controlled 3×3 Cross-Modal Experiment `C` (`n=28` paired videos)**: Conflicting text-vs-card claims (`CTF, CFT`) drastically increase **non-monotonicity** vs aligned (`CTT, CFF`) on BOTH backbones (`UniJev-9B`: `1.8% → 64.3%`, **`+62.5 pp`**, `p=0.0001`; `OmniJev-4B`: `5.4% → 62.5%`, **`+57.1 pp`**, `p=0.0001`) and **single-item endpoint failure** (`UniJev-9B`: **`+41.1 pp`**, `p=0.0001`; `OmniJev-4B`: **`+30.4 pp`**, `p=0.0001`), while aligned `CTT`/`CFF` confirm clear display-vs-deletion separation (`|R| ≈ 1.0–1.1` vs `|D| ≈ 2.5–3.0`).
+  - **Exact Repeat Stability & RQ3 Direction Audit**: `96/96` temporally separated repeats achieve **`100%` top-1 agreement (`max L1 = 0.000000`)**. Reading gold only after search freeze confirms that structural deletion both fixes errors and breaks correct Full answers (e.g., `M6`: `UniJev-9B` `1 fixed / 1 broken`, `OmniJev-4B` `2 fixed / 1 broken`).
+
+---
+
+## 🧪 Prior (ND-1 Final Supplement): Near-Duplicate Evidence Attribution, Isolation & Generalization Boundaries
 
 > **Complete ND-1 Report (7 Tables + 4 Holm Primary Tests + Natural SRT Audit)**: [**`REPORT_ND1.md`**](./REPORT_ND1.md)  
 > *(Frozen `ND-1` kit `stage_nd1/kit/`, `4,080` scheduled inputs across `UniJev-9B` & `OmniJev-4B`, frozen `v4` heads `tau=0.45`, zero retraining, zero GRPO, zero human annotation. Verified by official kit `check_batch.py results` and `primary.py`: `2,888 ok`, `1,192 ineligible`, `0 failed`.)*

@@ -1,0 +1,5 @@
+model,view,feasible_n,ours_mean_R,ours_mean_D,abl1_same_set_mean_len,abl1_same_set_extra_R,abl2_drop_nesting_mean_R,abl2_drop_nesting_mean_D,abl3_endpoint_only_fail_rate,abl4_ordered_queries,abl4_endpoints_queries,abl4_adaptive_queries
+unijev9b,M6,3,1.333,2.0,2.0,0.667,1.333,2.0,0.3333,15.6,15.6,16.0
+unijev9b,T6,2,1.5,2.5,2.5,1.0,1.5,2.5,0.5,11.5,11.0,10.7
+omnijev4b,M6,4,3.75,4.25,4.25,0.5,3.75,1.75,0.75,22.5,21.7,15.7
+omnijev4b,T6,5,1.8,3.4,3.4,1.6,1.8,3.0,0.6,24.9,27.4,22.8
