@@ -1,0 +1,17 @@
+model,rule,metric,nvid,pairs,exact,contrast,diff,lo,hi,full_top1_same_n,same_exact,same_contrast
+unijev9b,top1,nonmonotone,28,56,0,34,0.607143,0.428571,0.767857,40,0,24
+unijev9b,top1,one_endpoint,28,56,0,29,0.517857,0.392857,0.642857,40,0,14
+unijev9b,top1,one_stable,28,56,0,5,0.089286,0.017857,0.160714,40,0,0
+unijev9b,top1,one_endpoint_but_no_stable_single,28,56,0,24,0.428571,0.303571,0.553571,40,0,14
+unijev9b,top1_and_drop_lt_10pp,nonmonotone,28,56,0,41,0.732143,0.589286,0.857143,40,0,33
+unijev9b,top1_and_drop_lt_10pp,one_endpoint,28,56,2,44,0.75,0.642857,0.857143,40,2,28
+unijev9b,top1_and_drop_lt_10pp,one_stable,28,56,2,9,0.125,0.017857,0.25,40,2,1
+unijev9b,top1_and_drop_lt_10pp,one_endpoint_but_no_stable_single,28,56,0,35,0.625,0.482143,0.767857,40,0,27
+omnijev4b,top1,nonmonotone,28,56,4,41,0.660714,0.517857,0.785714,39,1,29
+omnijev4b,top1,one_endpoint,28,56,4,29,0.446429,0.303571,0.589286,39,1,15
+omnijev4b,top1,one_stable,28,56,2,4,0.035714,-0.053571,0.125,39,1,1
+omnijev4b,top1,one_endpoint_but_no_stable_single,28,56,2,25,0.410714,0.285714,0.535714,39,0,14
+omnijev4b,top1_and_drop_lt_10pp,nonmonotone,28,56,8,46,0.678571,0.517857,0.821429,39,3,32
+omnijev4b,top1_and_drop_lt_10pp,one_endpoint,28,56,11,40,0.517857,0.357143,0.660714,39,5,23
+omnijev4b,top1_and_drop_lt_10pp,one_stable,28,56,5,5,0.0,-0.107143,0.089286,39,3,2
+omnijev4b,top1_and_drop_lt_10pp,one_endpoint_but_no_stable_single,28,56,6,35,0.517857,0.357143,0.660714,39,2,21
